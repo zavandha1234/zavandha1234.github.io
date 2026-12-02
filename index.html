@@ -1,658 +1,1149 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="theme-color" content="#0a1020">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%2360a5fa%22/%3E%3Cstop offset=%221%22 stop-color=%22%231d4ed8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2215%22 fill=%22url(%23g)%22/%3E%3Cpath d=%22M13 22h9l3-5h14l3 5h9a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V25a3 3 0 0 1 3-3z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2232%22 cy=%2236%22 r=%2210.5%22 fill=%22%231d4ed8%22/%3E%3Ccircle cx=%2232%22 cy=%2236%22 r=%226.5%22 fill=%22%2393c5fd%22/%3E%3Ccircle cx=%2229.5%22 cy=%2233.5%22 r=%222%22 fill=%22%23fff%22/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" id="appleIcon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%2360a5fa%22/%3E%3Cstop offset=%221%22 stop-color=%22%231d4ed8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2215%22 fill=%22url(%23g)%22/%3E%3Cpath d=%22M13 22h9l3-5h14l3 5h9a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V25a3 3 0 0 1 3-3z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2232%22 cy=%2236%22 r=%2210.5%22 fill=%22%231d4ed8%22/%3E%3Ccircle cx=%2232%22 cy=%2236%22 r=%226.5%22 fill=%22%2393c5fd%22/%3E%3Ccircle cx=%2229.5%22 cy=%2233.5%22 r=%222%22 fill=%22%23fff%22/%3E%3C/svg%3E">
-<title>Kamera Stabilizer</title>
-<style>
-:root{--a:#3b82f6;--a2:#93c5fd;--glow:rgba(59,130,246,.55);--bg:rgba(9,14,28,.8);--line:rgba(255,255,255,.14)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
-#bgCanvas{position:fixed;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
-#stage{position:fixed;inset:0;transform-origin:50% 50%;will-change:transform;overflow:hidden}
-#video{width:100%;height:100%;object-fit:cover;display:block;background:transparent}
-#hit{position:fixed;inset:0;touch-action:none}
-#grid{position:fixed;inset:0;pointer-events:none;display:none;
-  background:
-   linear-gradient(to right,transparent calc(33.33% - .5px),rgba(255,255,255,.4) calc(33.33% - .5px),rgba(255,255,255,.4) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.4) calc(66.66% - .5px),rgba(255,255,255,.4) calc(66.66% + .5px),transparent calc(66.66% + .5px)),
-   linear-gradient(to bottom,transparent calc(33.33% - .5px),rgba(255,255,255,.4) calc(33.33% - .5px),rgba(255,255,255,.4) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.4) calc(66.66% - .5px),rgba(255,255,255,.4) calc(66.66% + .5px),transparent calc(66.66% + .5px))}
-#grid.show{display:block}
-#ui{position:fixed;inset:0;pointer-events:none}
-#ui button,#ui input,#ui .chip{pointer-events:auto}
-button{font:inherit;color:#fff;border:0;cursor:pointer}
-.glass{background:var(--bg);border:1px solid var(--line);}
-.pill{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:12px;font-weight:600;letter-spacing:.01em;transition:background .25s,transform .15s,box-shadow .25s;white-space:nowrap}
-.pill:active{transform:scale(.94)}
-.pill.on{background:linear-gradient(180deg,#5b9bff,#2563eb);border-color:rgba(147,197,253,.65);box-shadow:0 4px 16px var(--glow)}
-#top{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 10px 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:linear-gradient(to bottom,rgba(4,10,24,.6),transparent)}
-#top .pill{font-size:13px;padding:9px 15px}
-#top2{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 98px);display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:2px 10px;pointer-events:auto;scrollbar-width:none}
-#top2::-webkit-scrollbar{display:none}
-#top2>:first-child,.scroll>:first-child{margin-left:auto}
-#top2>:last-child,.scroll>:last-child{margin-right:auto}
-#tiltInfo{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 58px);transform:translateX(-50%);background:var(--bg);border:1px solid var(--line);padding:6px 15px;border-radius:999px;font-size:13px;font-weight:600;transition:background .25s,border-color .25s;white-space:nowrap}
-#tiltInfo.ok{background:rgba(37,99,235,.82);border-color:rgba(147,197,253,.6)}
-#level{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border:2px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(0,0,0,.2);transition:border-color .25s,background .25s,box-shadow .25s;pointer-events:none}
-#level::before,#level::after{content:"";position:absolute;background:rgba(255,255,255,.5)}
-#level::before{left:50%;top:6px;bottom:6px;width:1px}
-#level::after{top:50%;left:6px;right:6px;height:1px}
-#level.ok{border-color:var(--a2);background:rgba(59,130,246,.2);box-shadow:0 0 18px var(--glow)}
-#bubble{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.5);will-change:transform;transition:background .25s}
-#level.ok #bubble{background:var(--a)}
-#count{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:120px;font-weight:700;text-shadow:0 2px 16px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .2s}
-#count.show{opacity:1}
-#manualBox{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 330px);display:none;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);padding:8px 14px;border-radius:18px;pointer-events:auto}
-#manualBox.show{display:flex}
-#manualBox input{flex:1}
-#manualVal{min-width:44px;text-align:right;font-size:13px;font-weight:600}
-#bottom{position:absolute;left:0;right:0;bottom:0;padding:34px 12px calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column;gap:8px;background:linear-gradient(to top,rgba(4,10,24,.82),rgba(4,10,24,.4) 70%,transparent)}
-.row{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:2px 14px;pointer-events:auto}
-.row input{flex:1}
-.row .lb{min-width:46px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:28px;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:rgba(255,255,255,.28)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:#fff;border:3px solid var(--a);box-shadow:0 0 10px var(--glow)}
-input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.28)}
-input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--a)}
-.scroll{display:flex;gap:7px;overflow-x:auto;padding:1px;scrollbar-width:none;pointer-events:auto}
-.scroll::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;background:var(--bg);border:1px solid var(--line);padding:6px 13px;border-radius:999px;font-size:12px;font-weight:600;transition:background .2s,box-shadow .2s}
-.chip.on{background:var(--a);border-color:var(--a2);color:#fff;box-shadow:0 2px 12px var(--glow)}
-#shutterRow{display:flex;align-items:center;justify-content:space-between;padding:4px 10px 0}
-#thumb{width:54px;height:54px;border-radius:15px;border:2px solid rgba(255,255,255,.75);background:#16203a center/cover;pointer-events:auto}
-#shutter{width:72px;height:72px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 4px rgba(9,14,28,.7),0 0 0 7px rgba(255,255,255,.9),0 0 26px var(--glow);pointer-events:auto;transition:transform .12s,background .2s}
-#shutter:active{transform:scale(.9)}
-#shutter.busy{background:#ef4444}
-#recBtn{min-width:70px;height:54px;border-radius:27px;background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:700;pointer-events:auto;padding:0 14px;transition:background .2s}
-#recBtn.rec{background:#ef4444;animation:pulse 1s infinite}
-@keyframes pulse{50%{opacity:.7}}
-#flashfx{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
-#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 290px);transform:translateX(-50%);background:rgba(9,14,28,.88);border:1px solid var(--line);padding:9px 16px;border-radius:14px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:86%;text-align:center}
-#toast.show{opacity:1}
-#gallery{position:fixed;inset:0;background:rgba(4,8,18,.95);display:none;flex-direction:column;z-index:20}
-#gallery.show{display:flex}
-#gHead{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 12px) 14px 10px;font-weight:700}
-#gGrid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;align-content:start}
-#gGrid img,#gGrid video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#111}
-#gView{position:absolute;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px}
-#gView.show{display:flex}
-#gView img,#gView video{max-width:100%;max-height:72%;border-radius:10px}
-#gView .grow{display:flex;gap:10px}
-#gView a{text-decoration:none;color:#fff}
-#top{position:absolute;left:0;right:0;top:0;height:150px;padding:0;display:block;background:linear-gradient(to bottom,rgba(4,10,24,.7),transparent);pointer-events:none}
-#tiltInfo{top:calc(env(safe-area-inset-top) + 14px)}
-#top2{top:calc(env(safe-area-inset-top) + 58px);gap:9px;padding:2px 12px}
-.tool{position:relative;flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);color:#e8eefc;padding:0;transition:background .2s,box-shadow .2s,transform .15s}
-.tool:active{transform:scale(.92)}
-.tool svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tool.on{background:linear-gradient(180deg,#5b9bff,#2563eb);border-color:rgba(147,197,253,.65);color:#fff;box-shadow:0 4px 14px var(--glow)}
-.tool i{position:absolute;right:-2px;bottom:-2px;font:700 10px system-ui;font-style:normal;background:#fff;color:#1d4ed8;border-radius:8px;padding:0 4px;line-height:14px}
-.tool i:empty{display:none}
-#toast{top:calc(env(safe-area-inset-top) + 112px);bottom:auto}
-#manualBox{bottom:calc(env(safe-area-inset-bottom) + 365px)}
-#bottom{gap:7px;padding-top:46px}
-.row{height:36px;padding:0 14px;border-radius:14px}
-#modes{display:flex;justify-content:center;align-items:center;gap:6px;height:30px}
-.mode{background:none;padding:4px 12px;font-weight:700;font-size:13px;color:rgba(255,255,255,.55);border-radius:0;pointer-events:auto;transition:color .2s}
-.mode.on{color:#fff;box-shadow:inset 0 -2px 0 var(--a)}
-#shutterRow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 12px}
-#thumb{justify-self:start}
-#bSwitch{justify-self:end;width:54px;height:54px}
-#bSwitch svg{width:24px;height:24px}
-#shutter{width:76px;height:76px}
-#shutter.vid{background:#ef4444}
-body.recording #shutter{border-radius:26px}
-#recBtn{display:none;height:30px;border-radius:15px;padding:0 16px;background:#ef4444;font-size:13px;font-weight:700;pointer-events:auto;animation:pulse 1s infinite}
-body.recording #recBtn{display:block}
-body.recording .mode{display:none}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zavandha — Belajar Bersama</title>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            /* Colors */
+            --primary-gradient: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            --primary-gradient-hover: linear-gradient(135deg, #2563EB, #7C3AED);
+            --bg-color: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            
+            /* States */
+            --correct-bg: #ECFDF5;
+            --correct-border: #10B981;
+            --correct-text: #065F46;
+            --wrong-bg: #FEF2F2;
+            --wrong-border: #EF4444;
+            --wrong-text: #991B1B;
+            
+            /* Shadows & Radii */
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.02);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.08);
+            --shadow-floating: 0 15px 35px rgba(59, 130, 246, 0.2);
+            --radius-card: 20px;
+            --radius-btn: 14px;
+            --radius-pill: 50px;
+            
+            /* Layout */
+            --nav-height: 75px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: calc(var(--nav-height) + 30px);
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+        }
+        @media (min-width: 768px) { .app-container { max-width: 560px; } }
+
+        /* ================= ANIMATIONS ================= */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes wave {
+            0% { transform: rotate(0deg); }
+            10% { transform: rotate(14deg); }
+            20% { transform: rotate(-8deg); }
+            30% { transform: rotate(14deg); }
+            40% { transform: rotate(-4deg); }
+            50% { transform: rotate(10deg); }
+            60% { transform: rotate(0deg); }
+            100% { transform: rotate(0deg); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+        @keyframes bounceClick {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes progressBar {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            80% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+        .anim-fade-up { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+
+        /* ================= HEADER ================= */
+        .header {
+            background: var(--primary-gradient);
+            padding: 30px 20px 40px;
+            border-radius: 0 0 35px 35px;
+            color: white;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.2);
+            overflow: hidden;
+        }
+        .header::before {
+            content: ''; position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: rgba(255,255,255,0.1); border-radius: 50%;
+        }
+        .header::after {
+            content: ''; position: absolute; bottom: -30px; left: -30px; width: 100px; height: 100px; background: rgba(255,255,255,0.08); border-radius: 50%;
+        }
+        
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; position: relative; z-index: 2; }
+        .header-date { font-size: 13px; font-weight: 500; opacity: 0.9; }
+        .profile-avatar {
+            width: 45px; height: 45px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #8B5CF6; font-size: 18px; border: 2px solid rgba(255,255,255,0.5); box-shadow: var(--shadow-sm); cursor: pointer;
+        }
+        
+        .greeting-container { display: flex; align-items: center; gap: 10px; position: relative; z-index: 2; }
+        .greeting-text { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+        .waving-hand { font-size: 26px; display: inline-block; animation: wave 2.5s infinite; transform-origin: 70% 70%; }
+        
+        .header-subtitle { font-size: 14px; margin-top: 8px; opacity: 0.9; font-weight: 500; position: relative; z-index: 2; }
+
+        /* ================= MAIN CONTENT & CARDS ================= */
+        .content { padding: 0 20px; margin-top: -20px; position: relative; z-index: 3; }
+        
+        .section-title { font-size: 16px; font-weight: 800; color: var(--text-main); margin: 25px 0 15px; display: flex; align-items: center; gap: 8px; }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-card);
+            padding: 20px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:active { transform: scale(0.96); }
+        
+        .card-icon {
+            width: 50px; height: 50px; border-radius: 16px; background: linear-gradient(135deg, #EFF6FF, #F3E8FF); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #6366F1;
+        }
+        .card-icon svg { width: 26px; height: 26px; }
+        
+        .card-text { flex: 1; }
+        .card-title { font-size: 15px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+        .card-desc { font-size: 12px; font-weight: 500; color: var(--text-muted); line-height: 1.4; }
+
+        .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 25px; }
+        .tool-item {
+            background: var(--card-bg); border-radius: 18px; padding: 16px 10px; text-align: center; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); cursor: pointer; transition: 0.2s;
+        }
+        .tool-item:active { transform: scale(0.92); }
+        .tool-icon { width: 44px; height: 44px; border-radius: 12px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; }
+        .tool-icon svg { width: 22px; height: 22px; }
+        .tool-label { font-size: 11px; font-weight: 700; color: var(--text-main); }
+
+        /* Instruction Banner */
+        .instruction-banner {
+            background: linear-gradient(135deg, #F0FDF4, #DCFCE7);
+            border: 1px solid #BBF7D0;
+            border-radius: var(--radius-card);
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        .instruction-step { font-size: 12px; font-weight: 600; color: #166534; margin-bottom: 6px; display: flex; gap: 8px; align-items: flex-start; }
+        .instruction-step span { background: #22C55E; color: white; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; margin-top: 1px; }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: var(--radius-btn);
+            padding: 14px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+        .btn-primary:active { transform: scale(0.96); box-shadow: 0 2px 10px rgba(99, 102, 241, 0.2); }
+        
+        .btn-ai {
+            background: #FFF7ED; color: #EA580C; border: 1.5px dashed #FDBA74; border-radius: var(--radius-btn); padding: 12px; font-size: 13px; font-weight: 700; width: 100%; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; margin-bottom: 15px;
+        }
+        .btn-ai:active { background: #FFEDD5; transform: scale(0.97); }
+
+        /* ================= BOTTOM NAV ================= */
+        .bottom-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 440px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-pill);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 15px;
+            box-shadow: var(--shadow-floating);
+            border: 1px solid rgba(255,255,255,0.5);
+            z-index: 100;
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #94A3B8; padding: 8px 16px; border-radius: var(--radius-pill); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; border: none; background: none; font-family: inherit;
+        }
+        .nav-item.active { color: #6366F1; background: #EEF2FF; }
+        .nav-item.active svg { stroke: #6366F1; transform: scale(1.1); }
+        .nav-item svg { width: 22px; height: 22px; stroke: currentColor; transition: 0.3s; }
+        .nav-label { font-size: 10px; font-weight: 700; }
+
+        /* ================= PAGES ================= */
+        .page { display: none; }
+        .page.active { display: block; animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .page.slide-out { animation: slideInLeft 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* ================= EXAM UI ================= */
+        .exam-header-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .exam-badge { background: #E0E7FF; color: #4338CA; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+        .exam-score { background: #F1F5F9; color: #475569; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+        
+        .question-box { background: white; padding: 20px; border-radius: var(--radius-card); box-shadow: var(--shadow-sm); margin-bottom: 20px; border: 1px solid var(--border-color); }
+        .question-text { font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--text-main); }
+
+        .options-list { display: flex; flex-direction: column; gap: 12px; }
+        .option-item {
+            background: white; border: 2px solid var(--border-color); border-radius: var(--radius-btn); padding: 16px; display: flex; align-items: center; gap: 15px; cursor: pointer; transition: all 0.2s;
+        }
+        .option-item:active { transform: scale(0.98); }
+        .option-letter { width: 32px; height: 32px; border-radius: 10px; background: #F1F5F9; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: var(--text-muted); transition: 0.2s; }
+        .option-text { font-size: 14px; font-weight: 500; color: var(--text-main); line-height: 1.4; }
+        
+        /* Exam States */
+        .option-item.selected { border-color: #8B5CF6; background: #F5F3FF; animation: bounceClick 0.3s ease; }
+        .option-item.selected .option-letter { background: #8B5CF6; color: white; }
+        
+        .option-item.correct { border-color: var(--correct-border); background: var(--correct-bg); animation: popIn 0.4s ease; }
+        .option-item.correct .option-letter { background: var(--correct-border); color: white; }
+        .option-item.correct .option-text { color: var(--correct-text); }
+        
+        .option-item.wrong { border-color: var(--wrong-border); background: var(--wrong-bg); animation: shake 0.5s ease; }
+        .option-item.wrong .option-letter { background: var(--wrong-border); color: white; }
+        .option-item.wrong .option-text { color: var(--wrong-text); }
+        
+        .option-item.disabled { pointer-events: none; opacity: 0.7; }
+        .option-item.dimmed { opacity: 0.4; }
+
+        /* Feedback Box */
+        .feedback-box {
+            margin-top: 20px; border-radius: var(--radius-card); padding: 20px; animation: fadeUp 0.5s ease; display: none;
+        }
+        .feedback-box.show { display: block; }
+        .feedback-box.correct { background: var(--correct-bg); border: 1.5px solid var(--correct-border); }
+        .feedback-box.wrong { background: var(--wrong-bg); border: 1.5px solid var(--wrong-border); }
+        
+        .feedback-title { font-size: 16px; font-weight: 800; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        .feedback-box.correct .feedback-title { color: var(--correct-text); }
+        .feedback-box.wrong .feedback-title { color: var(--wrong-text); }
+        
+        .feedback-section { margin-bottom: 15px; }
+        .feedback-section-title { font-size: 13px; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
+        .feedback-section-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+        
+        .trik-box { background: #EFF6FF; border: 1.5px dashed #93C5FD; border-radius: 12px; padding: 14px; margin-top: 15px; }
+        .trik-title { font-size: 13px; font-weight: 800; color: #1D4ED8; margin-bottom: 4px; }
+        .trik-text { font-size: 13px; color: #1E40AF; line-height: 1.5; }
+
+        /* Loading Skeleton */
+        .skeleton-loader { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; }
+        .spinner { width: 40px; height: 40px; border: 4px solid #E2E8F0; border-top: 4px solid #6366F1; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 15px; }
+        .skeleton-text { font-size: 14px; font-weight: 600; color: var(--text-muted); animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed #CBD5E1; border-radius: var(--radius-card); padding: 40px 20px; text-align: center; background: white; cursor: pointer; transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .upload-area:hover { border-color: #8B5CF6; background: #F8FAFC; }
+        .upload-icon { width: 80px; height: 80px; margin: 0 auto 15px; animation: float 3s ease-in-out infinite; }
+        .upload-text { font-size: 14px; font-weight: 700; color: var(--text-main); margin-bottom: 5px; }
+        .upload-subtext { font-size: 12px; color: var(--text-muted); }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 1000; display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .modal-overlay.open { opacity: 1; pointer-events: auto; }
+        .modal-content {
+            background: white; width: 100%; max-width: 480px; border-radius: 30px 30px 0 0; padding: 25px 20px calc(25px + env(safe-area-inset-bottom, 0px)); transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); max-height: 90vh; overflow-y: auto;
+        }
+        .modal-overlay.open .modal-content { transform: translateY(0); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-title { font-size: 18px; font-weight: 800; color: var(--text-main); }
+        .modal-close { background: #F1F5F9; border: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 20px; color: var(--text-muted); }
+
+        /* AI Prompt Box */
+        .prompt-box {
+            background: #F8FAFC; border: 1px solid var(--border-color); border-radius: 16px; padding: 15px; font-family: monospace; font-size: 12px; color: #334155; line-height: 1.5; white-space: pre-wrap; margin-bottom: 15px; max-height: 250px; overflow-y: auto;
+        }
+        .copy-btn {
+            background: #10B981; color: white; border: none; border-radius: 12px; padding: 14px; font-weight: 700; width: 100%; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .copy-btn.copied { background: #059669; }
+        .copy-btn svg { width: 18px; height: 18px; }
+
+        /* Misc */
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .text-sm { font-size: 13px; }
+        .mt-3 { margin-top: 15px; }
+        .mb-3 { margin-bottom: 15px; }
+        .flex { display: flex; }
+        .gap-2 { gap: 8px; }
+        .items-center { align-items: center; }
+        
+        /* Progress Bar */
+        .progress-container { width: 100%; height: 8px; background: #E2E8F0; border-radius: 10px; overflow: hidden; margin-top: 10px; }
+        .progress-fill { height: 100%; background: var(--primary-gradient); width: 0%; transition: width 0.5s ease; border-radius: 10px; }
+
+    </style>
 </head>
 <body>
-<div id="stage"><video id="video" autoplay playsinline muted></video></div>
-<div id="grid"></div>
-<div id="hit"></div>
 
-<div id="ui">
-  <div id="top"></div>
-  <div id="tiltInfo">Lurus ✓</div>
-  <div id="top2"><button class="tool on" id="bStab" aria-label="Stabilizer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg></button><button class="tool" id="bLock" aria-label="Kunci rotasi"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><button class="tool on" id="bShake" aria-label="Anti-getar"><svg viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6M1.5 11v2M22.5 11v2"/></svg></button><button class="tool" id="bFlash" aria-label="Flash"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></button><button class="tool" id="bTimer" aria-label="Timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><i id=tmv></i></button><button class="tool" id="bBurst" aria-label="Burst"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg></button><button class="tool" id="bGrid" aria-label="Grid"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button><button class="tool on" id="bSharp" aria-label="Tajam"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></button><button class="tool" id="bDate" aria-label="Tanggal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></button></div>
+<div class="app-container">
+    
+    <!-- ================= PAGE: BERANDA ================= -->
+    <div class="page active" id="page-beranda">
+        <header class="header">
+            <div class="header-top">
+                <div class="header-date" id="current-date">Senin, 1 Desember 2026</div>
+                <div class="profile-avatar" onclick="switchPage('profil')">Z</div>
+            </div>
+            <div class="greeting-container">
+                <h1 class="greeting-text">Halo, Zavandha</h1>
+                <span class="waving-hand">👋</span>
+            </div>
+            <p class="header-subtitle">Selamat datang kembali! Mari belajar hari ini.</p>
+        </header>
 
-  <div id="level"><div id="bubble"></div></div>
-  <div id="count"></div>
+        <div class="content">
+            <div class="section-title anim-fade-up delay-1">Akses Cepat</div>
+            
+            <div class="card anim-fade-up delay-1" onclick="switchPage('ujian')">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </div>
+                <div class="card-text">
+                    <div class="card-title">Mulai Ujian & Latihan</div>
+                    <div class="card-desc">Kerjakan soal dengan animasi seru</div>
+                </div>
+            </div>
 
-  <div id="manualBox">
-    <span style="font-size:13px;font-weight:600">Putar</span>
-    <input type="range" id="manualRange" min="-90" max="90" step="1" value="0">
-    <span id="manualVal">0°</span>
-  </div>
+            <div class="card anim-fade-up delay-2" onclick="switchPage('latihan')">
+                <div class="card-icon" style="background: linear-gradient(135deg, #FEF2F2, #FEE2E2); color: #EF4444;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </div>
+                <div class="card-text">
+                    <div class="card-title">Upload Soal PDF/DOCX</div>
+                    <div class="card-desc">Ekstrak soal otomatis dengan AI</div>
+                </div>
+            </div>
 
-  <div id="bottom">
-    <div class="scroll" id="zPre"></div>
-    <div class="row">
-      <span class="lb" id="zoomVal">1.0×</span>
-      <input type="range" id="zoom" min="0" max="1000" step="1" value="100">
+            <div class="section-title anim-fade-up delay-3">Perangkat Pembelajaran</div>
+            <div class="tools-grid anim-fade-up delay-3">
+                <div class="tool-item">
+                    <div class="tool-icon" style="background: #EFF6FF; color: #3B82F6;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <div class="tool-label">Catatan</div>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-icon" style="background: #F5F3FF; color: #8B5CF6;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    </div>
+                    <div class="tool-label">Glosarium</div>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-icon" style="background: #ECFDF5; color: #10B981;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="8" y2="18"/><line x1="12" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="16" y2="18"/></svg>
+                    </div>
+                    <div class="tool-label">Kalkulator</div>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="row">
-      <span class="lb">☀ <span id="brVal">100</span>%</span>
-      <input type="range" id="bright" min="50" max="150" step="1" value="100">
-    </div>
-    <div class="scroll" id="filters"></div>
-    <div id="modes"><button class="mode on" id="mPhoto">Foto</button><button class="mode" id="mVideo">Video</button><button id="recBtn" aria-label="Berhenti">⏺ 00:00</button></div>
-    <div id="shutterRow">
-      <button id="thumb" aria-label="Galeri"></button>
-      <button id="shutter" aria-label="Ambil"></button>
-      <button class="tool" id="bSwitch" aria-label="Ganti kamera"><svg viewBox="0 0 24 24"><path d="M20 7H8a4 4 0 0 0-4 4v1M4 17h12a4 4 0 0 0 4-4v-1"/><path d="M17 4l3 3-3 3M7 20l-3-3 3-3"/></svg></button>
-    </div>
-  </div>
-</div>
 
-<div id="flashfx"></div>
-<div id="toast"></div>
+    <!-- ================= PAGE: LATIHAN (UPLOAD) ================= -->
+    <div class="page" id="page-latihan">
+        <header class="header" style="padding-bottom: 30px; border-radius: 0 0 25px 25px;">
+            <div class="header-top">
+                <div class="header-date">Ekstraksi Soal</div>
+            </div>
+            <div class="greeting-container">
+                <h1 class="greeting-text">Upload Soal 📄</h1>
+            </div>
+            <p class="header-subtitle">Ubah PDF/DOCX jadi ujian interaktif</p>
+        </header>
 
-<div id="gallery">
-  <div id="gHead"><span id="gTitle">Galeri</span><button class="pill" id="gClose">Tutup</button></div>
-  <div id="gGrid"></div>
-  <div id="gView">
-    <img id="gImg" alt="">
-    <video id="gVid" controls playsinline></video>
-    <div class="grow">
-      <a id="gSave" class="pill on" download="foto.jpg">💾 Simpan</a>
-      <button class="pill" id="gShare">📤 Bagikan</button>
-      <button class="pill" id="gBack">Kembali</button>
+        <div class="content">
+            <!-- Petunjuk AI -->
+            <div class="instruction-banner anim-fade-up delay-1">
+                <div class="instruction-step"><span>1</span> Klik Edit Soal Pake AI Lain, salin kode prom-nya.</div>
+                <div class="instruction-step"><span>2</span> Paste ke AI lain + tempel soal kisi-kisi kamu.</div>
+                <div class="instruction-step"><span>3</span> AI lain buatkan soal ABCD + Jawaban + Penjelasan.</div>
+                <div class="instruction-step"><span>4</span> Copy hasil dari AI lain, paste balik ke web ini. Selesai!</div>
+            </div>
+
+            <button class="btn-ai anim-fade-up delay-2" onclick="openAIPromptModal()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                Edit Soal Pake AI Lain
+            </button>
+
+            <div class="upload-area anim-fade-up delay-3" onclick="document.getElementById('file-upload').click()">
+                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <div class="upload-text">Ketuk untuk Upload File</div>
+                <div class="upload-subtext">PDF atau DOCX (Maks. 5MB)</div>
+            </div>
+            <input type="file" id="file-upload" accept=".pdf,.docx" class="hidden" onchange="handleFileUpload(event)">
+            
+            <div id="upload-status" class="mt-3"></div>
+
+            <div class="mt-3">
+                <button class="btn-primary" onclick="manualPasteMode()">Atau Paste Teks Soal Manual</button>
+            </div>
+        </div>
     </div>
-  </div>
+
+    <!-- ================= PAGE: UJIAN (EXAM) ================= -->
+    <div class="page" id="page-ujian">
+        <header class="header" style="padding-bottom: 30px; border-radius: 0 0 25px 25px;">
+            <div class="header-top">
+                <div class="header-date">Lembar Ujian</div>
+                <div class="profile-avatar" style="width:35px;height:35px;font-size:14px;" onclick="switchPage('beranda')">X</div>
+            </div>
+            <div class="greeting-container">
+                <h1 class="greeting-text" id="exam-title">Ujian Interaktif</h1>
+            </div>
+            <p class="header-subtitle" id="exam-subtitle">Pilih jawaban yang paling tepat</p>
+        </header>
+
+        <div class="content" id="exam-content">
+            <!-- Exam content will be injected here -->
+            <div class="text-center mt-3" style="padding: 40px 0;">
+                <div style="font-size: 50px; margin-bottom: 15px;">📝</div>
+                <h3 style="font-weight: 700; margin-bottom: 10px;">Belum Ada Soal</h3>
+                <p class="text-sm" style="color: var(--text-muted); margin-bottom: 20px;">Silakan upload soal terlebih dahulu di menu Latihan.</p>
+                <button class="btn-primary" onclick="switchPage('latihan')" style="width: auto; margin: 0 auto;">Ke Halaman Upload</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE: PROFIL ================= -->
+    <div class="page" id="page-profil">
+        <header class="header" style="padding-bottom: 30px; border-radius: 0 0 25px 25px;">
+            <div class="header-top">
+                <div class="header-date">Data Diri</div>
+            </div>
+            <div class="greeting-container" style="justify-content: center; flex-direction: column; text-align: center; margin-top: 10px;">
+                <div class="profile-avatar" style="width: 80px; height: 80px; font-size: 32px; margin-bottom: 15px;">Z</div>
+                <h1 class="greeting-text">Zavandha Fahmi</h1>
+                <p class="header-subtitle" style="margin-top: 5px;">Kelas 7F • SMP Negeri 1</p>
+            </div>
+        </header>
+        <div class="content">
+            <div class="card anim-fade-up delay-1" style="flex-direction: column; align-items: flex-start;">
+                <div class="card-title mb-3">Statistik Belajar</div>
+                <div style="display: flex; width: 100%; justify-content: space-between; text-align: center;">
+                    <div><div style="font-size: 20px; font-weight: 800; color: #6366F1;">12</div><div class="text-sm" style="color: var(--text-muted);">Ujian</div></div>
+                    <div><div style="font-size: 20px; font-weight: 800; color: #10B981;">85</div><div class="text-sm" style="color: var(--text-muted);">Rata-rata</div></div>
+                    <div><div style="font-size: 20px; font-weight: 800; color: #F59E0B;">A</div><div class="text-sm" style="color: var(--text-muted);">Predikat</div></div>
+                </div>
+            </div>
+            
+            <div class="card anim-fade-up delay-2">
+                <div class="card-text">
+                    <div class="card-title">Pengaturan Aplikasi</div>
+                    <div class="card-desc">Ubah nama, kelas, atau reset data</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= BOTTOM NAVIGATION ================= -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchPage('beranda', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span class="nav-label">Beranda</span>
+        </button>
+        <button class="nav-item" onclick="switchPage('latihan', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span class="nav-label">Latihan</span>
+        </button>
+        <button class="nav-item" onclick="switchPage('ujian', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <span class="nav-label">Ujian</span>
+        </button>
+        <button class="nav-item" onclick="switchPage('profil', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="nav-label">Profil</span>
+        </button>
+    </nav>
+
+    <!-- ================= MODALS ================= -->
+    
+    <!-- AI Prompt Modal -->
+    <div class="modal-overlay" id="ai-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Edit Soal Pake AI Lain 🤖</div>
+                <button class="modal-close" onclick="closeModal('ai-modal')">&times;</button>
+            </div>
+            <p class="text-sm mb-3" style="color: var(--text-muted);">Salin kode prom di bawah ini, lalu tempel ke AI lain (ChatGPT, Gemini, Claude, dll) beserta soal kisi-kisi kamu.</p>
+            
+            <div class="prompt-box" id="ai-prompt-text">"Tolong buatkan / editkan soal ujian untuk saya.
+Aturannya:
+1. Kalau ABCD nya gak ada -> dibikinin. Buatkan A B C D di bawah nomor soal itu.
+2. Kalau jawaban nya masih isian / essay / titik-titik -> diubah jadi ABCD.
+3. Jawaban + penjelasan harus di bawah nomor itu aja.
+Formatnya:
+1. [Soal nya]
+A. [Pilihan]
+B. [Pilihan]
+C. [Pilihan]
+D. [Pilihan]
+Jawaban: B. [Jawaban Benar]
+Penjelasan: [Cara hitungnya, bahasa anak SMP]
+Buatkan sampai selesai, jangan 0 soal."</div>
+            
+            <button class="copy-btn" id="copy-btn" onclick="copyPrompt()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                SALIN KODE PROM
+            </button>
+            
+            <div class="mt-3">
+                <p class="text-sm font-bold mb-2">Sudah dapat hasil dari AI?</p>
+                <textarea id="manual-paste-area" class="prompt-box" style="width:100%; min-height: 100px; resize: vertical; font-family: inherit;" placeholder="Paste hasil dari AI di sini..."></textarea>
+                <button class="btn-primary mt-3" onclick="processManualPaste()">Proses Jadi Soal</button>
+            </div>
+        </div>
+    </div>
+
 </div>
 
 <script>
-(()=>{
-'use strict';
-const $=s=>document.querySelector(s);
-const D2R=Math.PI/180;
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const ZMAX=100,ZMIN=0.6;
+    // ================= STATE & DATA =================
+    let currentPage = 'beranda';
+    let questions = [];
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let answeredState = {}; // { questionIndex: { selected: int, correct: bool } }
+    let isLocked = false;
 
-const stage=$('#stage'),video=$('#video');
-const FILTERS=[
-  {n:'Normal',f:'none'},
-  {n:'Hitam Putih',f:'grayscale(1)'},
-  {n:'Sepia',f:'sepia(.9)'},
-  {n:'Vivid',f:'saturate(1.6) contrast(1.1)'},
-  {n:'Dingin',f:'saturate(1.1) hue-rotate(-15deg) brightness(1.03)'},
-  {n:'Hangat',f:'sepia(.35) saturate(1.3) hue-rotate(-10deg)'},
-  {n:'Vintage',f:'sepia(.5) contrast(.9) brightness(1.1) saturate(.8)'},
-  {n:'Kontras',f:'contrast(1.4) brightness(.95)'},
-  {n:'Negatif',f:'invert(1)'}
-];
+    // Sample Data (Fallback if no upload)
+    const sampleQuestions = [
+        {
+            soal: "Hasil dari -15 + 25 - (-10) adalah ....",
+            pilihan: ["10", "20", "30", "40"],
+            jawabanBenar: 1, // B
+            penjelasan: "Langkah Jitu: -15 + 25 + 10 = 10 + 10 = 20.",
+            trik: "Ingat, minus bertemu minus jadi plus. Kerjakan berurutan dari kiri."
+        },
+        {
+            soal: "Proses pembuatan makanan pada tumbuhan hijau dengan bantuan cahaya matahari disebut ....",
+            pilihan: ["Respirasi", "Fotosintesis", "Transpirasi", "Fermentasi"],
+            jawabanBenar: 1, // B
+            penjelasan: "Langkah Jitu: Tumbuhan menyerap air dan CO2, diolah dengan cahaya menjadi makanan.",
+            trik: "Foto = Cahaya, Sintesis = Membuat. Jadi Fotosintesis = membuat makanan dengan cahaya."
+        },
+        {
+            soal: "Hasil dari 1/2 + 1/3 adalah ....",
+            pilihan: ["2/5", "1/6", "5/6", "2/6"],
+            jawabanBenar: 2, // C
+            penjelasan: "Langkah Jitu: KPK 2 dan 3 adalah 6. 3/6 + 2/6 = 5/6.",
+            trik: "Kalikan silang: (1x3 + 1x2) / (2x3) = 5/6."
+        }
+    ];
 
-const S={
-  stab:true, lock:false, lockedAngle:0, manualDeg:0,
-  gyro:null,                 // null=belum tahu, true=ada, false=tidak ada
-  tilt:0, tiltA:0, tiltS:0, motion:false, shake:true, hg:0, hb:0, tx:0, ty:0, mgv:1,           // kemiringan HP (derajat, + = ke kanan)
-  sx:0, sxS:0, uz:0, uzS:0,
-  cur:0,
-  mode:'photo', facing:'environment', stream:null, track:null,
-  hasTorch:false, hw:false, hwMin:1, hwMax:1, zoom:1, dz:1, dzCur:1,
-  filter:0, bright:1, flash:false, timer:0, burst:false,
-  grid:false, sharp:true, date:false,
-  busy:false, counting:false, cancel:false, shots:[]
-};
+    // Initialize with sample for demo
+    questions = JSON.parse(JSON.stringify(sampleQuestions));
 
-let toastT;
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+    // ================= NAVIGATION =================
+    function switchPage(pageId, btnElement) {
+        if (currentPage === pageId) return;
 
-/* ---------- filter + kecerahan ---------- */
-function curFilter(){
-  const p=[];const f=FILTERS[S.filter].f;
-  if(f!=='none')p.push(f);
-  if(S.bright!==1)p.push(`brightness(${S.bright})`);
-  return p.length?p.join(' '):'none';
-}
-function applyFilter(){video.style.filter=curFilter()}
+        // Nav styling
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        if (btnElement) btnElement.classList.add('active');
 
-/* ---------- kamera ---------- */
-async function startCam(){
-  try{
-    if(S.stream)S.stream.getTracks().forEach(t=>t.stop());
-    S.stream=await navigator.mediaDevices.getUserMedia({
-      video:{facingMode:{ideal:S.facing},width:{ideal:1600},height:{ideal:1200}},audio:false});
-    video.srcObject=S.stream;
-    S.track=S.stream.getVideoTracks()[0];
-    const caps=(S.track.getCapabilities&&S.track.getCapabilities())||{};
-    S.hasTorch=!!caps.torch;
-    if(caps.zoom){S.hw=true;S.hwMin=caps.zoom.min||1;S.hwMax=caps.zoom.max||1}
-    else{S.hw=false;S.hwMin=1;S.hwMax=1}
-    S.dz=1;S.dzCur=1;
-    setZoom(1);
-    video.style.transform=S.facing==='user'?'scaleX(-1)':'none';
-  }catch(e){
-    toast('Kamera tidak bisa dibuka. Izinkan akses kamera & buka lewat HTTPS.');
-  }
-}
+        // Page transition
+        const currentEl = document.getElementById('page-' + currentPage);
+        const nextEl = document.getElementById('page-' + pageId);
 
-/* ---------- zoom sampai 100× : zoom optik/hardware dulu, sisanya digital ---------- */
-const zFromSlider=v=>ZMIN*Math.pow(ZMAX/ZMIN,v/1000);
-const sliderFromZ=z=>Math.log(z/ZMIN)/Math.log(ZMAX/ZMIN)*1000;
-let warned05=false;
-let zBusy=false,zWant=null;
-function applyHwZoom(z){
-  zWant=z;if(zBusy||!S.track)return;zBusy=true;
-  (async()=>{
-    while(zWant!==null){
-      const v=zWant;zWant=null;
-      try{await S.track.applyConstraints({advanced:[{zoom:v}]})}catch(e){}
+        currentEl.classList.remove('active');
+        currentEl.classList.add('slide-out');
+        
+        setTimeout(() => {
+            currentEl.classList.remove('slide-out');
+            nextEl.classList.add('active');
+            currentPage = pageId;
+            window.scrollTo(0, 0);
+
+            // Trigger fade ups inside new page
+            const anims = nextEl.querySelectorAll('.anim-fade-up');
+            anims.forEach(el => {
+                el.style.animation = 'none';
+                el.offsetHeight; /* trigger reflow */
+                el.style.animation = null; 
+            });
+
+        }, 300);
     }
-    zBusy=false;
-  })();
-}
-function setZoom(v){
-  v=clamp(v,ZMIN,ZMAX);S.zoom=v;
-  $('#zoom').value=sliderFromZ(v);
-  $('#zoomVal').textContent=(v<10?v.toFixed(1):Math.round(v))+'×';
-  [...$('#zPre').children].forEach(c=>c.classList.toggle('on',Math.abs(+c.dataset.z-v)<0.06*+c.dataset.z));
-  let hwPart=1;
-  if(S.hw){hwPart=clamp(v,S.hwMin,S.hwMax);applyHwZoom(hwPart)}
-  S.dz=v/hwPart;                    // sisa zoom dikerjakan digital
-}
-$('#zoom').oninput=e=>setZoom(zFromSlider(+e.target.value));
-[0.6,1,2,5,10,25,50,100].forEach(z=>{
-  const c=document.createElement('button');
-  c.className='chip';c.dataset.z=z;c.textContent=z+'×';
-  c.onclick=()=>setZoom(z);
-  $('#zPre').appendChild(c);
-});
 
-async function setTorch(on){
-  if(!S.hasTorch||!S.track)return false;
-  try{await S.track.applyConstraints({advanced:[{torch:on}]});return true}catch(e){return false}
-}
-
-/* ---------- sensor kemiringan (gyro) ---------- */
-function onOri(e){
-  if(e.beta==null||e.gamma==null)return;
-  S.gyro=true;
-  const b=e.beta*D2R,g=e.gamma*D2R;
-  const ux=-Math.cos(b)*Math.sin(g),uy=Math.sin(b),uz=Math.cos(b)*Math.cos(g);
-  const a=((screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(window.orientation||0))*D2R;
-  const sx=ux*Math.cos(a)-uy*Math.sin(a);
-  const sy=ux*Math.sin(a)+uy*Math.cos(a);
-  S.sx=sx;S.uz=uz;
-  if(Math.hypot(sx,sy)>0.3){S.tiltA=-Math.atan2(sx,sy)/D2R;if(!S.motion)S.tilt=S.tiltA}
-}
-let lastM=0;
-function onMotion(e){
-  const r=e.rotationRate;if(!r||r.alpha==null||r.beta==null)return;
-  const now=performance.now(),dt=clamp((now-lastM)/1000,0,.05);lastM=now;
-  if(!dt)return;
-  if(!S.motion){S.motion=true;S.tilt=S.tiltA}
-  // roll: integrasi gyro (tanpa lag) + koreksi pelan dari akselerometer (anti-drift)
-  S.tilt=angDiff(S.tilt-r.alpha*dt,0);
-  S.tilt=angDiff(S.tilt+angDiff(S.tiltA,S.tilt)*(1-Math.exp(-dt/.6)),0);
-  // getaran tangan: komponen cepat dari rotasi (high-pass, tau .35s)
-  const k=1-dt/.35;
-  S.hg=S.hg*k+r.gamma*D2R*dt;
-  S.hb=S.hb*k+r.beta*D2R*dt;
-}
-let sensorStarted=false;
-async function startSensors(){
-  if(sensorStarted)return;
-  if(!('DeviceOrientationEvent' in window)){S.gyro=false;noGyro();return}
-  try{
-    if(typeof DeviceOrientationEvent.requestPermission==='function'){
-      const r=await DeviceOrientationEvent.requestPermission();
-      if(r!=='granted'){S.gyro=false;noGyro();return}
+    // ================= MODAL SYSTEM =================
+    function openModal(id) {
+        document.getElementById(id).classList.add('open');
     }
-  }catch(e){return}
-  sensorStarted=true;
-  window.addEventListener('deviceorientation',onOri,true);
-  window.addEventListener('devicemotion',onMotion,true);
-  setTimeout(()=>{if(S.gyro!==true){S.gyro=false;noGyro()}else uiUpdate()},2000);
-}
-function noGyro(){
-  toast('Gyro tidak tersedia di HP/browser ini. Geser slider untuk memutar video.');
-  uiUpdate();
-}
-const firstTouch=()=>{startSensors();if(sensorStarted)window.removeEventListener('pointerdown',firstTouch)};
-window.addEventListener('pointerdown',firstTouch);
-startSensors();
-
-/* ---------- geometri ---------- */
-function coverScale(th,W,H){
-  th=Math.abs(th)%Math.PI; if(th>Math.PI/2)th=Math.PI-th;
-  const c=Math.cos(th),s=Math.sin(th);
-  return Math.max(c+(H/W)*s,(W/H)*s+c);
-}
-/* zoom 0.5-1×: dari 'cover' (1×) pelan-pelan ke 'contain' = seluruh frame sensor terlihat (sudut pandang maksimum) */
-function wideRC(){const vw=video.videoWidth||1,vh=video.videoHeight||1,W=innerWidth,H=innerHeight;
-  return Math.min(W/vw,H/vh)/Math.max(W/vw,H/vh)}
-const wideG=f=>(Math.max(f,.6)-.6)/.4;
-const angDiff=(t,c)=>((t-c+540)%360+360)%360-180;
-
-/* ---------- loop animasi ---------- */
-let last=performance.now(),lastTxt='',isWide=false,lastTr='';
-const level=$('#level'),bubble=$('#bubble'),info=$('#tiltInfo');
-function loop(t){
-  const dt=Math.min(.1,(t-last)/1000);last=t;
-  let target;
-  if(S.lock)target=S.lockedAngle;
-  else if(!S.stab)target=0;
-  else if(S.gyro===false)target=S.manualDeg;
-  else target=-S.tilt;
-  const err=angDiff(target,S.cur);
-  S.cur+=err*(1-Math.exp(-dt/clamp(.18/(1+Math.abs(err)*.8),.025,.18)));
-  S.dzCur+=(S.dz-S.dzCur)*(1-Math.exp(-dt/.08));
-  S.tiltS+=angDiff(S.tilt,S.tiltS)*(1-Math.exp(-dt/.08));
-  S.sxS+=(S.sx-S.sxS)*(1-Math.exp(-dt/.06));
-  S.uzS+=(S.uz-S.uzS)*(1-Math.exp(-dt/.06));
-
-  const f=S.dzCur,wide=f<1;
-  const shk=S.shake&&S.motion&&!S.lock;
-  S.mgv+=((shk&&!wide?1.06:1)-S.mgv)*(1-Math.exp(-dt/.2));
-  let tx=0,ty=0;
-  if(shk){
-    const W=innerWidth,H=innerHeight,k=.8*Math.max(W,H);
-    const dx=-k*S.hg,dy=(S.facing==='environment'?1:-1)*k*S.hb;
-    const a=((screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(window.orientation||0))*D2R;
-    tx=clamp(dx*Math.cos(a)-dy*Math.sin(a),-.03*W,.03*W);
-    ty=clamp(-(dx*Math.sin(a)+dy*Math.cos(a)),-.03*H,.03*H);
-  }
-  S.tx=tx;S.ty=ty;
-  if(wide!==isWide){isWide=wide;video.style.objectFit=wide?'contain':'cover'}
-  const cs=coverScale(S.cur*D2R,innerWidth,innerHeight);
-  const sc=(wide?1+(cs-1)*wideG(f):cs)*(wide?Math.pow(1/wideRC(),wideG(f)):f*S.mgv);
-  const tr=`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) rotate(${S.cur.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-  if(tr!==lastTr){stage.style.transform=tr;lastTr=tr}
-
-  const R=26;
-  bubble.style.transform=`translate(${(clamp(S.sxS/.5,-1,1)*R).toFixed(1)}px,${(clamp(S.uzS/.5,-1,1)*R).toFixed(1)}px)`;
-  level.classList.toggle('ok',Math.abs(S.tiltS)<1.5&&S.gyro===true);
-
-  let txt,ok=false;
-  const n=Math.round(Math.abs(S.tiltS));
-  if(S.lock){txt=`🔒 Terkunci (${Math.round(S.lockedAngle)}°)`}
-  else if(S.gyro===false){
-    const m=Math.round(Math.abs(S.manualDeg));
-    txt=m<1?'Manual: 0°':`Manual: putar ${m}° ke ${S.manualDeg>0?'kanan':'kiri'}`;
-    if(!S.stab)txt+=' (OFF)';
-  }else{
-    if(n<1){txt='Lurus ✓';ok=true}
-    else txt=`Miring ${n}° ke ${S.tiltS>0?'kanan':'kiri'}`;
-    if(!S.stab)txt+=' (Stabilizer OFF)';
-  }
-  if(txt!==lastTxt){info.textContent=txt;lastTxt=txt}
-  info.classList.toggle('ok',ok&&S.stab);
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);
-
-/* ---------- tombol ---------- */
-function uiUpdate(){
-  const T=(id,on)=>$(id).classList.toggle('on',!!on);
-  T('#bStab',S.stab);T('#bLock',S.lock);T('#bShake',S.shake);T('#bFlash',S.flash);T('#bTimer',S.timer>0);
-  T('#bBurst',S.burst);T('#bGrid',S.grid);T('#bSharp',S.sharp);T('#bDate',S.date);
-  $('#tmv').textContent=S.timer?S.timer+'s':'';
-  $('#manualBox').classList.toggle('show',S.gyro===false&&!S.lock);
-  $('#grid').classList.toggle('show',S.grid);
-  T('#mPhoto',S.mode==='photo');T('#mVideo',S.mode==='video');
-  $('#shutter').classList.toggle('vid',S.mode==='video');
-}
-const oo=v=>v?'ON':'OFF';
-$('#bStab').onclick=()=>{S.stab=!S.stab;if(!S.stab)S.lock=false;startSensors();uiUpdate();toast('Stabilizer: '+oo(S.stab))};
-$('#bLock').onclick=()=>{
-  if(!S.stab&&!S.lock){toast('Nyalakan Stabilizer dulu');return}
-  S.lock=!S.lock;
-  if(S.lock)S.lockedAngle=S.cur;
-  uiUpdate();toast('Kunci rotasi: '+oo(S.lock));
-};
-$('#manualRange').oninput=e=>{S.manualDeg=+e.target.value;$('#manualVal').textContent=Math.round(S.manualDeg)+'°'};
-$('#bShake').onclick=()=>{S.shake=!S.shake;S.hg=S.hb=0;uiUpdate();toast('Anti-getar: '+oo(S.shake))};
-$('#bFlash').onclick=()=>{S.flash=!S.flash;uiUpdate();toast('Flash: '+oo(S.flash))};
-$('#bTimer').onclick=()=>{S.timer=S.timer===0?3:S.timer===3?10:0;uiUpdate();toast('Timer: '+(S.timer?S.timer+' detik':'OFF'))};
-$('#bBurst').onclick=()=>{S.burst=!S.burst;uiUpdate();toast('Burst: '+oo(S.burst))};
-$('#bGrid').onclick=()=>{S.grid=!S.grid;uiUpdate();toast('Grid: '+oo(S.grid))};
-$('#bSharp').onclick=()=>{S.sharp=!S.sharp;uiUpdate();toast('Tajamkan foto: '+oo(S.sharp))};
-$('#bDate').onclick=()=>{S.date=!S.date;uiUpdate();toast('Cap tanggal: '+oo(S.date))};
-$('#bSwitch').onclick=async()=>{
-  if(rec)await stopRec();
-  S.facing=S.facing==='user'?'environment':'user';
-  await startCam();
-};
-$('#mPhoto').onclick=()=>{if(!rec){S.mode='photo';uiUpdate()}};
-$('#mVideo').onclick=()=>{if(!rec){S.mode='video';uiUpdate()}};
-$('#bright').oninput=e=>{S.bright=+e.target.value/100;$('#brVal').textContent=e.target.value;applyFilter()};
-
-const fbox=$('#filters');
-FILTERS.forEach((f,i)=>{
-  const c=document.createElement('button');
-  c.className='chip'+(i===0?' on':'');c.textContent=f.n;
-  c.onclick=()=>{
-    S.filter=i;applyFilter();
-    [...fbox.children].forEach((x,j)=>x.classList.toggle('on',j===i));
-  };
-  fbox.appendChild(c);
-});
-
-/* cubit 2 jari = zoom, ketuk 2x = reset zoom 1× */
-const hit=$('#hit'),pts=new Map();let pd=0,pz=1,multi=false,tapT=0,tapX=0,tapY=0,lastTap=0;
-const dist=()=>{const a=[...pts.values()];return Math.hypot(a[0].clientX-a[1].clientX,a[0].clientY-a[1].clientY)};
-hit.addEventListener('pointerdown',e=>{
-  hit.setPointerCapture(e.pointerId);pts.set(e.pointerId,e);
-  if(pts.size===1){tapT=performance.now();tapX=e.clientX;tapY=e.clientY;multi=false}
-  if(pts.size===2){multi=true;pd=dist();pz=S.zoom}
-});
-hit.addEventListener('pointermove',e=>{
-  if(!pts.has(e.pointerId))return;pts.set(e.pointerId,e);
-  if(pts.size===2&&pd)setZoom(pz*dist()/pd);
-});
-const pUp=e=>{
-  const wasOne=pts.size===1&&!multi;
-  pts.delete(e.pointerId);pd=0;
-  if(wasOne&&e.type==='pointerup'){
-    const now=performance.now();
-    if(now-tapT<250&&Math.hypot(e.clientX-tapX,e.clientY-tapY)<12){
-      if(now-lastTap<320){setZoom(1);lastTap=0;toast('Zoom reset 1×')}else lastTap=now;
+    
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
     }
-  }
-};
-hit.addEventListener('pointerup',pUp);hit.addEventListener('pointercancel',pUp);
 
-/* ---------- gambar 1 frame (sudah diluruskan + zoom + filter) ---------- */
-function frameSize(){
-  const vw=video.videoWidth,vh=video.videoHeight,W=innerWidth,H=innerHeight;
-  const cv=Math.max(W/vw,H/vh);
-  return{vw,vh,W,H,outW:Math.round(W/cv),outH:Math.round(H/cv)};
-}
-function drawTo(x,outW,outH){
-  const vw=video.videoWidth,vh=video.videoHeight,f=S.dzCur,wide=f<1;
-  const cs=coverScale(S.cur*D2R,innerWidth,innerHeight);
-  const sc=(wide?1+(cs-1)*wideG(f):cs)*(wide?Math.pow(wideRC(),1-wideG(f)):f*S.mgv);
-  x.fillStyle='#000';x.fillRect(0,0,outW,outH);
-  x.save();
-  const rt=outW/innerWidth;
-  x.translate(outW/2+S.tx*rt,outH/2+S.ty*rt);
-  x.rotate(S.cur*D2R);
-  x.scale(sc,sc);
-  if(S.facing==='user')x.scale(-1,1);
-  if('filter' in x)x.filter=curFilter();
-  x.drawImage(video,-vw/2,-vh/2,vw,vh);
-  x.restore();
-}
-function sharpen(c,k){
-  const w=c.width,h=c.height,x=c.getContext('2d');
-  const src=x.getImageData(0,0,w,h),s=src.data;
-  const out=x.createImageData(w,h),o=out.data;o.set(s);
-  for(let y=1;y<h-1;y++){
-    for(let i=(y*w+1)*4,e=i+(w-2)*4;i<e;i+=4){
-      const u=i-w*4,d=i+w*4;
-      for(let ch=0;ch<3;ch++){
-        const v=s[i+ch]*(1+4*k)-k*(s[i-4+ch]+s[i+4+ch]+s[u+ch]+s[d+ch]);
-        o[i+ch]=v<0?0:v>255?255:v;
-      }
+    function openAIPromptModal() {
+        openModal('ai-modal');
     }
-  }
-  x.putImageData(out,0,0);
-}
-function stamp(x,w,h){
-  const txt=new Date().toLocaleString('id-ID');
-  const fs=Math.max(14,Math.round(w*0.035));
-  x.font=`600 ${fs}px sans-serif`;x.textAlign='right';x.textBaseline='bottom';
-  x.fillStyle='#ffb020';x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=fs*.25;
-  x.fillText(txt,w-fs*.6,h-fs*.6);
-}
-let warnedFilter=false;
-async function shoot(){
-  if(!video.videoWidth)return;
-  const {outW,outH}=frameSize();
-  const c=document.createElement('canvas');c.width=outW;c.height=outH;
-  const x=c.getContext('2d');
-  drawTo(x,outW,outH);
-  if(!('filter' in x)&&(S.filter!==0||S.bright!==1)&&!warnedFilter){warnedFilter=true;toast('Browser ini belum bisa menyimpan filter/kecerahan ke foto')}
-  if(S.sharp)sharpen(c,S.zoom>8?.6:S.zoom>2?.45:.3);   // zoom besar = foto dipertajam
-  if(S.date)stamp(x,outW,outH);
-  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));
-  if(!blob)return;
-  const url=URL.createObjectURL(blob);
-  S.shots.unshift({url,blob,video:false,ext:'jpg'});
-  $('#thumb').style.backgroundImage=`url(${url})`;
-  const fx=$('#flashfx');fx.style.transition='none';fx.style.opacity='.55';
-  requestAnimationFrame(()=>{fx.style.transition='opacity .25s';fx.style.opacity='0'});
-  if(navigator.vibrate)navigator.vibrate(25);
-}
-async function countdown(sec){
-  S.counting=true;S.cancel=false;
-  const el=$('#count');
-  for(let i=sec;i>0;i--){
-    if(S.cancel)break;
-    el.textContent=i;el.classList.add('show');
-    await sleep(1000);
-    el.classList.remove('show');await sleep(60);
-  }
-  S.counting=false;
-  return !S.cancel;
-}
-async function trigger(){
-  if(S.busy){if(S.counting){S.cancel=true;toast('Timer dibatalkan')}return}
-  S.busy=true;$('#shutter').classList.add('busy');
-  try{
-    if(S.timer>0){const go=await countdown(S.timer);if(!go)return}
-    let torch=false,screenFlash=false;
-    if(S.flash&&!(rec&&rec.torch)){
-      if(S.facing==='environment'&&S.hasTorch)torch=await setTorch(true);
-      if(!torch){screenFlash=true;const fx=$('#flashfx');fx.style.transition='opacity .1s';fx.style.opacity='.9'}
-      await sleep(350);
+
+    // ================= AI PROMPT LOGIC =================
+    function copyPrompt() {
+        const text = document.getElementById('ai-prompt-text').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const btn = document.getElementById('copy-btn');
+            btn.classList.add('copied');
+            btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> BERHASIL DISALIN ✅`;
+            
+            // Confetti effect
+            confetti({
+                particleCount: 50,
+                spread: 60,
+                origin: { y: 0.8 },
+                colors: ['#10B981', '#34D399', '#059669']
+            });
+
+            setTimeout(() => {
+                btn.classList.remove('copied');
+                btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> SALIN KODE PROM`;
+            }, 3000);
+        });
     }
-    const n=S.burst?5:1;
-    for(let i=0;i<n;i++){await shoot();if(i<n-1)await sleep(220)}
-    if(torch)await setTorch(false);
-    if(screenFlash){const fx=$('#flashfx');fx.style.transition='opacity .3s';fx.style.opacity='0'}
-  }finally{
-    S.busy=false;S.counting=false;$('#shutter').classList.remove('busy');
-  }
-}
-$('#shutter').onclick=()=>{if(S.mode==='video'){rec?stopRec():startRec()}else trigger()};
 
-/* ---------- rekam VIDEO yang juga distabilkan ---------- */
-let rec=null,recStarting=false;
-async function startRec(){
-  if(rec||recStarting)return;
-  if(!video.videoWidth){toast('Kamera belum siap');return}
-  if(!window.MediaRecorder){toast('Browser belum mendukung rekam video');return}
-  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(m=>MediaRecorder.isTypeSupported(m));
-  if(!mime){toast('Format video tidak didukung browser ini');return}
-  recStarting=true;
-  const {outW,outH}=frameSize();
-  const r=Math.min(1,960/Math.max(outW,outH));
-  const c=document.createElement('canvas');
-  c.width=Math.round(outW*r/2)*2;c.height=Math.round(outH*r/2)*2;
-  const x=c.getContext('2d');
-  const cs=c.captureStream(30);
-  let audio=null;
-  try{audio=await navigator.mediaDevices.getUserMedia({audio:true});audio.getAudioTracks().forEach(t=>cs.addTrack(t))}
-  catch(e){toast('Mikrofon tidak diizinkan, video direkam tanpa suara')}
-  const mr=new MediaRecorder(cs,{mimeType:mime,videoBitsPerSecond:5e6});
-  const chunks=[];
-  mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-  rec={mr,c,x,outW,outH,r,t0:performance.now(),audio,torch:false,chunks,mime,lbl:0};
-  mr.onstop=()=>{
-    const ext=mime.includes('mp4')?'mp4':'webm';
-    const blob=new Blob(chunks,{type:mime.split(';')[0]});
-    const url=URL.createObjectURL(blob);
-    const poster=c.toDataURL('image/jpeg',.6);
-    S.shots.unshift({url,blob,video:true,ext});
-    $('#thumb').style.backgroundImage=`url(${poster})`;
-    toast('Video tersimpan di galeri');
-  };
-  if(S.flash&&S.facing==='environment'&&S.hasTorch)rec.torch=await setTorch(true);
-  mr.start(500);
-  recStarting=false;
-  document.body.classList.add('recording');
-  requestAnimationFrame(recTick);
-}
-function recTick(){
-  if(!rec)return;
-  const tn=performance.now();if(tn-(rec.lf||0)<33){requestAnimationFrame(recTick);return}rec.lf=tn;
-  rec.x.setTransform(rec.r,0,0,rec.r,0,0);
-  drawTo(rec.x,rec.outW,rec.outH);
-  if(S.date){rec.x.save();stamp(rec.x,rec.outW,rec.outH);rec.x.restore()}
-  const sec=Math.floor((performance.now()-rec.t0)/1000);
-  if(sec!==rec.lbl){
-    rec.lbl=sec;
-    $('#recBtn').textContent='⏹ '+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
-  }
-  requestAnimationFrame(recTick);
-}
-async function stopRec(){
-  if(!rec)return;
-  const r=rec;rec=null;
-  await new Promise(res=>{const old=r.mr.onstop;r.mr.onstop=()=>{old();res()};try{r.mr.stop()}catch(e){res()}});
-  if(r.audio)r.audio.getTracks().forEach(t=>t.stop());
-  if(r.torch)await setTorch(false);
-  document.body.classList.remove('recording');$('#recBtn').textContent='⏺ 00:00';
-}
-$('#recBtn').onclick=()=>{rec?stopRec():startRec()};
+    function manualPasteMode() {
+        openModal('ai-modal');
+        setTimeout(() => {
+            document.getElementById('manual-paste-area').focus();
+        }, 400);
+    }
 
-/* ---------- galeri ---------- */
-const gal=$('#gallery'),gGrid=$('#gGrid'),gView=$('#gView'),gImg=$('#gImg'),gVid=$('#gVid');
-let curShot=null;
-function openShot(s){
-  curShot=s;
-  gImg.style.display=s.video?'none':'block';
-  gVid.style.display=s.video?'block':'none';
-  if(s.video){gVid.src=s.url}else{gVid.removeAttribute('src');gImg.src=s.url}
-  $('#gSave').href=s.url;
-  $('#gSave').download=(s.video?'video-':'foto-')+Date.now()+'.'+s.ext;
-  gView.classList.add('show');
-}
-$('#thumb').onclick=()=>{
-  if(!S.shots.length){toast('Belum ada foto/video');return}
-  gGrid.innerHTML='';
-  S.shots.forEach(s=>{
-    let el;
-    if(s.video){el=document.createElement('video');el.src=s.url;el.muted=true;el.preload='metadata';el.playsInline=true}
-    else{el=document.createElement('img');el.src=s.url}
-    el.onclick=()=>openShot(s);
-    gGrid.appendChild(el);
-  });
-  $('#gTitle').textContent=`Galeri (${S.shots.length})`;
-  gal.classList.add('show');
-};
-$('#gClose').onclick=()=>gal.classList.remove('show');
-$('#gBack').onclick=()=>{gVid.pause();gView.classList.remove('show')};
-$('#gShare').onclick=async()=>{
-  try{
-    const f=new File([curShot.blob],'media.'+curShot.ext,{type:curShot.blob.type});
-    if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});
-    else toast('Pakai tombol Simpan');
-  }catch(e){}
-};
+    function processManualPaste() {
+        const text = document.getElementById('manual-paste-area').value;
+        if (!text.trim()) {
+            alert("Teks kosong! Paste hasil dari AI terlebih dahulu.");
+            return;
+        }
+        
+        closeModal('ai-modal');
+        document.getElementById('manual-paste-area').value = '';
+        simulateLoadingAndParse(text, "Soal Manual");
+    }
 
-try{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=180;c.getContext('2d').drawImage(im,0,0,180,180);$('#appleIcon').href=c.toDataURL('image/png')};im.src=$('#appleIcon').href}catch(e){}
-uiUpdate();
-startCam();
-})();
+    // ================= UPLOAD & PARSING LOGIC =================
+    async function handleFileUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const statusEl = document.getElementById('upload-status');
+        statusEl.innerHTML = `
+            <div class="skeleton-loader">
+                <div class="spinner"></div>
+                <div class="skeleton-text">Sedang melengkapi ABCD dan jawaban...</div>
+                <div class="progress-container"><div class="progress-fill" style="animation: progressBar 2s ease forwards;"></div></div>
+            </div>
+        `;
+
+        try {
+            let text = "";
+            const ext = file.name.split('.').pop().toLowerCase();
+
+            if (ext === 'pdf') {
+                const arrayBuffer = await file.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                for (let i = 1; i <= pdf.numPages; i++) {
+                    const page = await pdf.getPage(i);
+                    const content = await page.getTextContent();
+                    text += content.items.map(item => item.str).join(' ') + '\n';
+                }
+            } else if (ext === 'docx') {
+                const arrayBuffer = await file.arrayBuffer();
+                const result = await mammoth.extractRawText({ arrayBuffer });
+                text = result.value;
+            } else {
+                throw new Error("Format file tidak didukung.");
+            }
+
+            // Simulate processing time for smooth animation
+            setTimeout(() => {
+                simulateLoadingAndParse(text, file.name.replace(/\.[^/.]+$/, ""));
+            }, 1500);
+
+        } catch (error) {
+            statusEl.innerHTML = `
+                <div style="background: #FEF2F2; border: 1px solid #FECACA; padding: 15px; border-radius: 12px; color: #991B1B; font-size: 13px;">
+                    <strong>Gagal membaca file:</strong> ${error.message}
+                </div>
+            `;
+        }
+        event.target.value = '';
+    }
+
+    function simulateLoadingAndParse(rawText, fileName) {
+        const statusEl = document.getElementById('upload-status');
+        statusEl.innerHTML = `
+            <div class="skeleton-loader">
+                <div class="spinner"></div>
+                <div class="skeleton-text">Mengekstrak soal dan mencocokkan jawaban...</div>
+            </div>
+        `;
+
+        setTimeout(() => {
+            const parsedQuestions = parseTextToQuestions(rawText);
+            
+            if (parsedQuestions.length === 0) {
+                statusEl.innerHTML = `
+                    <div style="background: #FFFBEB; border: 1px solid #FDE68A; padding: 15px; border-radius: 12px; color: #92400E; font-size: 13px; text-align: center;">
+                        <div style="font-size: 30px; margin-bottom: 10px;">⚠️</div>
+                        <strong>Soal tidak terdeteksi atau format tidak sesuai.</strong><br>
+                        Pastikan soal memiliki nomor dan pilihan ABCD.<br><br>
+                        <button class="btn-ai" onclick="openAIPromptModal()">Edit Soal Pake AI Lain</button>
+                    </div>
+                `;
+                return;
+            }
+
+            questions = parsedQuestions;
+            currentQuestionIndex = 0;
+            score = 0;
+            answeredState = {};
+            
+            statusEl.innerHTML = `
+                <div style="background: #ECFDF5; border: 1px solid #A7F3D0; padding: 15px; border-radius: 12px; color: #065F46; font-size: 13px; text-align: center; animation: popIn 0.5s ease;">
+                    <div style="font-size: 30px; margin-bottom: 10px;">✅</div>
+                    <strong>Berhasil mengekstrak ${parsedQuestions.length} soal!</strong><br>
+                    File: ${fileName}
+                </div>
+                <button class="btn-primary mt-3" onclick="startExam()">Mulai Ujian Sekarang</button>
+            `;
+            
+            confetti({ particleCount: 80, spread: 60, origin: { y: 0.8 } });
+        }, 2000);
+    }
+
+    function parseTextToQuestions(text) {
+        const questionsList = [];
+        
+        // Normalize text
+        let normalized = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        
+        // Regex to find question blocks
+        // Looks for: 1. [Question] \n A. [Option] \n B. [Option] ... Jawaban: [Letter] \n Penjelasan: [Text]
+        const blocks = normalized.split(/\n(?=\s*\d+[\.\)]\s)/);
+
+        blocks.forEach(block => {
+            const trimmed = block.trim();
+            if (!trimmed) return;
+
+            // Match question number and text
+            const qMatch = trimmed.match(/^\s*(\d+)[\.\)]\s*([\s\S]*?)(?=\n\s*[A-D][\.\)]|$)/i);
+            if (!qMatch) return;
+
+            let questionText = qMatch[2].trim();
+            
+            // Find options A-D
+            const optRegex = /\n\s*([A-D])[\.\)]\s*([^\n]+)/gi;
+            let options = [];
+            let match;
+            while ((match = optRegex.exec(trimmed)) !== null) {
+                options.push(match[2].trim());
+            }
+
+            // Find answer key
+            let correctAnswer = 0;
+            const ansMatch = trimmed.match(/(?:jawaban|kunci)\s*[:\-]?\s*([A-D])/i);
+            if (ansMatch) {
+                correctAnswer = ['A', 'B', 'C', 'D'].indexOf(ansMatch[1].toUpperCase());
+            }
+
+            // Find explanation
+            let explanation = "";
+            const expMatch = trimmed.match(/(?:penjelasan|pembahasan)\s*[:\-]?\s*([\s\S]*)/i);
+            if (expMatch) {
+                explanation = expMatch[1].trim();
+            }
+
+            // Build question object
+            // If options are missing, generate dummy ABCD so it doesn't break the UI
+            if (options.length < 4) {
+                options = ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"];
+            }
+
+            questionsList.push({
+                soal: questionText,
+                pilihan: options.slice(0, 4), // Max 4 options
+                jawabanBenar: correctAnswer >= 0 ? correctAnswer : 0,
+                penjelasan: explanation || "Pembahasan belum tersedia. Gunakan tombol Edit Soal Pake AI Lain untuk melengkapi.",
+                trik: "Baca soal dengan teliti dan pahami konsep dasarnya."
+            });
+        });
+
+        return questionsList;
+    }
+
+    // ================= EXAM LOGIC =================
+    function startExam() {
+        currentQuestionIndex = 0;
+        score = 0;
+        answeredState = {};
+        isLocked = false;
+        switchPage('ujian', document.querySelectorAll('.nav-item')[2]);
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        if (!questions || questions.length === 0) {
+            document.getElementById('exam-content').innerHTML = `
+                <div class="text-center mt-3" style="padding: 40px 0;">
+                    <div style="font-size: 50px; margin-bottom: 15px;">📝</div>
+                    <h3 style="font-weight: 700; margin-bottom: 10px;">Belum Ada Soal</h3>
+                    <button class="btn-primary" onclick="switchPage('latihan')" style="width: auto; margin: 0 auto;">Ke Halaman Upload</button>
+                </div>
+            `;
+            return;
+        }
+
+        const q = questions[currentQuestionIndex];
+        const content = document.getElementById('exam-content');
+        
+        // Calculate current score for this specific question (0 or 1)
+        const currentQState = answeredState[currentQuestionIndex];
+        const currentScore = currentQState?.correct ? 1 : 0;
+
+        // Update header
+        document.getElementById('exam-title').textContent = `Soal ${currentQuestionIndex + 1} dari ${questions.length}`;
+        document.getElementById('exam-subtitle').textContent = `Topik: Umum`;
+
+        let optionsHtml = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        
+        q.pilihan.forEach((opt, i) => {
+            let classes = 'option-item';
+            let isSelected = false;
+            let isAnswered = currentQState !== undefined;
+
+            if (isAnswered) {
+                classes += ' disabled';
+                if (i === currentQState.selected) {
+                    classes += currentQState.correct ? ' correct' : ' wrong';
+                    isSelected = true;
+                } else if (i === q.jawabanBenar && !currentQState.correct) {
+                    classes += ' correct'; // Show right answer if wrong
+                } else {
+                    classes += ' dimmed';
+                }
+            }
+
+            optionsHtml += `
+                <div class="${classes}" onclick="selectOption(${i})">
+                    <div class="option-letter">${letters[i]}</div>
+                    <div class="option-text">${opt}</div>
+                </div>
+            `;
+        });
+
+        // Build Feedback HTML
+        let feedbackHtml = '';
+        if (currentQState) {
+            const isCorrect = currentQState.correct;
+            feedbackHtml = `
+                <div class="feedback-box ${isCorrect ? 'correct' : 'wrong'} show">
+                    <div class="feedback-title">
+                        ${isCorrect ? '✅ Mantap! Jawabanmu Benar' : `❌ Kurang Tepat — Jawaban Benar: ${letters[q.jawabanBenar]}`}
+                    </div>
+                    
+                    <div class="feedback-section">
+                        <div class="feedback-section-title">🎯 Inti Soal:</div>
+                        <div class="feedback-section-text">${q.soal}</div>
+                    </div>
+                    
+                    <div class="feedback-section">
+                        <div class="feedback-section-title">📝 Langkah Jitu:</div>
+                        <div class="feedback-section-text">${q.penjelasan}</div>
+                    </div>
+                    
+                    <div class="trik-box">
+                        <div class="trik-title">⚡ Trik Cepat Biar Ingat:</div>
+                        <div class="trik-text">${q.trik}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        content.innerHTML = `
+            <div class="exam-header-info anim-fade-up delay-1">
+                <div class="exam-badge">SOAL NO. ${currentQuestionIndex + 1}</div>
+                <div class="exam-score">Benar: ${currentScore}/1</div>
+            </div>
+
+            <div class="question-box anim-fade-up delay-2">
+                <div class="question-text">${q.soal}</div>
+            </div>
+
+            <div class="options-list anim-fade-up delay-3" id="options-container">
+                ${optionsHtml}
+            </div>
+
+            ${feedbackHtml}
+
+            <div class="flex gap-2 mt-3 anim-fade-up delay-4" style="margin-bottom: 30px;">
+                <button class="btn-primary" style="background: #E2E8F0; color: #475569; box-shadow: none;" onclick="prevQuestion()" ${currentQuestionIndex === 0 ? 'disabled style="opacity:0.5;"' : ''}>Sebelumnya</button>
+                <button class="btn-primary" onclick="nextQuestion()" id="btn-next">${currentQuestionIndex === questions.length - 1 ? 'Selesai' : 'Lanjut'}</button>
+            </div>
+        `;
+    }
+
+    function selectOption(selectedIndex) {
+        if (isLocked || answeredState[currentQuestionIndex]) return; // Prevent multiple clicks
+
+        const q = questions[currentQuestionIndex];
+        const isCorrect = selectedIndex === q.jawabanBenar;
+
+        // Add shake animation to clicked option immediately
+        const options = document.querySelectorAll('#options-container .option-item');
+        options[selectedIndex].style.animation = 'shake 0.4s ease';
+        
+        setTimeout(() => {
+            isLocked = true;
+            answeredState[currentQuestionIndex] = {
+                selected: selectedIndex,
+                correct: isCorrect
+            };
+
+            if (isCorrect) {
+                score++;
+                triggerCelebration();
+            } else {
+                // Haptic feedback (if supported)
+                if (navigator.vibrate) navigator.vibrate(100);
+            }
+
+            renderQuestion(); // Re-render to show states and feedback
+        }, 400); // Wait for shake animation
+    }
+
+    function triggerCelebration() {
+        // Confetti
+        confetti({
+            particleCount: 150,
+            spread: 80,
+            origin: { y: 0.6 },
+            colors: ['#10B981', '#34D399', '#3B82F6', '#8B5CF6']
+        });
+
+        // Sound "Yeay!"
+        if ('speechSynthesis' in window) {
+            const utterance = new SpeechSynthesisUtterance("Yeay! Jawabanmu benar!");
+            utterance.lang = 'id-ID';
+            utterance.rate = 1.1;
+            utterance.pitch = 1.2;
+            window.speechSynthesis.speak(utterance);
+        }
+    }
+
+    function nextQuestion() {
+        if (currentQuestionIndex < questions.length - 1) {
+            currentQuestionIndex++;
+            isLocked = false;
+            
+            // Slide transition
+            const content = document.getElementById('exam-content');
+            content.style.animation = 'slideInRight 0.3s ease forwards';
+            setTimeout(() => {
+                renderQuestion();
+                content.style.animation = '';
+            }, 300);
+            
+        } else {
+            finishExam();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            isLocked = false;
+            
+            // Slide transition
+            const content = document.getElementById('exam-content');
+            content.style.animation = 'slideInLeft 0.3s ease forwards';
+            setTimeout(() => {
+                renderQuestion();
+                content.style.animation = '';
+            }, 300);
+        }
+    }
+
+    function finishExam() {
+        const totalQuestions = questions.length;
+        const finalScore = Math.round((score / totalQuestions) * 100);
+        
+        // Trigger big confetti
+        const duration = 3000;
+        const end = Date.now() + duration;
+
+        (function frame() {
+            confetti({
+                particleCount: 5,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: ['#3B82F6', '#8B5CF6', '#10B981']
+            });
+            confetti({
+                particleCount: 5,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: ['#3B82F6', '#8B5CF6', '#10B981']
+            });
+
+            if (Date.now() < end) {
+                requestAnimationFrame(frame);
+            }
+        }());
+
+        // Count up animation for score
+        let count = 0;
+        const scoreDisplay = document.createElement('div');
+        scoreDisplay.style.cssText = "font-size: 64px; font-weight: 800; color: #6366F1; text-align: center; margin: 20px 0;";
+        scoreDisplay.textContent = "0";
+        
+        document.getElementById('exam-content').innerHTML = `
+            <div class="text-center" style="padding: 30px 0;">
+                <div style="font-size: 50px; margin-bottom: 10px;">🏆</div>
+                <h2 style="font-weight: 800; font-size: 24px; margin-bottom: 5px;">Ujian Selesai!</h2>
+                <p class="text-sm" style="color: var(--text-muted);">Kerja bagus, Zavandha!</p>
+            </div>
+        `;
+        document.getElementById('exam-content').appendChild(scoreDisplay);
+
+        const interval = setInterval(() => {
+            count += Math.ceil(finalScore / 20); // increment
+            if (count >= finalScore) {
+                count = finalScore;
+                clearInterval(interval);
+            }
+            scoreDisplay.textContent = count;
+        }, 50);
+
+        const buttonContainer = document.createElement('div');
+        buttonContainer.className = "mt-3 anim-fade-up";
+        buttonContainer.innerHTML = `
+            <div style="background: #F8FAFC; border-radius: 16px; padding: 15px; margin-bottom: 20px; display: flex; justify-content: space-around;">
+                <div class="text-center">
+                    <div style="font-weight: 800; font-size: 18px; color: #10B981;">${score}</div>
+                    <div class="text-sm" style="color: var(--text-muted);">Benar</div>
+                </div>
+                <div class="text-center">
+                    <div style="font-weight: 800; font-size: 18px; color: #EF4444;">${totalQuestions - score}</div>
+                    <div class="text-sm" style="color: var(--text-muted);">Salah</div>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="startExam()">Ulangi Ujian</button>
+            <button class="btn-primary mt-2" style="background: #E2E8F0; color: #475569; box-shadow: none;" onclick="switchPage('beranda')">Kembali ke Beranda</button>
+        `;
+        document.getElementById('exam-content').appendChild(buttonContainer);
+    }
+
+    // ================= INIT =================
+    document.addEventListener('DOMContentLoaded', () => {
+        // Set current date
+        const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        const now = new Date();
+        document.getElementById('current-date').textContent = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+        // Set PDF worker
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+    });
+
 </script>
 </body>
 </html>
