@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Zavandha - Belajar Bersama</title>
+    <link rel="icon" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -103,6 +104,10 @@
         .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 13px; }
         .hamburger { cursor: pointer; width: 24px; height: 24px; display: flex; flex-direction: column; justify-content: space-around; }
         .hamburger span { display: block; height: 2px; background: white; border-radius: 2px; }
+
+        /* CSS PROFIL BARU */
+        .profile-avatar { width: 45px; height: 45px; border-radius: 50%; overflow: hidden; border: none; cursor: pointer; flex-shrink: 0; }
+        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
         
         .greeting-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
         .badges { display: flex; gap: 8px; margin-bottom: 15px; }
@@ -214,11 +219,31 @@
         .modal-overlay.open .modal-content { transform: translateY(0); }
         .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 15px; }
         
-        /* Kalkulator */
-        .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-        .calc-btn { background: var(--white); padding: 20px 0; text-align: center; font-size: 20px; font-weight: 600; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border-color); cursor: pointer; }
+        /* ================= KALKULATOR (FIXED LAYOUT) ================= */
+        .calc-grid { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 10px; 
+            padding-bottom: 90px; /* Agar tidak tertutup bottom nav */
+        }
+        .calc-btn { 
+            background: var(--white); 
+            padding: 15px 0; 
+            text-align: center; 
+            font-size: 20px; 
+            font-weight: 600; 
+            border-radius: 12px; 
+            box-shadow: var(--shadow); 
+            border: 1px solid var(--border-color); 
+            cursor: pointer; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 65px; /* Tinggi seragam */
+        }
         .calc-btn:active { background: var(--bg-color); }
         .calc-btn.op { color: var(--primary); background: var(--primary-light); }
+        .calc-btn.span-2 { grid-column: span 2; }
         .calc-display { background: var(--white); padding: 20px; border-radius: 12px; font-size: 32px; font-weight: 700; text-align: right; margin-bottom: 15px; box-shadow: var(--shadow); border: 1px solid var(--border-color); overflow-x: auto; }
 
         .hidden { display: none !important; }
@@ -272,7 +297,13 @@
                 <div class="hamburger" onclick="toggleSidebar()">
                     <span></span><span></span><span></span>
                 </div>
-                <div id="date-display">Selasa, 01 Desember 2026</div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div id="date-display" style="font-weight: 500;">Selasa, 01 Desember 2026</div>
+                    <!-- FOTO PROFIL BARU -->
+                    <div class="profile-avatar" onclick="switchPage('profil')">
+                        <img src="favicon.png" alt="Profil">
+                    </div>
+                </div>
             </div>
             <div class="greeting-title">Halo, Zavandha Fahmi Ammar</div>
             <div class="badges">
@@ -484,27 +515,36 @@
             <div id="calc-standard" class="hidden">
                 <div class="calc-display" id="calc-screen">0</div>
                 <div class="calc-grid">
+                    <!-- Baris 1 -->
                     <div class="calc-btn op" onclick="calcInput('C')">C</div>
                     <div class="calc-btn op" onclick="calcInput('DEL')">⌫</div>
                     <div class="calc-btn op" onclick="calcInput('%')">%</div>
                     <div class="calc-btn op" onclick="calcInput('/')">÷</div>
+                    
+                    <!-- Baris 2 -->
                     <div class="calc-btn" onclick="calcInput('7')">7</div>
                     <div class="calc-btn" onclick="calcInput('8')">8</div>
                     <div class="calc-btn" onclick="calcInput('9')">9</div>
                     <div class="calc-btn op" onclick="calcInput('*')">×</div>
+                    
+                    <!-- Baris 3 -->
                     <div class="calc-btn" onclick="calcInput('4')">4</div>
                     <div class="calc-btn" onclick="calcInput('5')">5</div>
                     <div class="calc-btn" onclick="calcInput('6')">6</div>
                     <div class="calc-btn op" onclick="calcInput('-')">-</div>
+                    
+                    <!-- Baris 4 -->
                     <div class="calc-btn" onclick="calcInput('1')">1</div>
                     <div class="calc-btn" onclick="calcInput('2')">2</div>
                     <div class="calc-btn" onclick="calcInput('3')">3</div>
                     <div class="calc-btn op" onclick="calcInput('+')">+</div>
-                    <div class="calc-btn" onclick="calcInput('0')" style="grid-column: span 2;">0</div>
+                    
+                    <!-- Baris 5 -->
+                    <div class="calc-btn span-2" onclick="calcInput('0')">0</div>
                     <div class="calc-btn" onclick="calcInput('.')">.</div>
                     <div class="calc-btn op" onclick="calcInput('=')">=</div>
                 </div>
-                <button class="btn-secondary mt-3" onclick="closeStandardCalc()">Kembali ke Menu</button>
+                <button class="btn-secondary mt-3" onclick="closeStandardCalc()" style="margin-bottom: 90px;">Kembali ke Menu</button>
             </div>
         </div>
     </div>
@@ -857,26 +897,22 @@ Materi/Soal:
         });
     }
 
-    // ================= PARSER SOAL (FIX BUG A SEMUA) =================
+    // ================= PARSER SOAL (STRING MATCHING FIX) =================
     function parseQuestions(text) {
         let questions = [];
-        // Normalisasi teks
         text = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
         
-        // Split berdasarkan nomor soal (contoh: "1. ", "2) ")
         const blocks = text.split(/\n(?=\s*\d+[\.\)]\s)/);
 
         blocks.forEach(block => {
             block = block.trim();
             if (!block) return;
 
-            // Ambil teks soal
             const qMatch = block.match(/^\s*(\d+)[\.\)]\s*([\s\S]*?)(?=\n\s*[A-D][\.\)]|$)/i);
             if (!qMatch) return;
             
             let questionText = qMatch[2].trim();
             
-            // Ambil opsi A, B, C, D
             let options = [];
             const optRegex = /\n\s*([A-D])[\.\)]\s*([^\n]+)/gi;
             let match;
@@ -884,33 +920,34 @@ Materi/Soal:
                 options.push({ text: match[2].trim(), isCorrect: false });
             }
 
-            // Pastikan ada 4 opsi, kalau kurang kasih placeholder
             while (options.length < 4) {
                 options.push({ text: "-", isCorrect: false });
             }
 
-            // Cari Kunci Jawaban (Handle berbagai format)
+            // KUNCI JAWABAN: Menggunakan String Matching
             let correctIndex = -1;
-            // Format: Jawaban: B, Kunci: C, Jawaban Benar: A, [D]
-            const ansMatch = block.match(/(?:jawaban|kunci)(?:\s*benar)?\s*[:\-]?\s*\[?([A-D])\]?/i);
+            const ansMatchLetter = block.match(/(?:jawaban|kunci)(?:\s*benar)?\s*[:\-]?\s*\[?([A-D])\]?/i);
             
-            if (ansMatch) {
-                const letter = ansMatch[1].toUpperCase();
+            if (ansMatchLetter) {
+                const letter = ansMatchLetter[1].toUpperCase();
                 correctIndex = ['A', 'B', 'C', 'D'].indexOf(letter);
-            }
-
-            // Jika tidak ketemu, jangan default ke A. Coba cari teks yang di-bold atau di-underline.
-            // Sebagai fallback, kita biarkan correctIndex = -1 dan beri peringatan.
-            if (correctIndex >= 0 && options[correctIndex]) {
-                options[correctIndex].isCorrect = true;
             } else {
-                console.warn("Kunci jawaban tidak ditemukan untuk soal: " + questionText);
-                // Default aman: anggap A benar TAPI beri tanda di UI (kita skip dulu agar user tahu)
-                // Biarkan saja, nanti user bisa koreksi.
-                options[0].isCorrect = true; 
+                const ansMatchText = block.match(/(?:jawaban|kunci)(?:\s*benar)?\s*[:\-]?\s*([^\n]+)/i);
+                if (ansMatchText) {
+                    const ansText = ansMatchText[1].trim().replace(/^[A-D][\.\)]\s*/i, '').toLowerCase();
+                    correctIndex = options.findIndex(opt => {
+                        return opt.text.toLowerCase().includes(ansText) || ansText.includes(opt.text.toLowerCase());
+                    });
+                }
             }
 
-            // Cari Penjelasan & Trik
+            if (correctIndex === -1 || !options[correctIndex]) {
+                console.warn("Kunci jawaban tidak ditemukan untuk soal: " + questionText);
+                correctIndex = 0;
+            }
+            
+            options[correctIndex].isCorrect = true;
+
             let penjelasan = "Pembahasan belum tersedia.";
             let trik = "Baca soal dengan teliti.";
             let inti = "Pahami konsep dasar.";
@@ -946,26 +983,13 @@ Materi/Soal:
     }
 
     function prepareExam(rawQuestions) {
-        // 1. Acak urutan soal
         let shuffledQuestions = shuffleArray([...rawQuestions]);
         
-        // 2. Acak pilihan jawaban di setiap soal (WAJIB ON)
         shuffledQuestions = shuffledQuestions.map(q => {
-            // Simpan referensi objek jawaban yang benar
             const correctOption = q.options.find(o => o.isCorrect);
-            
-            // Acak array options
             const shuffledOptions = shuffleArray([...q.options]);
+            const newCorrectIndex = shuffledOptions.findIndex(o => o.text === correctOption.text);
             
-            // Cari index baru dari jawaban yang benar
-            const newCorrectIndex = shuffledOptions.findIndex(o => o.text === correctOption.text && o.isCorrect);
-            
-            // Validasi (Safety check)
-            if (newCorrectIndex === -1) {
-                // Kalau gagal, kembalikan ke original
-                return q; 
-            }
-
             return {
                 ...q,
                 options: shuffledOptions,
@@ -1038,7 +1062,6 @@ Materi/Soal:
                 return;
             }
 
-            // Simpan ke memory
             examQuestions = prepareExam(parsed);
             statusEl.innerHTML = `
                 <div style="background:#ECFDF5; color:#065F46; padding:15px; border-radius:12px; text-align:center;">
@@ -1052,13 +1075,11 @@ Materi/Soal:
 
     // ================= EXAM ENGINE =================
     function startExam() {
-        // Reset state
         currentExamIndex = 0;
         userAnswers = {};
         isExamActive = true;
         isAnswered = false;
         
-        // Timer start
         examStartTime = Date.now();
         if (examTimerInterval) clearInterval(examTimerInterval);
         examTimerInterval = setInterval(updateExamTimer, 1000);
@@ -1086,13 +1107,12 @@ Materi/Soal:
         
         q.options.forEach((opt, i) => {
             let cls = 'option-item';
-            // Cek jika sudah dijawab
             if (userAnswers[currentExamIndex]) {
                 cls += ' disabled';
                 if (i === userAnswers[currentExamIndex].selected) {
                     cls += userAnswers[currentExamIndex].isCorrect ? ' correct' : ' wrong';
                 } else if (i === q.correctIndex && !userAnswers[currentExamIndex].isCorrect) {
-                    cls += ' correct'; // Tunjukkan yang benar
+                    cls += ' correct';
                 } else {
                     cls += ' dimmed';
                 }
@@ -1147,7 +1167,7 @@ Materi/Soal:
     }
 
     function selectOption(index) {
-        if (userAnswers[currentExamIndex]) return; // Cegah klik ganda
+        if (userAnswers[currentExamIndex]) return;
 
         const q = examQuestions[currentExamIndex];
         const isCorrect = index === q.correctIndex;
@@ -1156,7 +1176,28 @@ Materi/Soal:
         
         if (isCorrect) {
             confetti({ particleCount: 80, spread: 60, origin: { y: 0.7 }, colors: ['#10B981', '#34D399'] });
-            // Play sound (Speech Synthesis)
+            
+            // ================= SUARA "TING" (WEB AUDIO API) =================
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    const ctx = new AudioContext();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(1500, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.4);
+                }
+            } catch (e) {
+                console.log("Audio Context Error:", e);
+            }
+            // ===============================================================
+
             if ('speechSynthesis' in window) {
                 const ut = new SpeechSynthesisUtterance("Yeay! Benar!");
                 ut.lang = 'id-ID';
@@ -1214,7 +1255,6 @@ Materi/Soal:
         else if (score >= 70) predikat = 'B';
         else if (score >= 55) predikat = 'C';
 
-        // Simpan ke riwayat
         const history = JSON.parse(localStorage.getItem('exam_history') || '[]');
         history.push({
             tanggal: new Date().toISOString(),
@@ -1225,10 +1265,8 @@ Materi/Soal:
         });
         localStorage.setItem('exam_history', JSON.stringify(history));
 
-        // Hapus progress
         localStorage.removeItem('exam_progress');
 
-        // Tampilkan Hasil
         document.getElementById('result-score').textContent = score;
         document.getElementById('res-benar').textContent = correct;
         document.getElementById('res-salah').textContent = total - correct;
@@ -1236,7 +1274,6 @@ Materi/Soal:
         
         openModal('modal-result');
         
-        // Big Confetti
         const duration = 2000;
         const end = Date.now() + duration;
         (function frame() {
@@ -1261,7 +1298,6 @@ Materi/Soal:
         switchPage('beranda');
     }
 
-    // Check resume on load
     function checkResume() {
         const saved = localStorage.getItem('exam_progress');
         if (saved) {
@@ -1488,7 +1524,6 @@ Materi/Soal:
             screen.textContent = calcExpression || '0';
         } else if (val === '=') {
             try {
-                // Ganti persen menjadi /100
                 let evalStr = calcExpression.replace(/%/g, '/100');
                 let result = eval(evalStr);
                 screen.textContent = result;
@@ -1498,7 +1533,6 @@ Materi/Soal:
                 calcExpression = '';
             }
         } else {
-            // Cegah input operator ganda
             if (['+', '-', '*', '/'].includes(val) && ['+', '-', '*', '/'].includes(calcExpression.slice(-1))) {
                 return;
             }
@@ -1566,7 +1600,6 @@ Materi/Soal:
 
         const resultEl = document.getElementById('rand-result');
         
-        // Animasi loading
         let count = 0;
         const animInterval = setInterval(() => {
             resultEl.textContent = Math.floor(Math.random() * (max - min + 1)) + min;
@@ -1582,7 +1615,7 @@ Materi/Soal:
         const range = max - min + 1;
         
         if (noDup && usedNumbers.size >= range) {
-            usedNumbers.clear(); // Reset jika sudah habis
+            usedNumbers.clear();
         }
 
         let randNum;
@@ -1605,9 +1638,8 @@ Materi/Soal:
     // ================= INIT =================
     document.addEventListener('DOMContentLoaded', () => {
         updateDate();
-        setInterval(updateDate, 60000); // Update tiap menit
+        setInterval(updateDate, 60000);
         
-        // Init PDF Worker
         if (window.pdfjsLib) {
             pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
         }
@@ -1615,7 +1647,6 @@ Materi/Soal:
         renderNotes();
         checkResume();
 
-        // Set default questions if empty
         if (examQuestions.length === 0) {
             examQuestions = prepareExam(defaultQuestions);
         }
