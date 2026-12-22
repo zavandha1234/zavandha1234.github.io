@@ -16,4 +16,4 @@ Buka aja link yang ada di Bio YouTube gua.
 
 ## ⚠️ Rules
 
-*** JANGAN DI COPY 100% ***
+### JANGAN DI COPY 100% ###
