@@ -1,6 +1,6 @@
 # 💎 Zavandha - Bio
 
-> Puja Puja Open Source 🙏
+> Puja Open Source Project 🙏
 
 ## 🌴 Tentang Gua
 
