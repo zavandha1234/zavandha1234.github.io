@@ -1,3 +1,19 @@
-*** Malas Koding
-|
-*** JANGAN DI COPY 100%
+# 💎 Zavandha - Bio
+
+> Puja Puja Open Source 🙏
+
+## 🌴 Tentang Gua
+
+- **YouTube:** [@Zavandha] https://www.youtube.com/@Zavandha
+- **Developer:** [MySawitOS] https://github.com/zavandha1234/mysawitos
+- **Status:** Malas Koding
+
+## 🔗 Web Gua
+
+Web gua jalan di GitHub Pages.
+Buka aja link yang ada di Bio YouTube gua.
+- **Bio Zavandha:** https://zavandha1234.github.io/
+
+## ⚠️ Rules
+
+*** JANGAN DI COPY 100% ***
