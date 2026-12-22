@@ -18,4 +18,4 @@ Buka aja link yang ada di Bio YouTube gua.
 
 ### JANGAN DI COPY 100% ###
 - Boleh nya amati dan modifikasi 
-- Jangan amati dan tiru jangan yaa
+- Jangan COPY PASTE Admin tidak suka hal yang itu
