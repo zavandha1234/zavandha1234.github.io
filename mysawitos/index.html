@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Download MySawitOS</title>
+    <title>Unduh MySawitOS</title>
     <!-- FAVICON -->
     <link rel="icon" type="image/png" href="https://github.com/zavandha1234/zavandha1234.github.io/blob/main/mysawitos/Icon%20My%20Sawit%20OS%20%201x1.png?raw=true">
     
@@ -28,7 +28,7 @@
             color: inherit;
         }
 
-        /* CONTAINER ALIGNMENT (Matches screenshot margins) */
+        /* CONTAINER ALIGNMENT */
         .container {
             max-width: 1320px;
             margin: 0 auto;
@@ -178,6 +178,15 @@
             opacity: 0.9;
         }
 
+        .hero .hero-note ul {
+            margin: 8px 0 8px 20px;
+            padding-left: 0;
+        }
+
+        .hero .hero-note li {
+            margin-bottom: 4px;
+        }
+
         /* MAIN CONTENT SECTIONS */
         .main-content {
             padding-top: 34px;
@@ -192,7 +201,7 @@
             letter-spacing: -0.3px;
         }
 
-        /* SECTION 1 - INSTALLATION ASSISTANT */
+        /* ASSISTANT GRID / LAPTOP */
         .assistant-grid {
             display: grid;
             grid-template-columns: 1fr 390px;
@@ -269,7 +278,7 @@
             object-fit: contain;
         }
 
-        /* SECTION 2 & 3 */
+        /* DOWNLOAD SECTIONS */
         .download-section {
             margin-top: 38px;
         }
@@ -287,53 +296,16 @@
             margin-top: 34px;
         }
 
-        /* FOOTER */
-        .footer {
-            background-color: #111111;
-            color: #ffffff;
+        /* BOTTOM TEXT */
+        .bottom-text {
             text-align: center;
-            padding: 42px 20px;
-            margin-top: 40px;
+            padding: 30px 20px;
+            color: #666666;
+            font-size: 13px;
+            line-height: 1.7;
         }
 
-        .footer-title {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
-
-        .footer-copy {
-            font-size: 13.5px;
-            color: #cccccc;
-            margin-bottom: 22px;
-        }
-
-        .footer-buttons {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .footer-btn {
-            display: inline-block;
-            background-color: #262626;
-            color: #ffffff;
-            border: 1px solid #444444;
-            padding: 9px 18px;
-            border-radius: 4px;
-            font-size: 14px;
-            font-weight: 600;
-            transition: background-color 0.15s ease, border-color 0.15s ease;
-        }
-
-        .footer-btn:hover {
-            background-color: #0067C0;
-            border-color: #0067C0;
-        }
-
-        /* RESPONSIVE DESIGN (HP + TABLET + PC) */
+        /* RESPONSIVE DESIGN */
         @media (max-width: 960px) {
             .assistant-grid {
                 grid-template-columns: 1fr;
@@ -341,7 +313,7 @@
             }
 
             .assistant-right {
-                order: -1; /* Laptop tampil rapi di atas/atau bisa diubah */
+                order: -1;
                 justify-content: flex-start;
             }
 
@@ -368,7 +340,7 @@
             }
 
             .nav-left .nav-link {
-                display: none; /* Sembunyikan menu dropdown di layar HP kecil agar rapi */
+                display: none;
             }
 
             .nav-right {
@@ -417,37 +389,37 @@
             <div class="nav-left">
                 <!-- LOGO WEB -->
                 <a href="#" style="display: flex; align-items: center;">
-                    <img src="https://github.com/zavandha1234/zavandha1234.github.io/blob/main/mysawitos/Icon%20My%20Sawit%20OS%20.png?raw=true" alt="MySawitOS Logo" class="brand-logo">
+                    <img src="https://github.com/zavandha1234/zavandha1234.github.io/blob/main/mysawitos/Icon%20My%20Sawit%20OS%20.png?raw=true" alt="Logo MySawitOS" class="brand-logo">
                 </a>
                 <span class="brand-separator"></span>
                 <span class="brand-name">MySawitOS</span>
                 <span style="color: #505050; margin-right: 6px;">|</span>
-                <span style="font-size: 14px; color: #171717; margin-right: 8px;">Software Download</span>
+                <span style="font-size: 14px; color: #171717; margin-right: 8px;">Unduh Perangkat Lunak</span>
 
                 <span class="nav-link">
                     MySawitOS
                     <svg class="chevron-down" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg>
                 </span>
                 <span class="nav-link">
-                    MySawitOS Insider Preview
+                    Pratinjau Insider MySawitOS
                     <svg class="chevron-down" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg>
                 </span>
             </div>
 
             <div class="nav-right">
                 <span class="nav-link" style="font-size: 12px;">
-                    All MySawitOS
+                    Semua MySawitOS
                     <svg class="chevron-down" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg>
                 </span>
                 <span class="search-btn">
-                    Search
+                    Cari
                     <svg class="search-icon" viewBox="0 0 16 16">
                         <circle cx="7" cy="7" r="5"></circle>
                         <line x1="11" y1="11" x2="15" y2="15"></line>
                     </svg>
                 </span>
-                <span style="font-size: 12px;">Sign in</span>
-                <div class="avatar">ME</div>
+                <span style="font-size: 12px;">Masuk</span>
+                <div class="avatar">SAYA</div>
             </div>
         </div>
     </header>
@@ -455,14 +427,25 @@
     <!-- BLUE HERO BANNER -->
     <section class="hero">
         <div class="container">
-            <h1>Download MySawitOS</h1>
-            <p class="release-sub">(Current release: MySawitOS v1.0 | Version 1.0)</p>
+            <h1>Unduh MySawitOS</h1>
+            <p class="release-sub">(Rilis saat ini: MySawitOS v1.0 | Versi 1.0)</p>
             <p class="hero-desc">
-                There are 3 options below for installing or creating MySawitOS media. Check out each one to determine the best option for you.
+                Minimum spesifikasi sistem berikut diperlukan untuk menjalankan MySawitOS. Pastikan perangkat Anda memenuhi persyaratan sebelum menginstal atau menjalankan MySawitOS.
             </p>
-            <p class="hero-note">
-                Before installing, check the <a href="https://github.com/zavandha1234/mysawitos" target="_blank">MySawitOS release information status</a> for known issues that may affect your device. If you're running a prior version of MySawitOS, see the <a href="https://github.com/zavandha1234/mysawitos" target="_blank">Upgrade to MySawitOS v1.0: FAQ</a> for additional information.
-            </p>
+            <div class="hero-note">
+                <p><strong>Spesifikasi minimum MySawitOS:</strong></p>
+                <ul>
+                    <li>Prosesor: x86 32-bit</li>
+                    <li>RAM: 128 MB</li>
+                    <li>Penyimpanan: 64 MB</li>
+                    <li>Display: VGA 640×480</li>
+                    <li>Arsitektur: x86 (32-bit)</li>
+                    <li>BIOS: Legacy BIOS</li>
+                    <li>Mouse: PS/2</li>
+                </ul>
+                <p>Untuk pengalaman pengujian yang lebih baik, disarankan menggunakan RAM 256 MB, CPU 1 Core, penyimpanan 256 MB, dan Video Memory 16 MB.</p>
+                <p>Periksa <a href="https://github.com/zavandha1234/mysawitos" target="_blank">repository resmi MySawitOS</a> untuk mendapatkan informasi terbaru mengenai versi, pembaruan, dan dokumentasi sistem operasi.</p>
+            </div>
         </div>
     </section>
 
@@ -470,79 +453,54 @@
     <main class="main-content">
         <div class="container">
 
-            <!-- SECTION 1: MySawitOS Installation Assistant -->
-            <section>
-                <h2 class="section-title">MySawitOS Installation Assistant</h2>
+            <!-- SECTION 1: Download MySawitOS Disk Image (ISO) + Gambar Laptop -->
+            <section class="download-section" style="margin-top: 0;">
                 <div class="assistant-grid">
                     <div class="assistant-left">
-                        <p>
-                            This is the best option for installing MySawitOS on the device you're currently using. Click <strong>Download Now</strong> to get started.
+                        <h2 class="section-title">Download MySawitOS Disk Image (ISO) 💿</h2>
+                        <p class="section-desc">
+                            Opsi ini untuk pengguna yang ingin membuat media instalasi bootable (flash drive USB, DVD) atau membuat mesin virtual (file .ISO) untuk menginstal MySawitOS.
                         </p>
-                        <p>
-                            Note: MySawitOS Installation Assistant doesn't run on Arm-based PCs; it only works for x64 processors.
-                        </p>
-
-                        <hr class="divider">
-
-                        <div class="collapsible-row">
-                            <svg viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg>
-                            <span>Before you begin using Installation Assistant</span>
-                        </div>
-
-                        <hr class="divider" style="margin-top: 0;">
-
-                        <div style="margin-top: 16px;">
-                            <a href="https://github.com/zavandha1234/mysawitos/releases/download/v1.0/MySawitOS-v1.0.iso" class="btn-blue">Download Now</a>
-                        </div>
+                        <a href="https://github.com/zavandha1234/mysawitos/releases/download/v1.0/MySawitOS-v1.0.iso" class="btn-blue" target="_blank" rel="noopener">💿 Download Now</a>
                     </div>
 
                     <div class="assistant-right">
-                        <!-- GAMBAR LAPTOP DARI REPO -->
-                        <img src="https://github.com/zavandha1234/zavandha1234.github.io/blob/main/mysawitos/Laptop.png?raw=true" alt="MySawitOS Laptop Preview" class="laptop-img">
+                        <!-- GAMBAR LAPTOP DIPINDAH KE BAGIAN ISO -->
+                        <img src="https://github.com/zavandha1234/zavandha1234.github.io/blob/main/mysawitos/Laptop.png?raw=true" alt="Pratinjau Laptop MySawitOS" class="laptop-img">
                     </div>
                 </div>
             </section>
 
             <hr class="section-divider-bottom">
 
-            <!-- SECTION 2: Create MySawitOS Installation Media -->
+            <!-- SECTION 2: ⭐ GitHub Repo -->
             <section class="download-section">
-                <h2 class="section-title">Create MySawitOS Installation Media</h2>
+                <h2 class="section-title">⭐ GitHub Repo</h2>
                 <p class="section-desc">
-                    If you want to perform a reinstall or clean install of MySawitOS on a new or used PC, use this option to download the media creation tool to make a bootable USB or DVD.
+                    Liat isi dalam ISO MySawitOS
                 </p>
-                <a href="https://github.com/zavandha1234/mysawitos/releases/download/v1.0/MySawitOS-v1.0.iso" class="btn-blue">Download Now</a>
+                <a href="https://github.com/zavandha1234/mysawitos" class="btn-blue" target="_blank" rel="noopener">⭐ GitHub Repo</a>
             </section>
 
             <hr class="section-divider-bottom">
 
-            <!-- SECTION 3: Download MySawitOS Disk Image (ISO) -->
+            <!-- SECTION 3: 📦 Semua Versi -->
             <section class="download-section">
-                <h2 class="section-title">Download MySawitOS Disk Image (ISO)</h2>
+                <h2 class="section-title">📦 Semua Versi</h2>
                 <p class="section-desc">
-                    This option is for users that want to create a bootable installation media (USB flash drive, DVD) or create a virtual machine (.ISO file) to install MySawitOS.
+                    Liat semua versi MySawitOS
                 </p>
-                <a href="https://github.com/zavandha1234/mysawitos/releases/download/v1.0/MySawitOS-v1.0.iso" class="btn-blue" target="_blank" rel="noopener">Download ISO</a>
+                <a href="https://github.com/zavandha1234/mysawitos/tags" class="btn-blue" target="_blank" rel="noopener">📦 Semua Versi</a>
             </section>
 
         </div>
     </main>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-title">🌴 MySawitOS v1.0 - By Zavandha</div>
-            <div class="footer-copy">© 2026 Zavandha - MySawitOS</div>
-            <div class="footer-buttons">
-                <a href="https://github.com/zavandha1234/mysawitos" target="_blank" rel="noopener" class="footer-btn">
-                    ⭐ GitHub Repo
-                </a>
-                <a href="https://github.com/zavandha1234/mysawitos/tags" target="_blank" rel="noopener" class="footer-btn">
-                    📦 Semua Versi
-                </a>
-            </div>
-        </div>
-    </footer>
+    <!-- BAGIAN PALING BAWAH: TEKS SAJA -->
+    <div class="bottom-text">
+        <div>🌴 MySawitOS v1.0 - Oleh Zavandha</div>
+        <div>© 2026 Zavandha - MySawitOS</div>
+    </div>
 
 </body>
 </html>
