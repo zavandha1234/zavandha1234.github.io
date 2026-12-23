@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="color-scheme" content="light dark">
     <title>Zavandha - Belajar Bersama</title>
-    <link rel="icon" href="favicon.png">
+    <link rel="icon" href="https://raw.githubusercontent.com/zavandha1234/zavandha1234.github.io/refs/heads/main/belajar/PB.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,22 +17,71 @@
 
     <style>
         :root {
-            --primary: #2F7ED6;
+            color-scheme: light dark;
+            --primary: #3B82F6;
             --primary-light: #EAF2FC;
-            --primary-hover: #1E68B8;
-            --bg-color: #F5F7FA;
+            --primary-hover: #2563EB;
+            --bg-color: #F4F7FC;
             --white: #FFFFFF;
             --text-main: #1E293B;
             --text-muted: #64748B;
             --border-color: #E2E8F0;
             --success: #10B981;
             --success-bg: #ECFDF5;
+            --success-text: #065F46;
             --danger: #EF4444;
             --danger-bg: #FEF2F2;
+            --danger-text: #991B1B;
             --warning: #F59E0B;
             --radius: 16px;
             --shadow: 0 4px 12px rgba(0,0,0,0.05);
             --nav-height: 70px;
+        }
+
+        /* ================= AUTO DARK MODE (SYSTEM) ================= */
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --primary: #3B82F6;
+                --primary-light: #1E3A5F;
+                --primary-hover: #60A5FA;
+                --bg-color: #0B1120;
+                --white: #1E293B;
+                --text-main: #F1F5F9;
+                --text-muted: #94A3B8;
+                --border-color: #334155;
+                --success: #34D399;
+                --success-bg: rgba(16, 185, 129, 0.15);
+                --success-text: #6EE7B7;
+                --danger: #F87171;
+                --danger-bg: rgba(239, 68, 68, 0.15);
+                --danger-text: #FCA5A5;
+                --warning: #FBBF24;
+                --shadow: 0 4px 12px rgba(0,0,0,0.35);
+            }
+        }
+
+        /* ================= MANUAL DARK MODE OVERRIDE ================= */
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --primary: #3B82F6;
+            --primary-light: #1E3A5F;
+            --primary-hover: #60A5FA;
+            --bg-color: #0B1120;
+            --white: #1E293B;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --border-color: #334155;
+            --success: #34D399;
+            --success-bg: rgba(16, 185, 129, 0.15);
+            --success-text: #6EE7B7;
+            --danger: #F87171;
+            --danger-bg: rgba(239, 68, 68, 0.15);
+            --danger-text: #FCA5A5;
+            --warning: #FBBF24;
+            --shadow: 0 4px 12px rgba(0,0,0,0.35);
+        }
+        :root[data-theme="light"] {
+            color-scheme: light;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -42,22 +92,24 @@
             min-height: 100vh;
             padding-bottom: calc(var(--nav-height) + 20px);
             overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         /* ================= ANIMATIONS ================= */
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes slideInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
-        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
-        @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInRight { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes popIn { 0% { transform: scale(0.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
         @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
-        @keyframes bounceClick { 0% { transform: scale(1); } 50% { transform: scale(0.95); } 100% { transform: scale(1); } }
+        @keyframes bounceClick { 0% { transform: scale(1); } 50% { transform: scale(0.97); } 100% { transform: scale(1); } }
         @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes toastIn { from { opacity: 0; transform: translateY(16px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes toastOut { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(10px) scale(0.96); } }
 
-        .anim-fade-up { animation: fadeUp 0.4s ease forwards; opacity: 0; }
-        .anim-slide { animation: slideInRight 0.4s ease forwards; }
-        .delay-1 { animation-delay: 0.1s; }
-        .delay-2 { animation-delay: 0.2s; }
-        .delay-3 { animation-delay: 0.3s; }
+        .anim-fade-up { animation: fadeUp 0.35s ease forwards; opacity: 0; }
+        .anim-slide { animation: slideInRight 0.3s ease forwards; }
+        .delay-1 { animation-delay: 0.08s; }
+        .delay-2 { animation-delay: 0.16s; }
+        .delay-3 { animation-delay: 0.24s; }
 
         .app-container {
             max-width: 480px;
@@ -68,7 +120,73 @@
             overflow: hidden;
         }
 
-        /* ================= SIDEBAR ================= */
+        /* ================= CUSTOM TOAST ================= */
+        .toast-container {
+            position: fixed;
+            bottom: calc(var(--nav-height) + 24px);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2500;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: calc(100% - 40px);
+            max-width: 360px;
+            pointer-events: none;
+        }
+        .toast {
+            background: #1E293B;
+            color: #F8FAFC;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: toastIn 0.25s ease forwards;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) .toast {
+                background: #334155;
+                color: #F1F5F9;
+                border: 1px solid #475569;
+            }
+        }
+        :root[data-theme="dark"] .toast {
+            background: #334155;
+            color: #F1F5F9;
+            border: 1px solid #475569;
+        }
+        .toast.hide { animation: toastOut 0.2s ease forwards; }
+        .toast-icon { font-size: 16px; flex-shrink: 0; }
+
+        /* ================= ICON COLOR HELPERS ================= */
+        .icon-blue { background: #EAF2FC; color: #3B82F6; }
+        .icon-purple { background: #F4E8FF; color: #9333EA; }
+        .icon-green { background: #E6F9F0; color: #10B981; }
+        .icon-amber { background: #FFF3E0; color: #F59E0B; }
+        .icon-pink { background: #FCE4EC; color: #E91E63; }
+        .icon-orange { background: #FFF7ED; color: #EA580C; }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) .icon-blue { background: rgba(59, 130, 246, 0.2); color: #60A5FA; }
+            :root:not([data-theme="light"]) .icon-purple { background: rgba(147, 51, 234, 0.2); color: #C084FC; }
+            :root:not([data-theme="light"]) .icon-green { background: rgba(16, 185, 129, 0.2); color: #34D399; }
+            :root:not([data-theme="light"]) .icon-amber { background: rgba(245, 158, 11, 0.2); color: #FBBF24; }
+            :root:not([data-theme="light"]) .icon-pink { background: rgba(233, 30, 99, 0.2); color: #F472B6; }
+            :root:not([data-theme="light"]) .icon-orange { background: rgba(234, 88, 12, 0.2); color: #FB923C; }
+        }
+        :root[data-theme="dark"] .icon-blue { background: rgba(59, 130, 246, 0.2); color: #60A5FA; }
+        :root[data-theme="dark"] .icon-purple { background: rgba(147, 51, 234, 0.2); color: #C084FC; }
+        :root[data-theme="dark"] .icon-green { background: rgba(16, 185, 129, 0.2); color: #34D399; }
+        :root[data-theme="dark"] .icon-amber { background: rgba(245, 158, 11, 0.2); color: #FBBF24; }
+        :root[data-theme="dark"] .icon-pink { background: rgba(233, 30, 99, 0.2); color: #F472B6; }
+        :root[data-theme="dark"] .icon-orange { background: rgba(234, 88, 12, 0.2); color: #FB923C; }
+
+        /* ================= MOBILE SIDEBAR ================= */
         .sidebar-overlay {
             position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; opacity: 0; pointer-events: none; transition: 0.3s;
         }
@@ -78,58 +196,71 @@
         }
         .sidebar.open { left: 0; }
         .sidebar-header { padding: 20px; background: var(--primary); color: white; display: flex; align-items: center; gap: 15px; }
-        .sidebar-avatar { width: 45px; height: 45px; background: #ccc; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; font-weight: bold; color: #555; }
+        .sidebar-avatar { width: 45px; height: 45px; background: rgba(255,255,255,0.25); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; font-weight: bold; color: white; overflow: hidden; flex-shrink: 0; }
+        .sidebar-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .sidebar-menu { flex: 1; overflow-y: auto; padding: 10px 0; }
         .sidebar-item { padding: 12px 20px; display: flex; align-items: center; gap: 15px; color: var(--text-main); font-size: 14px; font-weight: 500; cursor: pointer; transition: 0.2s; text-decoration: none; }
         .sidebar-item:hover { background: var(--primary-light); color: var(--primary); }
-        .sidebar-item svg { width: 20px; height: 20px; stroke: var(--text-muted); }
-        .sidebar-item:hover svg { stroke: var(--primary); }
         .sidebar-divider { height: 1px; background: var(--border-color); margin: 10px 20px; }
+
+        /* ================= PC RAIL SIDEBAR & TOPBAR ================= */
+        .pc-rail-sidebar { display: none; }
+        .pc-topbar { display: none; }
+        .pc-buka-btn { display: none; }
+        .pc-collapse-btn { display: none; }
 
         /* ================= HEADER & PAGES ================= */
         .page { display: none; min-height: 100vh; }
-        .page.active { display: block; animation: slideInRight 0.3s ease; }
+        .page.active { display: block; animation: slideInRight 0.25s ease; }
         
         .header {
             background: var(--primary);
             color: white;
-            padding: 20px 20px 40px 20px;
-            border-radius: 0 0 30px 30px;
+            padding: 20px 20px 36px 20px;
+            border-radius: 0 0 28px 28px;
             position: relative;
             overflow: hidden;
         }
         .header::after {
-            content: ''; position: absolute; right: -20px; bottom: -20px; width: 150px; height: 150px; background: rgba(255,255,255,0.1); border-radius: 50%;
+            content: ''; position: absolute; right: -20px; bottom: -20px; width: 150px; height: 150px; background: rgba(255,255,255,0.1); border-radius: 50%; pointer-events: none;
         }
-        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 13px; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 13px; position: relative; z-index: 1; }
         .hamburger { cursor: pointer; width: 24px; height: 24px; display: flex; flex-direction: column; justify-content: space-around; }
         .hamburger span { display: block; height: 2px; background: white; border-radius: 2px; }
 
-        /* CSS PROFIL BARU */
-        .profile-avatar { width: 45px; height: 45px; border-radius: 50%; overflow: hidden; border: none; cursor: pointer; flex-shrink: 0; }
+        .profile-avatar { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; cursor: pointer; flex-shrink: 0; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; border: 2px solid rgba(255,255,255,0.35); }
         .profile-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
         
-        .greeting-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
-        .badges { display: flex; gap: 8px; margin-bottom: 15px; }
+        .greeting-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; position: relative; z-index: 1; }
+        .badges { display: flex; gap: 8px; margin-bottom: 12px; position: relative; z-index: 1; }
         .badge-dark { background: #1E293B; color: white; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; }
         .badge-light { background: white; color: var(--primary); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; }
-        .welcome-text { font-size: 14px; opacity: 0.9; }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) .badge-dark { background: #0F172A; color: #F8FAFC; border: 1px solid #334155; }
+            :root:not([data-theme="light"]) .badge-light { background: rgba(255,255,255,0.2); color: white; }
+        }
+        :root[data-theme="dark"] .badge-dark { background: #0F172A; color: #F8FAFC; border: 1px solid #334155; }
+        :root[data-theme="dark"] .badge-light { background: rgba(255,255,255,0.2); color: white; }
+        .welcome-text { font-size: 13px; opacity: 0.92; position: relative; z-index: 1; }
 
-        .content { padding: 20px; margin-top: -20px; position: relative; z-index: 2; }
-        .section-title { font-size: 16px; font-weight: 700; margin: 20px 0 15px 0; color: var(--text-main); }
+        .content { padding: 20px; margin-top: -18px; position: relative; z-index: 2; }
+        .section-title { font-size: 16px; font-weight: 700; margin: 18px 0 14px 0; color: var(--text-main); }
 
         /* ================= HOME CARDS ================= */
+        .home-cards-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
         .card {
-            background: var(--white); border-radius: var(--radius); padding: 16px; margin-bottom: 15px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 15px; cursor: pointer; border: 1px solid var(--border-color); transition: 0.2s;
+            background: var(--white); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 15px; cursor: pointer; border: 1px solid var(--border-color); transition: 0.2s;
         }
+        .home-cards-grid .card { margin-bottom: 0; }
         .card:active { transform: scale(0.98); }
-        .card-icon { width: 50px; height: 50px; border-radius: 12px; background: var(--primary-light); color: var(--primary); display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
+        .card-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
         .card-icon svg { width: 24px; height: 24px; stroke: currentColor; }
-        .card-text h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+        .card-text { flex: 1; }
+        .card-text h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: var(--text-main); }
         .card-text p { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
 
         .btn-outline {
-            width: 100%; padding: 14px; border-radius: var(--radius); border: 1.5px solid var(--primary); background: transparent; color: var(--primary); font-weight: 700; font-size: 14px; display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer; margin-bottom: 20px; transition: 0.2s;
+            width: 100%; padding: 13px; border-radius: var(--radius); border: 1.5px solid var(--primary); background: transparent; color: var(--primary); font-weight: 700; font-size: 14px; display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer; margin-bottom: 18px; transition: 0.2s;
         }
         .btn-outline:active { background: var(--primary-light); }
 
@@ -137,114 +268,222 @@
         .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
         .tool-item { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; transition: 0.2s; }
         .tool-item:active { transform: scale(0.95); }
-        .tool-icon { width: 60px; height: 60px; border-radius: 16px; display: flex; justify-content: center; align-items: center; }
-        .tool-icon svg { width: 28px; height: 28px; stroke: currentColor; }
+        .tool-icon { width: 58px; height: 58px; border-radius: 16px; display: flex; justify-content: center; align-items: center; }
+        .tool-icon svg { width: 26px; height: 26px; stroke: currentColor; }
         .tool-label { font-size: 12px; font-weight: 600; text-align: center; color: var(--text-main); }
 
         /* ================= BOTTOM NAV ================= */
         .bottom-nav {
             position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; height: var(--nav-height); background: var(--white); display: flex; justify-content: space-around; align-items: center; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 100; border-top: 1px solid var(--border-color);
         }
-        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); font-size: 10px; font-weight: 600; cursor: pointer; transition: 0.2s; width: 60px; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); font-size: 11px; font-weight: 600; cursor: pointer; transition: 0.2s; width: 76px; }
         .nav-item.active { color: var(--primary); }
         .nav-item svg { width: 22px; height: 22px; stroke: currentColor; }
-        
-        .nav-center-btn {
-            width: 60px; height: 60px; background: var(--primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; transform: translateY(-20px); box-shadow: 0 4px 10px rgba(47, 126, 214, 0.4); cursor: pointer; border: 4px solid var(--white);
+
+        /* ================= PROFIL UI (SAMA UNTUK HP & PC) ================= */
+        #page-profil .profile-banner-header {
+            background: url('https://raw.githubusercontent.com/zavandha1234/zavandha1234.github.io/refs/heads/main/belajar/Banner.png') center/cover no-repeat, var(--primary);
+            padding: 18px 20px 54px 20px;
+            border-radius: 0 0 28px 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
         }
-        .nav-center-btn svg { width: 30px; height: 30px; stroke: white; }
+        #page-profil .profile-banner-header::after {
+            content: '';
+            position: absolute;
+            right: -30px;
+            bottom: -25px;
+            width: 190px;
+            height: 190px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        #page-profil .header-top {
+            margin-bottom: 14px;
+        }
+        .profile-hero {
+            margin-top: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .profile-hero-avatar {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(255,255,255,0.85);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+            background: rgba(255,255,255,0.25);
+        }
+        .profile-hero-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .profile-hero-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-top: 12px;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+        }
+
+        .profile-content {
+            margin-top: -34px;
+            padding: 0 20px 24px 20px;
+        }
+        .profile-card {
+            background: var(--white);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        .profile-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .profile-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .profile-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        .profile-tab-content {
+            padding: 6px 20px 18px 20px;
+        }
+        .profile-row {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .profile-row:last-child {
+            border-bottom: none;
+            padding-bottom: 4px;
+        }
+        .profile-row-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .profile-row-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .profile-row-edit {
+            cursor: pointer;
+            font-size: 14px;
+            opacity: 0.85;
+            padding: 2px 4px;
+        }
+        .profile-row-value {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
 
         /* ================= EXAM & UJIAN ================= */
-        .question-box { background: var(--white); padding: 20px; border-radius: var(--radius); margin-bottom: 20px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
-        .question-text { font-size: 15px; font-weight: 600; line-height: 1.5; }
+        .question-box { background: var(--white); padding: 18px; border-radius: 14px; margin-bottom: 14px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
+        .question-text { font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--text-main); }
         
         .option-item {
-            background: var(--white); border: 2px solid var(--border-color); border-radius: 12px; padding: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.2s;
+            background: var(--white); border: 1.5px solid var(--border-color); border-radius: 12px; padding: 14px 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.2s;
         }
-        .option-item:active { transform: scale(0.98); }
-        .option-letter { width: 30px; height: 30px; border-radius: 8px; background: var(--bg-color); display: flex; justify-content: center; align-items: center; font-weight: 700; color: var(--text-muted); flex-shrink: 0; }
-        .option-text { font-size: 14px; font-weight: 500; }
+        .option-item:active { transform: scale(0.985); }
+        .option-letter { width: 30px; height: 30px; border-radius: 8px; background: var(--bg-color); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 13px; color: var(--text-main); flex-shrink: 0; }
+        .option-text { font-size: 14px; font-weight: 600; color: var(--text-main); }
         
         .option-item.selected { border-color: var(--primary); background: var(--primary-light); animation: bounceClick 0.3s ease; }
         .option-item.selected .option-letter { background: var(--primary); color: white; }
         
-        .option-item.correct { border-color: var(--success); background: var(--success-bg); animation: popIn 0.3s ease; }
+        .option-item.correct { border-color: var(--success); background: var(--success-bg); animation: popIn 0.25s ease; }
         .option-item.correct .option-letter { background: var(--success); color: white; }
-        .option-item.correct .option-text { color: #065F46; }
+        .option-item.correct .option-text { color: var(--success-text); }
         
-        .option-item.wrong { border-color: var(--danger); background: var(--danger-bg); animation: shake 0.4s ease; }
+        .option-item.wrong { border-color: var(--danger); background: var(--danger-bg); animation: shake 0.35s ease; }
         .option-item.wrong .option-letter { background: var(--danger); color: white; }
-        .option-item.wrong .option-text { color: #991B1B; }
+        .option-item.wrong .option-text { color: var(--danger-text); }
         
-        .option-item.disabled { pointer-events: none; opacity: 0.6; }
-        .option-item.dimmed { opacity: 0.5; }
+        .option-item.disabled { pointer-events: none; opacity: 0.72; }
+        .option-item.dimmed { opacity: 0.48; }
 
-        .feedback-box { margin-top: 15px; border-radius: 12px; padding: 15px; display: none; animation: fadeUp 0.3s ease; }
-        .feedback-box.show { display: block; }
+        .feedback-box {
+            margin-top: 14px;
+            border-radius: 14px;
+            padding: 15px;
+            display: none;
+            opacity: 1 !important;
+        }
+        .feedback-box.show {
+            display: block;
+            animation: fadeUp 0.25s ease both;
+        }
         .feedback-box.correct { background: var(--success-bg); border: 1px solid var(--success); }
         .feedback-box.wrong { background: var(--danger-bg); border: 1px solid var(--danger); }
-        .feedback-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-        .feedback-box.correct .feedback-title { color: #065F46; }
-        .feedback-box.wrong .feedback-title { color: #991B1B; }
+        .feedback-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .feedback-box.correct .feedback-title { color: var(--success-text); }
+        .feedback-box.wrong .feedback-title { color: var(--danger-text); }
 
         .info-box { background: var(--white); border-radius: 12px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--border-color); }
+        .info-box:last-child { margin-bottom: 0; }
         .info-title { font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
-        .info-desc { font-size: 13px; color: var(--text-muted); line-height: 1.4; }
+        .info-desc { font-size: 13px; color: var(--text-main); opacity: 0.9; line-height: 1.45; }
 
-        .btn-primary { background: var(--primary); color: white; border: none; border-radius: 12px; padding: 14px; font-size: 14px; font-weight: 700; width: 100%; cursor: pointer; transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .btn-primary { background: var(--primary); color: white; border: none; border-radius: 12px; padding: 13px; font-size: 14px; font-weight: 700; width: 100%; cursor: pointer; transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px; }
         .btn-primary:active { background: var(--primary-hover); transform: scale(0.98); }
-        .btn-secondary { background: var(--bg-color); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; font-size: 14px; font-weight: 700; width: 100%; cursor: pointer; transition: 0.2s; }
+        .btn-secondary { background: var(--white); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 12px; padding: 13px; font-size: 14px; font-weight: 700; width: 100%; cursor: pointer; transition: 0.2s; }
         
         /* ================= FORMS & OTHERS ================= */
         .form-group { margin-bottom: 15px; }
         .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--text-main); }
-        .form-input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border-color); font-family: inherit; font-size: 14px; outline: none; transition: 0.2s; }
+        .form-input {
+            width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border-color);
+            font-family: inherit; font-size: 14px; outline: none; transition: 0.2s;
+            background: var(--white); color: var(--text-main);
+        }
         .form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
         
         .search-bar { display: flex; align-items: center; background: var(--white); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px 15px; margin-bottom: 20px; }
-        .search-bar input { border: none; outline: none; flex: 1; font-family: inherit; font-size: 14px; margin-left: 10px; background: transparent; }
+        .search-bar input { border: none; outline: none; flex: 1; font-family: inherit; font-size: 14px; margin-left: 10px; background: transparent; color: var(--text-main); }
         
         .empty-state { text-align: center; padding: 40px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 50vh; }
         .empty-icon { width: 80px; height: 80px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-bottom: 15px; }
         .empty-icon svg { width: 40px; height: 40px; stroke: currentColor; }
-        .empty-title { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
+        .empty-title { font-size: 16px; font-weight: 700; margin-bottom: 5px; color: var(--text-main); }
         .empty-desc { font-size: 13px; color: var(--text-muted); }
 
-        .fab { position: fixed; bottom: calc(var(--nav-height) + 20px); right: 20px; width: 56px; height: 56px; background: var(--primary); color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(47, 126, 214, 0.4); cursor: pointer; z-index: 99; border: none; font-size: 24px; }
+        .fab { position: fixed; bottom: calc(var(--nav-height) + 20px); right: 20px; width: 56px; height: 56px; background: var(--primary); color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4); cursor: pointer; z-index: 99; border: none; font-size: 24px; }
         
         /* Modals */
         .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: 0.3s; }
         .modal-overlay.open { opacity: 1; pointer-events: auto; }
-        .modal-content { background: var(--white); width: 100%; max-width: 480px; border-radius: 20px 20px 0 0; padding: 20px; transform: translateY(100%); transition: 0.3s; max-height: 90vh; overflow-y: auto; }
+        .modal-content { background: var(--white); width: 100%; max-width: 480px; border-radius: 20px 20px 0 0; padding: 20px; transform: translateY(100%); transition: 0.3s; max-height: 90vh; overflow-y: auto; color: var(--text-main); }
         .modal-overlay.open .modal-content { transform: translateY(0); }
-        .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 15px; }
+        .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 15px; color: var(--text-main); }
         
-        /* ================= KALKULATOR (FIXED LAYOUT) ================= */
-        .calc-grid { 
-            display: grid; 
-            grid-template-columns: repeat(4, 1fr); 
-            gap: 10px; 
-            padding-bottom: 90px; /* Agar tidak tertutup bottom nav */
-        }
-        .calc-btn { 
-            background: var(--white); 
-            padding: 15px 0; 
-            text-align: center; 
-            font-size: 20px; 
-            font-weight: 600; 
-            border-radius: 12px; 
-            box-shadow: var(--shadow); 
-            border: 1px solid var(--border-color); 
-            cursor: pointer; 
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 65px; /* Tinggi seragam */
-        }
+        /* ================= KALKULATOR ================= */
+        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding-bottom: 90px; }
+        .calc-btn { background: var(--white); color: var(--text-main); padding: 15px 0; text-align: center; font-size: 20px; font-weight: 600; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border-color); cursor: pointer; display: flex; justify-content: center; align-items: center; height: 65px; }
         .calc-btn:active { background: var(--bg-color); }
         .calc-btn.op { color: var(--primary); background: var(--primary-light); }
         .calc-btn.span-2 { grid-column: span 2; }
-        .calc-display { background: var(--white); padding: 20px; border-radius: 12px; font-size: 32px; font-weight: 700; text-align: right; margin-bottom: 15px; box-shadow: var(--shadow); border: 1px solid var(--border-color); overflow-x: auto; }
+        .calc-display { background: var(--white); color: var(--text-main); padding: 20px; border-radius: 12px; font-size: 32px; font-weight: 700; text-align: right; margin-bottom: 15px; box-shadow: var(--shadow); border: 1px solid var(--border-color); overflow-x: auto; }
 
         .hidden { display: none !important; }
         .flex { display: flex; }
@@ -253,32 +492,438 @@
         .gap-2 { gap: 10px; }
         .mt-3 { margin-top: 15px; }
         .mb-3 { margin-bottom: 15px; }
+
+        #exam-content { padding-bottom: 30px; }
+
+        /* ================= EXAM FOCUS MODE ================= */
+        body.exam-mode {
+            padding-left: 0 !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            background: var(--bg-color) !important;
+        }
+        body.exam-mode .pc-rail-sidebar,
+        body.exam-mode .pc-topbar,
+        body.exam-mode .bottom-nav,
+        body.exam-mode .sidebar,
+        body.exam-mode .sidebar-overlay,
+        body.exam-mode .pc-collapse-btn {
+            display: none !important;
+        }
+        body.exam-mode .app-container {
+            max-width: 680px !important;
+            margin: 0 auto !important;
+            padding: 0 16px !important;
+            background: var(--bg-color) !important;
+            overflow: visible !important;
+        }
+        body.exam-mode #page-ujian .header {
+            border-radius: 0 0 28px 28px;
+            padding: 20px 20px 28px 20px;
+            margin: 0 -16px 16px -16px;
+        }
+        body.exam-mode #exam-content {
+            margin-top: 0;
+            padding: 0 0 32px 0;
+        }
+
+        /* ================= DESKTOP / PC LAYOUT ================= */
+        @media (min-width: 900px) {
+            body {
+                padding-bottom: 20px;
+                padding-left: 78px;
+                padding-top: 74px;
+                background-color: #EEF4FB;
+            }
+            @media (prefers-color-scheme: dark) {
+                :root:not([data-theme="light"]) body { background-color: #0B1120; }
+            }
+            :root[data-theme="dark"] body { background-color: #0B1120; }
+            :root[data-theme="light"] body { background-color: #EEF4FB; }
+
+            /* Left Blue Rail Sidebar */
+            .pc-rail-sidebar {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                position: fixed;
+                top: 0; left: 0; bottom: 0;
+                width: 78px;
+                background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+                z-index: 300;
+                padding: 12px 0 16px 0;
+                overflow-y: auto;
+                scrollbar-width: none;
+                box-shadow: 2px 0 12px rgba(0,0,0,0.12);
+                transition: transform 0.25s ease;
+            }
+            .pc-rail-sidebar::-webkit-scrollbar { display: none; }
+
+            body.pc-rail-collapsed { padding-left: 0; }
+            body.pc-rail-collapsed .pc-rail-sidebar { transform: translateX(-100%); }
+
+            .pc-rail-logo {
+                width: 46px; height: 46px;
+                background: white;
+                color: #2563EB;
+                border-radius: 12px;
+                display: flex; align-items: center; justify-content: center;
+                font-weight: 800; font-size: 18px;
+                margin-bottom: 16px;
+                flex-shrink: 0;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+                cursor: pointer;
+                overflow: hidden;
+            }
+            .pc-rail-logo img { width: 100%; height: 100%; object-fit: cover; }
+
+            .pc-rail-item {
+                width: 100%;
+                padding: 10px 4px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+                color: rgba(255,255,255,0.88);
+                font-size: 10px;
+                font-weight: 600;
+                text-align: center;
+                cursor: pointer;
+                transition: 0.2s;
+                position: relative;
+            }
+            .pc-rail-item svg { width: 20px; height: 20px; stroke: currentColor; }
+            .pc-rail-item:hover, .pc-rail-item.active {
+                color: #FFFFFF;
+                background: rgba(255,255,255,0.14);
+            }
+            .pc-rail-item.active::before {
+                content: '';
+                position: absolute;
+                left: 0; top: 8px; bottom: 8px;
+                width: 3px;
+                background: white;
+                border-radius: 0 4px 4px 0;
+            }
+
+            /* Top White Bar */
+            .pc-topbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: fixed;
+                top: 0; left: 78px; right: 0;
+                height: 66px;
+                background: var(--white);
+                border-bottom: 1px solid var(--border-color);
+                padding: 0 28px;
+                z-index: 250;
+                transition: left 0.25s ease;
+            }
+            body.pc-rail-collapsed .pc-topbar { left: 0; }
+
+            .pc-topbar-title {
+                font-size: 16px;
+                font-weight: 700;
+                font-style: italic;
+                color: var(--text-main);
+            }
+            .pc-topbar-user {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                text-align: right;
+            }
+            .pc-topbar-user-info .pc-user-name {
+                font-size: 13px;
+                font-weight: 700;
+                color: var(--text-main);
+            }
+            .pc-topbar-user-info .pc-user-role {
+                font-size: 11px;
+                font-style: italic;
+                color: var(--text-muted);
+            }
+            .pc-topbar-avatar {
+                width: 38px; height: 38px;
+                border-radius: 50%;
+                background: var(--primary-light);
+                color: var(--primary);
+                display: flex; align-items: center; justify-content: center;
+                font-weight: 800;
+                overflow: hidden;
+                border: 2px solid var(--border-color);
+                cursor: pointer;
+            }
+            .pc-topbar-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+            /* Main Container on PC */
+            .app-container {
+                max-width: 1280px;
+                margin: 0 auto;
+                padding: 0 28px 40px 28px;
+                background: transparent !important;
+                overflow: visible !important;
+            }
+
+            /* Sembunyikan header halaman lain di PC KECUALI halaman Ujian dan Profil */
+            .page:not(#page-ujian):not(#page-profil) .header {
+                display: none;
+            }
+            .page:not(#page-ujian):not(#page-profil) .content {
+                margin-top: 0;
+                padding: 18px 0;
+            }
+
+            /* ================= PC PROFIL (SESUAI UI HP / GAMBAR 1) ================= */
+            #page-profil {
+                padding-top: 8px;
+            }
+            #page-profil .profile-banner-header {
+                display: block !important;
+                max-width: 720px;
+                margin: 0 auto;
+                border-radius: 22px;
+                padding: 22px 24px 64px 24px;
+                background-position: center;
+                background-size: cover;
+                box-shadow: var(--shadow);
+            }
+            #page-profil .profile-banner-header .hamburger {
+                display: flex !important;
+                visibility: hidden;
+            }
+            #page-profil .profile-hero-avatar {
+                width: 92px;
+                height: 92px;
+            }
+            #page-profil .profile-hero-name {
+                font-size: 20px;
+                margin-top: 14px;
+            }
+            #page-profil .content.profile-content {
+                max-width: 720px;
+                margin: -42px auto 0 auto !important;
+                padding: 0 !important;
+                position: relative;
+                z-index: 2;
+            }
+
+            /* PC Home Page Layout */
+            #page-beranda .home-cards-grid {
+                grid-template-columns: repeat(auto-fill, minmax(290px, 340px));
+                gap: 18px;
+                margin-bottom: 20px;
+            }
+            #page-beranda .home-cards-grid .card {
+                padding: 20px;
+                align-items: flex-start;
+                border-radius: 14px;
+                background: var(--white);
+                border: 1px solid var(--border-color);
+            }
+            #page-beranda .home-cards-grid .card-icon {
+                width: 60px; height: 60px;
+                border-radius: 16px;
+            }
+            #page-beranda .home-cards-grid .card-icon svg {
+                width: 28px; height: 28px;
+            }
+            #page-beranda .home-cards-grid .card-text {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+            }
+            #page-beranda .home-cards-grid .card-text h4 {
+                font-size: 16px;
+                margin-bottom: 6px;
+            }
+            #page-beranda .home-cards-grid .card-text p {
+                font-size: 13px;
+                margin-bottom: 14px;
+            }
+            .pc-buka-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                background: var(--primary);
+                color: white;
+                border: none;
+                border-radius: 10px;
+                padding: 9px 18px;
+                font-size: 13px;
+                font-weight: 700;
+                cursor: pointer;
+                width: 150px;
+                margin-top: auto;
+            }
+
+            .tools-section-card {
+                background: var(--white);
+                border: 1px solid var(--border-color);
+                border-radius: 14px;
+                padding: 20px 24px 28px 24px;
+                box-shadow: var(--shadow);
+            }
+            .tools-section-card .section-title {
+                margin: 0 0 22px 0;
+                font-size: 16px;
+            }
+            .tools-section-card .tools-grid {
+                display: grid;
+                grid-template-columns: repeat(5, minmax(90px, 130px));
+                justify-content: center;
+                gap: 24px;
+            }
+            .tools-section-card .tool-icon {
+                width: 64px; height: 64px;
+                border-radius: 18px;
+            }
+            .tools-section-card .tool-label {
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--text-main);
+            }
+
+            .bottom-nav { display: none !important; }
+            .sidebar, .sidebar-overlay, .hamburger { display: none !important; }
+            .toast-container {
+                bottom: 24px;
+                left: calc(50% + 39px);
+            }
+
+            #page-penilaian .content,
+            #page-kalkulator .content,
+            #page-catatan .content,
+            #page-glosarium .content,
+            #page-penghitung .content,
+            #page-pengacak .content {
+                max-width: 960px;
+                margin: 0 auto;
+            }
+
+            .pc-collapse-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: fixed;
+                bottom: 18px; right: 18px;
+                width: 36px; height: 36px;
+                border-radius: 50%;
+                background: var(--white);
+                color: var(--text-muted);
+                border: 1px solid var(--border-color);
+                box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+                cursor: pointer;
+                z-index: 260;
+                font-weight: 700;
+                font-size: 16px;
+            }
+
+            .modal-overlay { align-items: center; }
+            .modal-content {
+                border-radius: 20px;
+                max-width: 520px;
+                transform: translateY(20px) scale(0.96);
+            }
+            .modal-overlay.open .modal-content {
+                transform: translateY(0) scale(1);
+            }
+            .calc-grid { max-width: 420px; margin: 0 auto; padding-bottom: 20px; }
+            .calc-display { max-width: 420px; margin: 0 auto 15px; }
+            .fab { right: max(24px, calc((100vw - 1280px) / 2 + 24px)); bottom: 24px; }
+            #page-pengacak .btn-primary {
+                position: static !important;
+                width: 100% !important;
+                margin-top: 16px;
+            }
+        }
     </style>
 </head>
 <body>
 
+<!-- ================= PC RAIL SIDEBAR ================= -->
+<aside class="pc-rail-sidebar" id="pc-rail-sidebar">
+    <div class="pc-rail-logo" onclick="switchPage('beranda')">
+        <img src="https://raw.githubusercontent.com/zavandha1234/zavandha1234.github.io/refs/heads/main/belajar/PB.png" alt="Logo">
+    </div>
+
+    <div class="pc-rail-item" onclick="switchPage('profil')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profil</span>
+    </div>
+    <div class="pc-rail-item" onclick="showToast('Tidak ada notifikasi baru 🔔')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>Notifikasi</span>
+    </div>
+    <div class="pc-rail-item" onclick="showToast('Lab Maya siap digunakan 🔬')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+        <span>Lab Maya</span>
+    </div>
+    <div class="pc-rail-item" onclick="switchPage('catatan')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Materi</span>
+    </div>
+    <div class="pc-rail-item" onclick="switchPage('penilaian')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Penilaian</span>
+    </div>
+    <div class="pc-rail-item" onclick="showToast('Jadwal pelajaran belum diatur ⏰')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Jadwal Saya</span>
+    </div>
+    <div class="pc-rail-item" onclick="showToast('Kalender akademik semester ini 📅')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Kalender</span>
+    </div>
+    <div class="pc-rail-item" onclick="showToast('Belum ada jadwal konferensi 🎥')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        <span>Konferensi</span>
+    </div>
+    <div class="pc-rail-item" onclick="switchPage('glosarium')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Perpustakaan</span>
+    </div>
+</aside>
+
+<!-- ================= PC TOPBAR ================= -->
+<header class="pc-topbar" id="pc-topbar">
+    <div class="pc-topbar-title">Selamat Datang, <span id="pc-greeting-name">Zavandha</span></div>
+    <div class="pc-topbar-user">
+        <div class="pc-topbar-user-info">
+            <div class="pc-user-name" id="pc-username-display">Zavandha</div>
+            <div class="pc-user-role">Murid</div>
+        </div>
+        <div class="pc-topbar-avatar" onclick="switchPage('profil')">
+            <img src="https://raw.githubusercontent.com/zavandha1234/zavandha1234.github.io/refs/heads/main/belajar/Foto%20Profil.png" alt="Profil">
+        </div>
+    </div>
+</header>
+
 <div class="app-container">
     
-    <!-- SIDEBAR -->
+    <!-- MOBILE SIDEBAR -->
     <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
     <div class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <div class="sidebar-avatar">Z</div>
+            <div class="sidebar-avatar">
+                <img src="https://raw.githubusercontent.com/zavandha1234/zavandha1234.github.io/refs/heads/main/belajar/Foto%20Profil.png" alt="Profil">
+            </div>
             <div>
-                <div style="font-weight: 700; font-size: 16px;">Zavandha Fahmi Ammar</div>
-                <div style="font-size: 12px; opacity: 0.9;">Kelas 7 F</div>
+                <div style="font-weight: 700; font-size: 16px;" id="sidebar-name-display">Zavandha</div>
+                <div style="font-size: 12px; opacity: 0.9;" id="sidebar-kelas-display">Kelas 7 F</div>
             </div>
         </div>
         <div class="sidebar-menu">
-            <a class="sidebar-item" onclick="alert('Fitur segera hadir!')">📅 Tahun Akademik <span style="margin-left:auto; background:var(--primary-light); color:var(--primary); padding:2px 6px; border-radius:8px; font-size:10px;">2026-2027</span></a>
+            <a class="sidebar-item" onclick="showToast('Tahun Akademik 2026–2027 aktif 📅')">📅 Tahun Akademik <span style="margin-left:auto; background:var(--primary-light); color:var(--primary); padding:2px 6px; border-radius:8px; font-size:10px;">2026-2027</span></a>
             <a class="sidebar-item" onclick="switchPage('beranda')">📢 Pengumuman</a>
-            <a class="sidebar-item" onclick="alert('Fitur segera hadir!')">⏰ Jadwal Pelajaran</a>
-            <a class="sidebar-item" onclick="alert('Fitur segera hadir!')">📅 Kalender</a>
-            <a class="sidebar-item" onclick="alert('Fitur segera hadir!')">📁 Bank Konten</a>
-            <a class="sidebar-item" onclick="alert('Fitur segera hadir!')">📊 Laporan</a>
-            <a class="sidebar-item" onclick="alert('Fitur segera hadir!')">🎥 Konferensi</a>
-            <a class="sidebar-item" onclick="alert('Fitur segera hadir!')">🔬 Lab Maya</a>
-            <a class="sidebar-item" onclick="alert('Fitur segera hadir!')">📥 Konten Diunduh</a>
+            <a class="sidebar-item" onclick="showToast('Jadwal pelajaran belum diatur ⏰')">⏰ Jadwal Pelajaran</a>
+            <a class="sidebar-item" onclick="showToast('Kalender akademik semester ini 📅')">📅 Kalender</a>
+            <a class="sidebar-item" onclick="showToast('Bank konten masih kosong 📁')">📁 Bank Konten</a>
+            <a class="sidebar-item" onclick="showToast('Laporan belajar belum tersedia 📊')">📊 Laporan</a>
+            <a class="sidebar-item" onclick="showToast('Belum ada jadwal konferensi 🎥')">🎥 Konferensi</a>
+            <a class="sidebar-item" onclick="showToast('Lab Maya siap dipakai 🔬')">🔬 Lab Maya</a>
+            <a class="sidebar-item" onclick="showToast('Belum ada konten yang diunduh 📥')">📥 Konten Diunduh</a>
             <div class="sidebar-divider"></div>
             <a class="sidebar-item" onclick="switchPage('glosarium')">📖 Glosarium</a>
             <a class="sidebar-item" onclick="switchPage('penghitung')">⏱️ Penghitung Waktu</a>
@@ -299,15 +944,14 @@
                 </div>
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <div id="date-display" style="font-weight: 500;">Selasa, 01 Desember 2026</div>
-                    <!-- FOTO PROFIL BARU -->
                     <div class="profile-avatar" onclick="switchPage('profil')">
-                        <img src="favicon.png" alt="Profil">
+                        <img src="https://raw.githubusercontent.com/zavandha1234/zavandha1234.github.io/refs/heads/main/belajar/Foto%20Profil.png" alt="Profil">
                     </div>
                 </div>
             </div>
-            <div class="greeting-title">Halo, Zavandha Fahmi Ammar</div>
+            <div class="greeting-title">Halo, <span class="student-name-text">Zavandha</span></div>
             <div class="badges">
-                <div class="badge-dark">7 F</div>
+                <div class="badge-dark" id="badge-kelas">7 F</div>
                 <div class="badge-light">2026-2027</div>
             </div>
             <div class="welcome-text">Selamat Datang di Aplikasi Belajar</div>
@@ -316,23 +960,27 @@
         <div class="content">
             <h2 class="section-title anim-fade-up">Akses Cepat</h2>
             
-            <div class="card anim-fade-up delay-1" onclick="switchPage('penilaian')">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <div class="home-cards-grid">
+                <div class="card anim-fade-up delay-1" onclick="switchPage('penilaian')">
+                    <div class="card-icon icon-blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </div>
+                    <div class="card-text">
+                        <h4>Penilaian</h4>
+                        <p>Akses ujian dan penilaian dengan cepat</p>
+                        <button class="pc-buka-btn" type="button">Buka</button>
+                    </div>
                 </div>
-                <div class="card-text">
-                    <h4>Penilaian</h4>
-                    <p>Akses ujian dan penilaian dengan cepat</p>
-                </div>
-            </div>
 
-            <div class="card anim-fade-up delay-2" onclick="alert('Belum ada pengumuman baru.')">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                </div>
-                <div class="card-text">
-                    <h4>Pengumuman</h4>
-                    <p>Agenda mendatang dan berita baru</p>
+                <div class="card anim-fade-up delay-2" onclick="showToast('Belum ada pengumuman baru hari ini 📢')">
+                    <div class="card-icon icon-blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    </div>
+                    <div class="card-text">
+                        <h4>Pengumuman</h4>
+                        <p>Agenda mendatang dan berita baru</p>
+                        <button class="pc-buka-btn" type="button">Buka</button>
+                    </div>
                 </div>
             </div>
 
@@ -341,37 +989,39 @@
                 Riwayat Pengumpulan
             </button>
 
-            <h2 class="section-title anim-fade-up delay-3">Perangkat Pembelajaran</h2>
-            <div class="tools-grid anim-fade-up delay-3">
-                <div class="tool-item" onclick="switchPage('catatan')">
-                    <div class="tool-icon" style="background: #EAF2FC; color: #2F7ED6;">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <div class="tools-section-card anim-fade-up delay-3">
+                <h2 class="section-title">Perangkat Pembelajaran</h2>
+                <div class="tools-grid">
+                    <div class="tool-item" onclick="switchPage('catatan')">
+                        <div class="tool-icon icon-blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        </div>
+                        <div class="tool-label">Catatan</div>
                     </div>
-                    <div class="tool-label">Catatan</div>
-                </div>
-                <div class="tool-item" onclick="switchPage('glosarium')">
-                    <div class="tool-icon" style="background: #F4E8FF; color: #9333EA;">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    <div class="tool-item" onclick="switchPage('glosarium')">
+                        <div class="tool-icon icon-purple">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        </div>
+                        <div class="tool-label">Glosarium</div>
                     </div>
-                    <div class="tool-label">Glosarium</div>
-                </div>
-                <div class="tool-item" onclick="switchPage('kalkulator')">
-                    <div class="tool-icon" style="background: #E6F9F0; color: #10B981;">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/></svg>
+                    <div class="tool-item" onclick="switchPage('kalkulator')">
+                        <div class="tool-icon icon-green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/></svg>
+                        </div>
+                        <div class="tool-label">Kalkulator</div>
                     </div>
-                    <div class="tool-label">Kalkulator</div>
-                </div>
-                <div class="tool-item" onclick="switchPage('penghitung')">
-                    <div class="tool-icon" style="background: #FFF3E0; color: #F59E0B;">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <div class="tool-item" onclick="switchPage('penghitung')">
+                        <div class="tool-icon icon-amber">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div class="tool-label">Penghitung Waktu</div>
                     </div>
-                    <div class="tool-label">Penghitung Waktu</div>
-                </div>
-                <div class="tool-item" onclick="switchPage('pengacak')">
-                    <div class="tool-icon" style="background: #FCE4EC; color: #E91E63;">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+                    <div class="tool-item" onclick="switchPage('pengacak')">
+                        <div class="tool-icon icon-pink">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+                        </div>
+                        <div class="tool-label">Pengacak Angka</div>
                     </div>
-                    <div class="tool-label">Pengacak Angka</div>
                 </div>
             </div>
         </div>
@@ -379,7 +1029,7 @@
 
     <!-- ================= PAGE: PENILAIAN (UPLOAD) ================= -->
     <div class="page" id="page-penilaian">
-        <header class="header" style="padding-bottom: 30px;">
+        <header class="header" style="padding-bottom: 28px;">
             <div class="header-top">
                 <div class="hamburger" onclick="switchPage('beranda')">
                     <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
@@ -392,7 +1042,7 @@
 
         <div class="content">
             <div class="card anim-fade-up" onclick="openAIPromptModal()">
-                <div class="card-icon" style="background: #FFF7ED; color: #EA580C;">
+                <div class="card-icon icon-orange">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                 </div>
                 <div class="card-text">
@@ -402,7 +1052,7 @@
             </div>
 
             <div class="card anim-fade-up delay-1" onclick="document.getElementById('file-upload').click()">
-                <div class="card-icon" style="background: #EAF2FC; color: #2F7ED6;">
+                <div class="card-icon icon-blue">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 </div>
                 <div class="card-text">
@@ -413,7 +1063,7 @@
             <input type="file" id="file-upload" accept=".pdf,.docx" class="hidden" onchange="handleFileUpload(event)">
 
             <div class="card anim-fade-up delay-2" onclick="openManualPasteModal()">
-                <div class="card-icon" style="background: #E6F9F0; color: #10B981;">
+                <div class="card-icon icon-green">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 </div>
                 <div class="card-text">
@@ -423,20 +1073,19 @@
             </div>
 
             <div id="upload-status" class="mt-3"></div>
-            
             <div class="mt-3" id="resume-container"></div>
         </div>
     </div>
 
-    <!-- ================= PAGE: UJIAN (AKTIF) ================= -->
+    <!-- ================= PAGE: UJIAN (FOKUS PENUH) ================= -->
     <div class="page" id="page-ujian">
-        <header class="header" style="padding-bottom: 20px;">
-            <div class="header-top">
-                <div style="cursor:pointer; font-weight:bold; font-size:16px;" onclick="confirmExitExam()">✕ Keluar</div>
-                <div id="exam-timer">00:00</div>
+        <header class="header">
+            <div class="header-top" style="margin-bottom: 12px;">
+                <div style="cursor:pointer; font-weight:700; font-size:15px; display:flex; align-items:center; gap:6px;" onclick="confirmExitExam()">✕ Keluar</div>
+                <div id="exam-timer" style="font-weight:600; font-size:14px;">00:00</div>
             </div>
-            <div class="greeting-title" id="exam-title-display">Soal 1 dari 10</div>
-            <div class="welcome-text" style="font-size: 12px; margin-top: 5px;">🔀 Jawaban selalu diacak biar kamu hafal materi, bukan hafal A B C D</div>
+            <div class="greeting-title" id="exam-title-display" style="margin-bottom:6px;">Soal 1 dari 5</div>
+            <div class="welcome-text" style="font-size: 11px;">🔀 Jawaban selalu diacak biar kamu hafal materi, bukan hafal A B C D</div>
         </header>
 
         <div class="content" id="exam-content">
@@ -456,7 +1105,7 @@
         </header>
         <div class="content">
             <div class="search-bar">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:0.6;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <input type="text" placeholder="Cari judul" id="search-catatan" oninput="renderNotes()">
             </div>
             <div id="notes-list"></div>
@@ -483,7 +1132,7 @@
                 <div class="empty-desc">Ketik sekarang untuk melihat kata dan mempelajari arti kata dengan mudah</div>
             </div>
             <div class="search-bar mt-3">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:0.6;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <input type="text" placeholder="Cari glosarium" id="search-glosarium" oninput="searchGlosarium()">
             </div>
             <div id="glosarium-results"></div>
@@ -503,43 +1152,38 @@
         <div class="content">
             <div id="calc-menu">
                 <div class="tools-grid">
-                    <div class="tool-item" onclick="alert('Fitur Grafik segera hadir!')"><div class="tool-icon" style="background:#E6F9F0; color:#10B981;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="tool-label">Grafik</div></div>
-                    <div class="tool-item" onclick="alert('Fitur Ilmiah segera hadir!')"><div class="tool-icon" style="background:#E6F9F0; color:#10B981;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 4H6l6 8-6 8h12"/></svg></div><div class="tool-label">Ilmiah</div></div>
-                    <div class="tool-item" onclick="openStandardCalc()"><div class="tool-icon" style="background:#E6F9F0; color:#10B981;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/></svg></div><div class="tool-label">Standar</div></div>
-                    <div class="tool-item" onclick="alert('Fitur Matriks segera hadir!')"><div class="tool-icon" style="background:#F4E8FF; color:#9333EA;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></svg></div><div class="tool-label">Matriks</div></div>
-                    <div class="tool-item" onclick="alert('Fitur Geometri segera hadir!')"><div class="tool-icon" style="background:#F4E8FF; color:#9333EA;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/></svg></div><div class="tool-label">Geometri</div></div>
-                    <div class="tool-item" onclick="alert('Fitur 3D segera hadir!')"><div class="tool-icon" style="background:#F4E8FF; color:#9333EA;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="tool-label">3D</div></div>
+                    <div class="tool-item" onclick="showToast('Mode Grafik sedang disiapkan 📈')"><div class="tool-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="tool-label">Grafik</div></div>
+                    <div class="tool-item" onclick="showToast('Mode Ilmiah sedang disiapkan 🔬')"><div class="tool-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 4H6l6 8-6 8h12"/></svg></div><div class="tool-label">Ilmiah</div></div>
+                    <div class="tool-item" onclick="openStandardCalc()"><div class="tool-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/></svg></div><div class="tool-label">Standar</div></div>
+                    <div class="tool-item" onclick="showToast('Mode Matriks sedang disiapkan 🧮')"><div class="tool-icon icon-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></svg></div><div class="tool-label">Matriks</div></div>
+                    <div class="tool-item" onclick="showToast('Mode Geometri sedang disiapkan 📐')"><div class="tool-icon icon-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/></svg></div><div class="tool-label">Geometri</div></div>
+                    <div class="tool-item" onclick="showToast('Mode 3D sedang disiapkan 🧊')"><div class="tool-icon icon-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="tool-label">3D</div></div>
                 </div>
             </div>
             
             <div id="calc-standard" class="hidden">
                 <div class="calc-display" id="calc-screen">0</div>
                 <div class="calc-grid">
-                    <!-- Baris 1 -->
                     <div class="calc-btn op" onclick="calcInput('C')">C</div>
                     <div class="calc-btn op" onclick="calcInput('DEL')">⌫</div>
                     <div class="calc-btn op" onclick="calcInput('%')">%</div>
                     <div class="calc-btn op" onclick="calcInput('/')">÷</div>
                     
-                    <!-- Baris 2 -->
                     <div class="calc-btn" onclick="calcInput('7')">7</div>
                     <div class="calc-btn" onclick="calcInput('8')">8</div>
                     <div class="calc-btn" onclick="calcInput('9')">9</div>
                     <div class="calc-btn op" onclick="calcInput('*')">×</div>
                     
-                    <!-- Baris 3 -->
                     <div class="calc-btn" onclick="calcInput('4')">4</div>
                     <div class="calc-btn" onclick="calcInput('5')">5</div>
                     <div class="calc-btn" onclick="calcInput('6')">6</div>
                     <div class="calc-btn op" onclick="calcInput('-')">-</div>
                     
-                    <!-- Baris 4 -->
                     <div class="calc-btn" onclick="calcInput('1')">1</div>
                     <div class="calc-btn" onclick="calcInput('2')">2</div>
                     <div class="calc-btn" onclick="calcInput('3')">3</div>
                     <div class="calc-btn op" onclick="calcInput('+')">+</div>
                     
-                    <!-- Baris 5 -->
                     <div class="calc-btn span-2" onclick="calcInput('0')">0</div>
                     <div class="calc-btn" onclick="calcInput('.')">.</div>
                     <div class="calc-btn op" onclick="calcInput('=')">=</div>
@@ -577,7 +1221,7 @@
                     <div style="font-weight: 700; color: var(--primary); margin-top: 8px;">Detik</div>
                 </div>
             </div>
-            <button class="btn-primary" style="background: #CBD5E1; color: white;" id="btn-start-timer" onclick="toggleTimer()">Mulai</button>
+            <button class="btn-primary" style="background: var(--border-color); color: var(--text-main);" id="btn-start-timer" onclick="toggleTimer()">Mulai</button>
         </div>
     </div>
 
@@ -613,81 +1257,96 @@
         </div>
     </div>
 
-    <!-- ================= PAGE: PROFIL ================= -->
+    <!-- ================= PAGE: PROFIL (SAMA UNTUK HP & PC) ================= -->
     <div class="page" id="page-profil">
-        <header class="header" style="padding-bottom: 60px; text-align: center;">
+        <header class="header profile-banner-header">
             <div class="header-top">
                 <div class="hamburger" onclick="switchPage('beranda')">
                     <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
                 </div>
-                <div>Profil</div>
-                <div style="cursor:pointer;" onclick="alert('Pengaturan akan segera hadir!')">⚙️</div>
+                <div style="font-weight: 600;">Profil</div>
+                <div style="cursor:pointer; font-size: 17px;" onclick="openSettingsModal()" title="Pengaturan">⚙️</div>
             </div>
-            <div style="margin-top: 20px; display: flex; flex-direction: column; align-items: center;">
-                <div style="width: 80px; height: 80px; background: #E2E8F0; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 32px; color: #94A3B8; position: relative; border: 3px solid rgba(255,255,255,0.2);">
-                    Z
-                    <div style="position: absolute; bottom: 0; right: 0; background: white; border-radius: 50%; padding: 4px; font-size: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">📷</div>
+            <div class="profile-hero">
+                <div class="profile-hero-avatar">
+                    <img src="https://raw.githubusercontent.com/zavandha1234/zavandha1234.github.io/refs/heads/main/belajar/Foto%20Profil.png" alt="Profil">
                 </div>
-                <div style="font-size: 18px; font-weight: 700; margin-top: 15px;">Zavandha Fahmi Ammar</div>
+                <div class="profile-hero-name student-name-text">Zavandha</div>
             </div>
         </header>
         
-        <div class="content" style="margin-top: -30px;">
-            <div style="background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;">
-                <div class="flex" style="border-bottom: 1px solid var(--border-color);">
-                    <div style="flex: 1; text-align: center; padding: 15px; font-weight: 700; color: var(--primary); border-bottom: 2px solid var(--primary);">Data Personal</div>
-                    <div style="flex: 1; text-align: center; padding: 15px; font-weight: 600; color: var(--text-muted);">Informasi Alamat</div>
+        <div class="content profile-content">
+            <div class="profile-card">
+                <div class="profile-tabs">
+                    <div class="profile-tab active" id="tab-personal" onclick="switchProfileTab('personal')">Data Personal</div>
+                    <div class="profile-tab" id="tab-alamat" onclick="switchProfileTab('alamat')">Informasi Alamat</div>
                 </div>
-                <div style="padding: 20px;">
-                    <div class="form-group">
-                        <label class="form-label" style="color: var(--text-main);">Username</label>
-                        <div style="font-size: 14px; color: var(--text-muted);">zavandha10979</div>
-                        <hr style="border:0; border-bottom:1px solid var(--border-color); margin-top:10px;">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" style="color: var(--text-main);">Kelas</label>
-                        <div style="font-size: 14px; color: var(--text-muted);">Kelas 7 KM F</div>
-                        <hr style="border:0; border-bottom:1px solid var(--border-color); margin-top:10px;">
-                    </div>
-                    <div class="form-group">
-                        <div class="flex justify-between items-center">
-                            <label class="form-label" style="color: var(--text-main); margin-bottom:0;">Email</label>
-                            <span style="color:var(--text-muted); cursor:pointer;">✏️</span>
+
+                <!-- TAB: DATA PERSONAL (TANPA EMAIL & TANPA NOMOR KONTAK) -->
+                <div id="profile-tab-personal" class="profile-tab-content">
+                    <div class="profile-row">
+                        <div class="profile-row-head">
+                            <div class="profile-row-label">Username</div>
                         </div>
-                        <div style="font-size: 14px; color: var(--text-muted);">-</div>
-                        <hr style="border:0; border-bottom:1px solid var(--border-color); margin-top:10px;">
+                        <div class="profile-row-value" id="display-username">zavandha10979</div>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label" style="color: var(--text-main);">Nomor Kontak</label>
-                        <div style="font-size: 14px; color: var(--text-muted);">-</div>
-                        <hr style="border:0; border-bottom:1px solid var(--border-color); margin-top:10px;">
+                    <div class="profile-row">
+                        <div class="profile-row-head">
+                            <div class="profile-row-label">Kelas</div>
+                        </div>
+                        <div class="profile-row-value" id="display-kelas">Kelas 7 KM F</div>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label" style="color: var(--text-main);">Jenis Kelamin</label>
-                        <div style="font-size: 14px; color: var(--text-muted);">Laki-Laki</div>
-                        <hr style="border:0; border-bottom:1px solid var(--border-color); margin-top:10px;">
+                    <div class="profile-row">
+                        <div class="profile-row-head">
+                            <div class="profile-row-label">Jenis Kelamin</div>
+                        </div>
+                        <div class="profile-row-value" id="display-gender">Laki-Laki</div>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label" style="color: var(--text-main);">Agama</label>
-                        <div style="font-size: 14px; color: var(--text-muted);">Islam</div>
+                    <div class="profile-row">
+                        <div class="profile-row-head">
+                            <div class="profile-row-label">Agama</div>
+                        </div>
+                        <div class="profile-row-value" id="display-agama">Islam</div>
+                    </div>
+                </div>
+
+                <!-- TAB: INFORMASI ALAMAT -->
+                <div id="profile-tab-alamat" class="profile-tab-content hidden">
+                    <div class="profile-row">
+                        <div class="profile-row-head">
+                            <div class="profile-row-label">Alamat</div>
+                            <span class="profile-row-edit" onclick="openEditAlamatModal()" title="Edit Alamat">✏️</span>
+                        </div>
+                        <div class="profile-row-value" id="display-alamat">-</div>
+                    </div>
+                    <div class="profile-row">
+                        <div class="profile-row-head">
+                            <div class="profile-row-label">Kota / Kabupaten</div>
+                        </div>
+                        <div class="profile-row-value" id="display-kota">-</div>
+                    </div>
+                    <div class="profile-row">
+                        <div class="profile-row-head">
+                            <div class="profile-row-label">Provinsi</div>
+                        </div>
+                        <div class="profile-row-value" id="display-provinsi">-</div>
+                    </div>
+                    <div class="profile-row">
+                        <div class="profile-row-head">
+                            <div class="profile-row-label">Kode Pos</div>
+                        </div>
+                        <div class="profile-row-value" id="display-kodepos">-</div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ================= BOTTOM NAV ================= -->
+    <!-- ================= BOTTOM NAV (TANPA QR & TANPA PELAJARAN) ================= -->
     <nav class="bottom-nav">
         <div class="nav-item active" onclick="switchPage('beranda')" id="nav-beranda">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             <span>Beranda</span>
-        </div>
-        <div class="nav-item" onclick="switchPage('penilaian')" id="nav-pelajaran">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            <span>Pelajaran</span>
-        </div>
-        <div class="nav-center-btn" onclick="alert('Fitur Scan QR Code segera hadir!')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
         </div>
         <div class="nav-item" onclick="switchPage('penilaian')" id="nav-penilaian">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
@@ -700,13 +1359,113 @@
     </nav>
 
     <!-- ================= MODALS ================= -->
-    
+
+    <!-- Modal Pengaturan (Berfungsi) -->
+    <div class="modal-overlay" id="modal-settings">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-3">
+                <div class="modal-title" style="margin:0;">Pengaturan ⚙️</div>
+                <div style="cursor:pointer; font-size: 20px;" onclick="closeModal('modal-settings')">✕</div>
+            </div>
+
+            <!-- Tema -->
+            <div class="form-group">
+                <label class="form-label">Tampilan Tema</label>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                    <button type="button" class="btn-secondary" id="theme-btn-auto" style="padding: 10px 6px; font-size: 12px;" onclick="applyTheme('auto')">Otomatis</button>
+                    <button type="button" class="btn-secondary" id="theme-btn-light" style="padding: 10px 6px; font-size: 12px;" onclick="applyTheme('light')">Terang</button>
+                    <button type="button" class="btn-secondary" id="theme-btn-dark" style="padding: 10px 6px; font-size: 12px;" onclick="applyTheme('dark')">Gelap</button>
+                </div>
+            </div>
+
+            <div style="height:1px; background:var(--border-color); margin: 15px 0;"></div>
+
+            <!-- Edit Profil -->
+            <div class="form-group">
+                <label class="form-label">Nama Tampilan</label>
+                <input type="text" id="setting-name" class="form-input" placeholder="Nama siswa">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" id="setting-username" class="form-input" placeholder="Username">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Kelas</label>
+                <input type="text" id="setting-kelas" class="form-input" placeholder="Contoh: Kelas 7 KM F">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Jenis Kelamin</label>
+                <select id="setting-gender" class="form-input">
+                    <option value="Laki-Laki">Laki-Laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Agama</label>
+                <select id="setting-agama" class="form-input">
+                    <option value="Islam">Islam</option>
+                    <option value="Kristen">Kristen</option>
+                    <option value="Katolik">Katolik</option>
+                    <option value="Hindu">Hindu</option>
+                    <option value="Buddha">Buddha</option>
+                    <option value="Konghucu">Konghucu</option>
+                </select>
+            </div>
+
+            <button class="btn-primary mb-3" onclick="saveProfileSettings()">Simpan Perubahan</button>
+
+            <div style="height:1px; background:var(--border-color); margin: 15px 0;"></div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;" class="mb-3">
+                <button class="btn-secondary" style="color: var(--danger); border-color: rgba(239,68,68,0.35);" onclick="askClearData('history')">Hapus Riwayat Ujian</button>
+                <button class="btn-secondary" style="color: var(--danger); border-color: rgba(239,68,68,0.35);" onclick="askClearData('notes')">Hapus Semua Catatan</button>
+            </div>
+
+            <button class="btn-secondary" onclick="closeModal('modal-settings')">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Modal Edit Alamat -->
+    <div class="modal-overlay" id="modal-edit-alamat">
+        <div class="modal-content">
+            <div class="modal-title">Edit Informasi Alamat 🏠</div>
+            <div class="form-group">
+                <label class="form-label">Alamat Lengkap</label>
+                <input type="text" id="alamat-input" class="form-input" placeholder="Nama jalan, RT/RW, Kelurahan">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Kota / Kabupaten</label>
+                <input type="text" id="kota-input" class="form-input" placeholder="Kota/Kabupaten">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Provinsi</label>
+                <input type="text" id="provinsi-input" class="form-input" placeholder="Provinsi">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Kode Pos</label>
+                <input type="text" id="kodepos-input" class="form-input" placeholder="Kode Pos">
+            </div>
+            <button class="btn-primary mb-3" onclick="saveAlamat()">Simpan Alamat</button>
+            <button class="btn-secondary" onclick="closeModal('modal-edit-alamat')">Batal</button>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus Data -->
+    <div class="modal-overlay" id="modal-confirm-action">
+        <div class="modal-content" style="text-align: center;">
+            <div class="modal-title" id="confirm-action-title">Konfirmasi</div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;" id="confirm-action-desc">Apakah kamu yakin?</p>
+            <button class="btn-primary mb-3" style="background: var(--danger);" onclick="executeClearData()">Ya, Lanjutkan</button>
+            <button class="btn-secondary" onclick="closeModal('modal-confirm-action')">Batal</button>
+        </div>
+    </div>
+
     <!-- Modal AI Prompt -->
     <div class="modal-overlay" id="modal-ai">
         <div class="modal-content">
             <div class="modal-title">Edit Soal Pake AI Lain 🤖</div>
             <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;">Copy prompt di bawah ini, lalu paste ke ChatGPT/Gemini beserta soalmu. Setelah itu paste hasilnya balik ke sini.</p>
-            <textarea id="ai-prompt-text" class="form-input" style="height: 150px; font-family: monospace; font-size: 11px; background: #F8FAFC;" readonly>Buatkan saya soal ujian pilihan ganda (A, B, C, D) dari materi berikut.
+            <textarea id="ai-prompt-text" class="form-input" style="height: 150px; font-family: monospace; font-size: 11px; background: var(--bg-color);" readonly>Buatkan saya soal ujian pilihan ganda (A, B, C, D) dari materi berikut.
 Aturan:
 1. Setiap soal WAJIB punya 4 pilihan (A, B, C, D).
 2. Setiap soal WAJIB ada Kunci Jawaban.
@@ -771,6 +1530,16 @@ Materi/Soal:
         </div>
     </div>
 
+    <!-- Modal Confirm Delete Note -->
+    <div class="modal-overlay" id="modal-confirm-delete">
+        <div class="modal-content" style="text-align: center;">
+            <div class="modal-title">Hapus Catatan?</div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">Catatan yang dihapus tidak bisa dikembalikan lagi.</p>
+            <button class="btn-primary mb-3" style="background: var(--danger);" onclick="confirmDeleteNote()">Ya, Hapus</button>
+            <button class="btn-secondary" onclick="closeModal('modal-confirm-delete')">Batal</button>
+        </div>
+    </div>
+
     <!-- Modal History -->
     <div class="modal-overlay" id="modal-history">
         <div class="modal-content">
@@ -814,34 +1583,303 @@ Materi/Soal:
 
 </div>
 
+<!-- Tombol collapse sidebar PC -->
+<button class="pc-collapse-btn" id="pc-collapse-btn" onclick="togglePcRail()" title="Sembunyikan/Tampilkan Menu">‹</button>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
 <script>
+    // ================= CUSTOM TOAST =================
+    function showToast(message, icon = '✨') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `<span class="toast-icon">${icon}</span><span>${message}</span>`;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+            toast.classList.add('hide');
+            setTimeout(() => toast.remove(), 220);
+        }, 2600);
+    }
+
+    // ================= FORMAT LATEX / SIMBOL MATEMATIKA =================
+    function formatMathText(str) {
+        if (!str) return '';
+        return String(str)
+            .replace(/\$/g, '')
+            .replace(/\\times/g, '×')
+            .replace(/\\div/g, '÷')
+            .replace(/\\cdot/g, '·')
+            .replace(/\\pm/g, '±')
+            .replace(/\\leq/g, '≤')
+            .replace(/\\geq/g, '≥')
+            .replace(/\\neq/g, '≠')
+            .replace(/\\left\(/g, '(')
+            .replace(/\\right\)/g, ')')
+            .replace(/\^2/g, '<sup>2</sup>')
+            .replace(/\^3/g, '<sup>3</sup>')
+            .replace(/\\ /g, ' ');
+    }
+
     // ================= GLOBAL STATE =================
     let currentPage = 'beranda';
     let examQuestions = [];
     let currentExamIndex = 0;
-    let userAnswers = {}; // { index: { selected: 0, isCorrect: true } }
+    let userAnswers = {};
     let examStartTime = null;
     let examTimerInterval = null;
     let isExamActive = false;
-    let isAnswered = false;
+    let noteToDeleteId = null;
+    let pendingClearType = null;
 
-    // Default Sample Questions
+    // ================= DEFAULT PROFILE DATA =================
+    const defaultProfile = {
+        name: 'Zavandha',
+        username: 'zavandha10979',
+        kelas: 'Kelas 7 KM F',
+        badgeKelas: '7 F',
+        gender: 'Laki-Laki',
+        agama: 'Islam',
+        alamat: '-',
+        kota: '-',
+        provinsi: '-',
+        kodepos: '-'
+    };
+
+    function getProfile() {
+        try {
+            const saved = JSON.parse(localStorage.getItem('student_profile') || '{}');
+            return { ...defaultProfile, ...saved };
+        } catch {
+            return { ...defaultProfile };
+        }
+    }
+
+    function applyProfileToUI() {
+        const p = getProfile();
+
+        document.querySelectorAll('.student-name-text').forEach(el => el.textContent = p.name);
+        const pcGreet = document.getElementById('pc-greeting-name');
+        if (pcGreet) pcGreet.textContent = p.name;
+        const pcUser = document.getElementById('pc-username-display');
+        if (pcUser) pcUser.textContent = p.name;
+        const sbName = document.getElementById('sidebar-name-display');
+        if (sbName) sbName.textContent = p.name;
+        const sbKelas = document.getElementById('sidebar-kelas-display');
+        if (sbKelas) sbKelas.textContent = p.badgeKelas ? ('Kelas ' + p.badgeKelas) : p.kelas;
+
+        const badgeKelas = document.getElementById('badge-kelas');
+        if (badgeKelas) badgeKelas.textContent = p.badgeKelas;
+
+        const elUser = document.getElementById('display-username');
+        if (elUser) elUser.textContent = p.username;
+        const elKelas = document.getElementById('display-kelas');
+        if (elKelas) elKelas.textContent = p.kelas;
+        const elGender = document.getElementById('display-gender');
+        if (elGender) elGender.textContent = p.gender;
+        const elAgama = document.getElementById('display-agama');
+        if (elAgama) elAgama.textContent = p.agama;
+
+        const elAlamat = document.getElementById('display-alamat');
+        if (elAlamat) elAlamat.textContent = p.alamat || '-';
+        const elKota = document.getElementById('display-kota');
+        if (elKota) elKota.textContent = p.kota || '-';
+        const elProv = document.getElementById('display-provinsi');
+        if (elProv) elProv.textContent = p.provinsi || '-';
+        const elPos = document.getElementById('display-kodepos');
+        if (elPos) elPos.textContent = p.kodepos || '-';
+    }
+
+    // ================= PROFILE TABS =================
+    function switchProfileTab(tab) {
+        const tabPersonal = document.getElementById('tab-personal');
+        const tabAlamat = document.getElementById('tab-alamat');
+        const contentPersonal = document.getElementById('profile-tab-personal');
+        const contentAlamat = document.getElementById('profile-tab-alamat');
+
+        if (tab === 'alamat') {
+            tabAlamat.classList.add('active');
+            tabPersonal.classList.remove('active');
+            contentAlamat.classList.remove('hidden');
+            contentPersonal.classList.add('hidden');
+        } else {
+            tabPersonal.classList.add('active');
+            tabAlamat.classList.remove('active');
+            contentPersonal.classList.remove('hidden');
+            contentAlamat.classList.add('hidden');
+        }
+    }
+
+    // ================= THEME SETTINGS =================
+    function applyTheme(theme) {
+        if (theme === 'auto') {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('app_theme', 'auto');
+        } else {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('app_theme', theme);
+        }
+        updateThemeButtons(theme);
+        showToast(theme === 'auto' ? 'Tema mengikuti sistem' : (theme === 'dark' ? 'Mode gelap aktif 🌙' : 'Mode terang aktif ☀️'), '🎨');
+    }
+
+    function updateThemeButtons(activeTheme) {
+        ['auto', 'light', 'dark'].forEach(t => {
+            const btn = document.getElementById('theme-btn-' + t);
+            if (!btn) return;
+            if (t === activeTheme) {
+                btn.style.background = 'var(--primary)';
+                btn.style.color = 'white';
+                btn.style.borderColor = 'var(--primary)';
+            } else {
+                btn.style.background = 'var(--white)';
+                btn.style.color = 'var(--text-main)';
+                btn.style.borderColor = 'var(--border-color)';
+            }
+        });
+    }
+
+    function loadSavedTheme() {
+        const saved = localStorage.getItem('app_theme') || 'auto';
+        if (saved !== 'auto') {
+            document.documentElement.setAttribute('data-theme', saved);
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+        updateThemeButtons(saved);
+    }
+
+    // ================= SETTINGS MODAL =================
+    function openSettingsModal() {
+        const p = getProfile();
+        document.getElementById('setting-name').value = p.name;
+        document.getElementById('setting-username').value = p.username;
+        document.getElementById('setting-kelas').value = p.kelas;
+        document.getElementById('setting-gender').value = p.gender;
+        document.getElementById('setting-agama').value = p.agama;
+
+        const currentTheme = localStorage.getItem('app_theme') || 'auto';
+        updateThemeButtons(currentTheme);
+
+        openModal('modal-settings');
+    }
+
+    function saveProfileSettings() {
+        const p = getProfile();
+        const name = document.getElementById('setting-name').value.trim() || defaultProfile.name;
+        const username = document.getElementById('setting-username').value.trim() || defaultProfile.username;
+        const kelas = document.getElementById('setting-kelas').value.trim() || defaultProfile.kelas;
+        const gender = document.getElementById('setting-gender').value;
+        const agama = document.getElementById('setting-agama').value;
+
+        let badgeKelas = p.badgeKelas;
+        const m = kelas.match(/(\d+)\s*(?:KM\s*)?([A-Za-z])/i);
+        if (m) badgeKelas = `${m[1]} ${m[2].toUpperCase()}`;
+        else if (kelas) badgeKelas = kelas;
+
+        const updated = { ...p, name, username, kelas, badgeKelas, gender, agama };
+        localStorage.setItem('student_profile', JSON.stringify(updated));
+        applyProfileToUI();
+        closeModal('modal-settings');
+        showToast('Profil berhasil diperbarui ✅');
+    }
+
+    function openEditAlamatModal() {
+        const p = getProfile();
+        document.getElementById('alamat-input').value = p.alamat === '-' ? '' : p.alamat;
+        document.getElementById('kota-input').value = p.kota === '-' ? '' : p.kota;
+        document.getElementById('provinsi-input').value = p.provinsi === '-' ? '' : p.provinsi;
+        document.getElementById('kodepos-input').value = p.kodepos === '-' ? '' : p.kodepos;
+        openModal('modal-edit-alamat');
+    }
+
+    function saveAlamat() {
+        const p = getProfile();
+        p.alamat = document.getElementById('alamat-input').value.trim() || '-';
+        p.kota = document.getElementById('kota-input').value.trim() || '-';
+        p.provinsi = document.getElementById('provinsi-input').value.trim() || '-';
+        p.kodepos = document.getElementById('kodepos-input').value.trim() || '-';
+        localStorage.setItem('student_profile', JSON.stringify(p));
+        applyProfileToUI();
+        closeModal('modal-edit-alamat');
+        showToast('Informasi alamat tersimpan 🏠');
+    }
+
+    // ================= CLEAR DATA ACTIONS =================
+    function askClearData(type) {
+        pendingClearType = type;
+        const title = document.getElementById('confirm-action-title');
+        const desc = document.getElementById('confirm-action-desc');
+        if (type === 'history') {
+            title.textContent = 'Hapus Riwayat Ujian?';
+            desc.textContent = 'Semua riwayat nilai dan pengumpulan ujian akan dihapus permanen.';
+        } else {
+            title.textContent = 'Hapus Semua Catatan?';
+            desc.textContent = 'Semua catatan belajar yang tersimpan akan dihapus permanen.';
+        }
+        openModal('modal-confirm-action');
+    }
+
+    function executeClearData() {
+        if (pendingClearType === 'history') {
+            localStorage.removeItem('exam_history');
+            showToast('Riwayat ujian dihapus 🗑️');
+        } else if (pendingClearType === 'notes') {
+            localStorage.removeItem('notes');
+            renderNotes();
+            showToast('Semua catatan dihapus 🗑️');
+        }
+        pendingClearType = null;
+        closeModal('modal-confirm-action');
+    }
+
     const defaultQuestions = [
         {
+            soal: "Hasil dari $15 + (-7) \\times 2$ adalah ....",
+            options: [
+                {text: "23", isCorrect: false},
+                {text: "16", isCorrect: true},
+                {text: "44", isCorrect: false},
+                {text: "1", isCorrect: false}
+            ],
+            penjelasan: "Kerjakan perkalian dulu: (-7) × 2 = -14. Lalu 15 + (-14) = 1 (contoh soal uji coba).",
+            trik: "Operasi perkalian dikerjakan lebih dulu sebelum penjumlahan.",
+            inti: "Urutan operasi hitung bilangan bulat."
+        },
+        {
             soal: "Hasil dari -15 + 25 - (-10) adalah ....",
-            options: [{text: "10", isCorrect: false}, {text: "20", isCorrect: true}, {text: "30", isCorrect: false}, {text: "40", isCorrect: false}],
+            options: [
+                {text: "10", isCorrect: false},
+                {text: "20", isCorrect: true},
+                {text: "30", isCorrect: false},
+                {text: "40", isCorrect: false}
+            ],
             penjelasan: "Langkah Jitu: -15 + 25 + 10 = 10 + 10 = 20.",
             trik: "Ingat, minus bertemu minus jadi plus. Kerjakan berurutan dari kiri.",
             inti: "Operasi hitung bilangan bulat."
         },
         {
             soal: "Proses pembuatan makanan pada tumbuhan hijau dengan bantuan cahaya matahari disebut ....",
-            options: [{text: "Respirasi", isCorrect: false}, {text: "Fotosintesis", isCorrect: true}, {text: "Transpirasi", isCorrect: false}, {text: "Fermentasi", isCorrect: false}],
+            options: [
+                {text: "Respirasi", isCorrect: false},
+                {text: "Fotosintesis", isCorrect: true},
+                {text: "Transpirasi", isCorrect: false},
+                {text: "Fermentasi", isCorrect: false}
+            ],
             penjelasan: "Tumbuhan menyerap air dan CO2, diolah dengan cahaya menjadi makanan.",
             trik: "Foto = Cahaya, Sintesis = Membuat. Jadi Fotosintesis = membuat makanan dengan cahaya.",
             inti: "Proses fotosintesis tumbuhan."
         }
     ];
+
+    // ================= PC RAIL COLLAPSE =================
+    function togglePcRail() {
+        document.body.classList.toggle('pc-rail-collapsed');
+        const btn = document.getElementById('pc-collapse-btn');
+        btn.textContent = document.body.classList.contains('pc-rail-collapsed') ? '›' : '‹';
+    }
 
     // ================= NAVIGATION =================
     function switchPage(pageId) {
@@ -858,6 +1896,13 @@ Materi/Soal:
         if (navBtn) navBtn.classList.add('active');
 
         currentPage = pageId;
+
+        if (pageId === 'ujian') {
+            document.body.classList.add('exam-mode');
+        } else {
+            document.body.classList.remove('exam-mode');
+        }
+
         window.scrollTo(0, 0);
         toggleSidebar(false);
     }
@@ -865,6 +1910,7 @@ Materi/Soal:
     function toggleSidebar(forceClose) {
         const sidebar = document.getElementById('sidebar');
         const overlay = document.getElementById('sidebar-overlay');
+        if (window.innerWidth >= 900) return;
         if (forceClose === false || sidebar.classList.contains('open')) {
             sidebar.classList.remove('open');
             overlay.classList.remove('open');
@@ -880,7 +1926,8 @@ Materi/Soal:
         const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
         const now = new Date();
         const dateStr = `${days[now.getDay()]}, ${now.getDate().toString().padStart(2, '0')} ${months[now.getMonth()]} ${now.getFullYear()}`;
-        document.getElementById('date-display').textContent = dateStr;
+        const el = document.getElementById('date-display');
+        if (el) el.textContent = dateStr;
     }
 
     // ================= MODAL SYSTEM =================
@@ -892,12 +1939,12 @@ Materi/Soal:
     function copyPrompt() {
         const text = document.getElementById('ai-prompt-text').value;
         navigator.clipboard.writeText(text).then(() => {
-            alert('Prompt berhasil disalin!');
+            showToast('Prompt berhasil disalin!', '📋');
             confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 } });
         });
     }
 
-    // ================= PARSER SOAL (STRING MATCHING FIX) =================
+    // ================= PARSER SOAL =================
     function parseQuestions(text) {
         let questions = [];
         text = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
@@ -924,7 +1971,6 @@ Materi/Soal:
                 options.push({ text: "-", isCorrect: false });
             }
 
-            // KUNCI JAWABAN: Menggunakan String Matching
             let correctIndex = -1;
             const ansMatchLetter = block.match(/(?:jawaban|kunci)(?:\s*benar)?\s*[:\-]?\s*\[?([A-D])\]?/i);
             
@@ -942,7 +1988,6 @@ Materi/Soal:
             }
 
             if (correctIndex === -1 || !options[correctIndex]) {
-                console.warn("Kunci jawaban tidak ditemukan untuk soal: " + questionText);
                 correctIndex = 0;
             }
             
@@ -952,14 +1997,14 @@ Materi/Soal:
             let trik = "Baca soal dengan teliti.";
             let inti = "Pahami konsep dasar.";
 
-            const expMatch = block.match(/penjelasan\s*[:\-]\s*([\s\S]*?)(?=trik|$)/i);
-            if (expMatch) penjelasan = expMatch[1].trim();
+            const expMatch = block.match(/(?:penjelasan|pembahasan)\s*[:\-]\s*([\s\S]*?)(?=\n\s*(?:trik|inti)\s*[:\-]|$)/i);
+            if (expMatch && expMatch[1].trim()) penjelasan = expMatch[1].trim();
 
-            const trikMatch = block.match(/trik\s*[:\-]\s*([\s\S]*?)(?=inti|$)/i);
-            if (trikMatch) trik = trikMatch[1].trim();
+            const trikMatch = block.match(/trik(?:\s*cepat)?\s*[:\-]\s*([\s\S]*?)(?=\n\s*inti(?:\s*soal)?\s*[:\-]|$)/i);
+            if (trikMatch && trikMatch[1].trim()) trik = trikMatch[1].trim();
 
-            const intiMatch = block.match(/inti\s*[:\-]\s*([\s\S]*?)(?=$)/i);
-            if (intiMatch) inti = intiMatch[1].trim();
+            const intiMatch = block.match(/inti(?:\s*soal)?\s*[:\-]\s*([\s\S]*?)(?=$)/i);
+            if (intiMatch && intiMatch[1].trim()) inti = intiMatch[1].trim();
 
             questions.push({
                 soal: questionText,
@@ -973,7 +2018,7 @@ Materi/Soal:
         return questions;
     }
 
-    // ================= SHUFFLE LOGIC (FISHER-YATES) =================
+    // ================= SHUFFLE LOGIC =================
     function shuffleArray(array) {
         for (let i = array.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
@@ -1006,7 +2051,7 @@ Materi/Soal:
         if (!file) return;
 
         const statusEl = document.getElementById('upload-status');
-        statusEl.innerHTML = `<div style="text-align:center; padding: 20px;"><div class="spinner" style="border: 4px solid #f3f3f3; border-top: 4px solid #2F7ED6; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 0 auto 10px;"></div>Membaca file...</div>`;
+        statusEl.innerHTML = `<div style="text-align:center; padding: 20px;"><div class="spinner" style="border: 4px solid var(--border-color); border-top: 4px solid var(--primary); border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 0 auto 10px;"></div>Membaca file...</div>`;
 
         try {
             let text = "";
@@ -1028,7 +2073,8 @@ Materi/Soal:
 
             processParsedText(text);
         } catch (error) {
-            statusEl.innerHTML = `<div style="background:#FEF2F2; color:#991B1B; padding:15px; border-radius:12px;">Gagal membaca file: ${error.message}</div>`;
+            statusEl.innerHTML = `<div style="background:var(--danger-bg); color:var(--danger-text); padding:15px; border-radius:12px;">Gagal membaca file: ${error.message}</div>`;
+            showToast('Gagal membaca file 😢', '⚠️');
         }
         event.target.value = '';
     }
@@ -1038,7 +2084,7 @@ Materi/Soal:
     function processManualText() {
         const text = document.getElementById('manual-text').value;
         if (!text.trim()) {
-            alert("Teks kosong!");
+            showToast('Teks soal masih kosong!', '📝');
             return;
         }
         closeModal('modal-manual');
@@ -1047,30 +2093,32 @@ Materi/Soal:
 
     function processParsedText(text) {
         const statusEl = document.getElementById('upload-status');
-        statusEl.innerHTML = `<div style="text-align:center; padding: 20px;"><div class="spinner" style="border: 4px solid #f3f3f3; border-top: 4px solid #2F7ED6; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 0 auto 10px;"></div>Memproses soal...</div>`;
+        statusEl.innerHTML = `<div style="text-align:center; padding: 20px;"><div class="spinner" style="border: 4px solid var(--border-color); border-top: 4px solid var(--primary); border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 0 auto 10px;"></div>Memproses soal...</div>`;
 
         setTimeout(() => {
             const parsed = parseQuestions(text);
             
             if (parsed.length === 0) {
                 statusEl.innerHTML = `
-                    <div style="background:#FFFBEB; color:#92400E; padding:15px; border-radius:12px; text-align:center;">
+                    <div style="background:var(--danger-bg); color:var(--danger-text); padding:15px; border-radius:12px; text-align:center;">
                         <strong>0 Soal Terdeteksi!</strong><br>
                         Pastikan format memiliki nomor (1.) dan pilihan (A, B, C, D).
                     </div>
                 `;
+                showToast('Format soal tidak dikenali', '⚠️');
                 return;
             }
 
             examQuestions = prepareExam(parsed);
             statusEl.innerHTML = `
-                <div style="background:#ECFDF5; color:#065F46; padding:15px; border-radius:12px; text-align:center;">
+                <div style="background:var(--success-bg); color:var(--success-text); padding:15px; border-radius:12px; text-align:center;">
                     <strong>Berhasil memuat ${parsed.length} soal!</strong><br>
                     <button class="btn-primary mt-3" onclick="startExam()">Mulai Ujian</button>
                 </div>
             `;
+            showToast(`${parsed.length} soal berhasil dimuat!`, '✅');
             confetti({ particleCount: 50, spread: 60 });
-        }, 1000);
+        }, 600);
     }
 
     // ================= EXAM ENGINE =================
@@ -1078,7 +2126,6 @@ Materi/Soal:
         currentExamIndex = 0;
         userAnswers = {};
         isExamActive = true;
-        isAnswered = false;
         
         examStartTime = Date.now();
         if (examTimerInterval) clearInterval(examTimerInterval);
@@ -1121,7 +2168,7 @@ Materi/Soal:
             optionsHtml += `
                 <div class="${cls}" onclick="selectOption(${i})">
                     <div class="option-letter">${letters[i]}</div>
-                    <div class="option-text">${opt.text}</div>
+                    <div class="option-text">${formatMathText(opt.text)}</div>
                 </div>
             `;
         });
@@ -1130,19 +2177,19 @@ Materi/Soal:
         if (userAnswers[currentExamIndex]) {
             const isCorr = userAnswers[currentExamIndex].isCorrect;
             feedbackHtml = `
-                <div class="feedback-box show ${isCorr ? 'correct' : 'wrong'} anim-fade-up">
+                <div class="feedback-box show ${isCorr ? 'correct' : 'wrong'}">
                     <div class="feedback-title">${isCorr ? '✅ Mantap! Jawabanmu Benar' : '❌ Kurang Tepat'}</div>
                     <div class="info-box">
                         <div class="info-title">🎯 Inti Soal</div>
-                        <div class="info-desc">${q.inti}</div>
+                        <div class="info-desc">${formatMathText(q.inti || 'Pahami konsep dasar.')}</div>
                     </div>
                     <div class="info-box">
                         <div class="info-title">📝 Langkah Jitu</div>
-                        <div class="info-desc">${q.penjelasan}</div>
+                        <div class="info-desc">${formatMathText(q.penjelasan || 'Pembahasan belum tersedia.')}</div>
                     </div>
                     <div class="info-box">
                         <div class="info-title">⚡ Trik Cepat Biar Ingat</div>
-                        <div class="info-desc">${q.trik}</div>
+                        <div class="info-desc">${formatMathText(q.trik || 'Baca soal dengan teliti.')}</div>
                     </div>
                 </div>
             `;
@@ -1150,15 +2197,15 @@ Materi/Soal:
 
         content.innerHTML = `
             <div class="question-box anim-slide">
-                <div class="question-text">${q.soal}</div>
+                <div class="question-text">${formatMathText(q.soal)}</div>
             </div>
             <div id="options-container" class="anim-slide delay-1">
                 ${optionsHtml}
             </div>
             ${feedbackHtml}
             
-            <div class="flex gap-2 mt-3" style="margin-bottom: 30px;">
-                <button class="btn-secondary" onclick="prevQuestion()" ${currentExamIndex === 0 ? 'disabled style="opacity:0.5;"' : ''}>Sebelumnya</button>
+            <div class="flex gap-2 mt-3">
+                <button class="btn-secondary" onclick="prevQuestion()" ${currentExamIndex === 0 ? 'disabled style="opacity:0.45;"' : ''}>Sebelumnya</button>
                 <button class="btn-primary" onclick="nextQuestion()">${currentExamIndex === examQuestions.length - 1 ? 'Selesai' : 'Lanjut'}</button>
             </div>
         `;
@@ -1175,9 +2222,8 @@ Materi/Soal:
         userAnswers[currentExamIndex] = { selected: index, isCorrect: isCorrect };
         
         if (isCorrect) {
-            confetti({ particleCount: 80, spread: 60, origin: { y: 0.7 }, colors: ['#10B981', '#34D399'] });
+            confetti({ particleCount: 70, spread: 55, origin: { y: 0.7 }, colors: ['#10B981', '#34D399'] });
             
-            // ================= SUARA "TING" (WEB AUDIO API) =================
             try {
                 const AudioContext = window.AudioContext || window.webkitAudioContext;
                 if (AudioContext) {
@@ -1186,23 +2232,15 @@ Materi/Soal:
                     const gain = ctx.createGain();
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(1500, ctx.currentTime);
-                    gain.gain.setValueAtTime(0.3, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+                    gain.gain.setValueAtTime(0.22, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
                     osc.connect(gain);
                     gain.connect(ctx.destination);
                     osc.start();
-                    osc.stop(ctx.currentTime + 0.4);
+                    osc.stop(ctx.currentTime + 0.35);
                 }
             } catch (e) {
                 console.log("Audio Context Error:", e);
-            }
-            // ===============================================================
-
-            if ('speechSynthesis' in window) {
-                const ut = new SpeechSynthesisUtterance("Yeay! Benar!");
-                ut.lang = 'id-ID';
-                ut.rate = 1.2;
-                window.speechSynthesis.speak(ut);
             }
         } else {
             if (navigator.vibrate) navigator.vibrate(100);
@@ -1213,7 +2251,7 @@ Materi/Soal:
 
     function nextQuestion() {
         if (!userAnswers[currentExamIndex]) {
-            alert('Pilih jawaban terlebih dahulu!');
+            showToast('Pilih salah satu jawaban dulu ya!', '👆');
             return;
         }
         if (currentExamIndex < examQuestions.length - 1) {
@@ -1274,11 +2312,11 @@ Materi/Soal:
         
         openModal('modal-result');
         
-        const duration = 2000;
+        const duration = 1800;
         const end = Date.now() + duration;
         (function frame() {
-            confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#2F7ED6', '#10B981'] });
-            confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#2F7ED6', '#10B981'] });
+            confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#3B82F6', '#10B981'] });
+            confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#3B82F6', '#10B981'] });
             if (Date.now() < end) requestAnimationFrame(frame);
         }());
     }
@@ -1295,6 +2333,7 @@ Materi/Soal:
         closeModal('modal-exit');
         isExamActive = false;
         clearInterval(examTimerInterval);
+        showToast('Progres ujian tersimpan', '💾');
         switchPage('beranda');
     }
 
@@ -1315,7 +2354,7 @@ Materi/Soal:
     function resumeExam() {
         closeModal('modal-resume');
         isExamActive = true;
-        examStartTime = Date.now() - (examStartTime ? (Date.now() - examStartTime) : 0);
+        examStartTime = examStartTime || Date.now();
         if (examTimerInterval) clearInterval(examTimerInterval);
         examTimerInterval = setInterval(updateExamTimer, 1000);
         switchPage('ujian');
@@ -1328,6 +2367,7 @@ Materi/Soal:
         examQuestions = [];
         userAnswers = {};
         currentExamIndex = 0;
+        showToast('Mulai baru — progres lama dihapus', '🔄');
     }
 
     // ================= HISTORY & FLASHCARD =================
@@ -1368,16 +2408,16 @@ Materi/Soal:
         if (!fcFlipped) {
             content.innerHTML = `
                 <div style="font-size: 12px; color: var(--primary); font-weight: 700; margin-bottom: 10px;">SOAL ${fcIndex + 1}</div>
-                <div style="font-size: 15px; font-weight: 600;">${q.soal}</div>
+                <div style="font-size: 15px; font-weight: 600;">${formatMathText(q.soal)}</div>
                 <div style="font-size: 11px; color: var(--text-muted); margin-top: 20px;">(Ketuk untuk melihat jawaban)</div>
             `;
         } else {
-            const correctAns = q.options[q.correctIndex].text;
+            const correctAns = formatMathText(q.options[q.correctIndex].text);
             content.innerHTML = `
                 <div style="font-size: 12px; color: var(--success); font-weight: 700; margin-bottom: 10px;">JAWABAN</div>
                 <div style="font-size: 16px; font-weight: 700; color: var(--success); margin-bottom: 15px;">${correctAns}</div>
-                <div style="font-size: 12px; text-align: left; background: white; padding: 10px; border-radius: 8px;">
-                    <strong style="color:var(--primary);">Trik:</strong> ${q.trik}
+                <div style="font-size: 12px; text-align: left; background: var(--white); padding: 10px; border-radius: 8px;">
+                    <strong style="color:var(--primary);">Trik:</strong> ${formatMathText(q.trik)}
                 </div>
             `;
         }
@@ -1393,6 +2433,8 @@ Materi/Soal:
             fcIndex++;
             fcFlipped = false;
             renderFlashcard();
+        } else {
+            showToast('Ini kartu terakhir 📇');
         }
     }
 
@@ -1404,13 +2446,16 @@ Materi/Soal:
         }
     }
 
-    // ================= CATATAN (LOCALSTORAGE) =================
+    // ================= CATATAN =================
     function openAddNoteModal() { openModal('modal-note'); }
 
     function saveNote() {
-        const title = document.getElementById('note-title').value;
-        const body = document.getElementById('note-body').value;
-        if (!title || !body) return alert('Isi judul dan catatan!');
+        const title = document.getElementById('note-title').value.trim();
+        const body = document.getElementById('note-body').value.trim();
+        if (!title || !body) {
+            showToast('Judul dan isi catatan wajib diisi!', '📝');
+            return;
+        }
 
         const notes = JSON.parse(localStorage.getItem('notes') || '[]');
         notes.push({ id: Date.now(), title, body, date: new Date().toISOString() });
@@ -1420,6 +2465,7 @@ Materi/Soal:
         document.getElementById('note-body').value = '';
         closeModal('modal-note');
         renderNotes();
+        showToast('Catatan berhasil disimpan', '✅');
     }
 
     function renderNotes() {
@@ -1446,7 +2492,7 @@ Materi/Soal:
             <div class="card anim-fade-up" style="flex-direction: column; align-items: flex-start;">
                 <div class="flex justify-between items-center" style="width:100%;">
                     <h4 style="font-size: 15px;">${n.title}</h4>
-                    <span style="color: var(--danger); cursor:pointer; font-size:12px;" onclick="deleteNote(${n.id})">Hapus</span>
+                    <span style="color: var(--danger); cursor:pointer; font-size:12px; font-weight:600;" onclick="askDeleteNote(${n.id})">Hapus</span>
                 </div>
                 <p style="font-size: 13px; margin-top: 5px;">${n.body}</p>
                 <div style="font-size: 10px; color: var(--text-muted); margin-top: 10px;">${new Date(n.date).toLocaleDateString('id-ID')}</div>
@@ -1454,12 +2500,20 @@ Materi/Soal:
         `).join('');
     }
 
-    function deleteNote(id) {
-        if (!confirm('Hapus catatan ini?')) return;
+    function askDeleteNote(id) {
+        noteToDeleteId = id;
+        openModal('modal-confirm-delete');
+    }
+
+    function confirmDeleteNote() {
+        if (!noteToDeleteId) return;
         let notes = JSON.parse(localStorage.getItem('notes') || '[]');
-        notes = notes.filter(n => n.id !== id);
+        notes = notes.filter(n => n.id !== noteToDeleteId);
         localStorage.setItem('notes', JSON.stringify(notes));
+        noteToDeleteId = null;
+        closeModal('modal-confirm-delete');
         renderNotes();
+        showToast('Catatan dihapus', '🗑️');
     }
 
     // ================= GLOSARIUM =================
@@ -1555,22 +2609,30 @@ Materi/Soal:
         if (isTimerRunning) {
             clearInterval(timerInterval);
             isTimerRunning = false;
-            document.getElementById('btn-start-timer').textContent = 'Mulai';
-            document.getElementById('btn-start-timer').style.background = '#CBD5E1';
+            const btn = document.getElementById('btn-start-timer');
+            btn.textContent = 'Mulai';
+            btn.style.background = 'var(--border-color)';
+            btn.style.color = 'var(--text-main)';
         } else {
-            if (totalSeconds <= 0) return alert('Atur waktu terlebih dahulu!');
+            if (totalSeconds <= 0) {
+                showToast('Atur jam/menit/detik dulu ya!', '⏱️');
+                return;
+            }
             
             isTimerRunning = true;
-            document.getElementById('btn-start-timer').textContent = 'Stop';
-            document.getElementById('btn-start-timer').style.background = 'var(--danger)';
+            const btn = document.getElementById('btn-start-timer');
+            btn.textContent = 'Stop';
+            btn.style.background = 'var(--danger)';
+            btn.style.color = 'white';
             
             timerInterval = setInterval(() => {
                 if (totalSeconds <= 0) {
                     clearInterval(timerInterval);
                     isTimerRunning = false;
-                    document.getElementById('btn-start-timer').textContent = 'Mulai';
-                    document.getElementById('btn-start-timer').style.background = '#CBD5E1';
-                    alert('Waktu Habis!');
+                    btn.textContent = 'Mulai';
+                    btn.style.background = 'var(--border-color)';
+                    btn.style.color = 'var(--text-main)';
+                    showToast('Waktu habis! ⏰', '🔔');
                     confetti({ particleCount: 100 });
                     return;
                 }
@@ -1583,10 +2645,14 @@ Materi/Soal:
     }
 
     function editTimer() {
-        if (isTimerRunning) return alert('Stop timer terlebih dahulu!');
+        if (isTimerRunning) {
+            showToast('Stop timer terlebih dahulu!', '⏸️');
+            return;
+        }
         document.getElementById('timer-h').value = '0';
         document.getElementById('timer-m').value = '0';
         document.getElementById('timer-s').value = '0';
+        showToast('Timer direset ke 0', '🔄');
     }
 
     // ================= PENGACAK =================
@@ -1596,7 +2662,10 @@ Materi/Soal:
         const max = parseInt(document.getElementById('rand-max').value) || 10;
         const noDup = document.getElementById('rand-no-dup').checked;
 
-        if (min >= max) return alert('Maksimum harus lebih besar dari Minimum!');
+        if (min >= max) {
+            showToast('Maksimum harus lebih besar dari Minimum!', '⚠️');
+            return;
+        }
 
         const resultEl = document.getElementById('rand-result');
         
@@ -1637,6 +2706,8 @@ Materi/Soal:
 
     // ================= INIT =================
     document.addEventListener('DOMContentLoaded', () => {
+        loadSavedTheme();
+        applyProfileToUI();
         updateDate();
         setInterval(updateDate, 60000);
         
@@ -1651,7 +2722,6 @@ Materi/Soal:
             examQuestions = prepareExam(defaultQuestions);
         }
     });
-
 </script>
 </body>
 </html>
