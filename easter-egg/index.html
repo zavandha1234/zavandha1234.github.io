@@ -1,37 +1,224 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video Gua</title>
-<style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: black; }
-  .video-full {
-    width: 100%;
-    height: 100dvh;
-  }
-  .video-full iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Video Easter egg</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    /* Panggung video: full layar, pas di HP / tablet / laptop */
+    #stage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;   /* fallback browser lama */
+      height: 100dvh;  /* ukuran dinamis (address bar HP) */
+      background: #000;
+      overflow: hidden;
+    }
+
+    #video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    /* Lapisan transparan di atas video untuk menangkap klik pertama */
+    #overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2147483647;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    /* Setelah interaksi pertama, lapisan dihilangkan */
+    #overlay.hidden { display: none; }
+  </style>
 </head>
 <body>
 
-<div class="video-full" id="layar">
-  <iframe src="https://www.youtube.com/embed/zksBCKoxW1M?autoplay=1&mute=1&playsinline=1"
-  allow="autoplay; encrypted-media; picture-in-picture"
-  allowfullscreen></iframe>
-</div>
+  <div id="stage">
+    <iframe id="video"
+            title="Video Easter egg"
+            frameborder="0"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            allowfullscreen></iframe>
+  </div>
 
-<script>
-  document.body.addEventListener('click', () => {
-    document.getElementById('layar').requestFullscreen();
-  }, { once: true });
-</script>
+  <!-- Lapisan transparan penangkap klik pertama -->
+  <div id="overlay" aria-hidden="true"></div>
 
+  <script>
+  (function () {
+    'use strict';
+
+    var VIDEO_ID = 'zksBCKoxW1M';
+    var iframe   = document.getElementById('video');
+    var overlay  = document.getElementById('overlay');
+
+    /* ------------------------------------------------------------------
+       1. Bangun URL embed YouTube
+          - TIDAK pakai mute=1 (video diminta autoplay dengan suara)
+          - autoplay=1 & playsinline=1 & enablejsapi=1
+       ------------------------------------------------------------------ */
+    var params = [
+      'autoplay=1',
+      'playsinline=1',
+      'enablejsapi=1',
+      'controls=0',          // ubah ke 1 kalau ingin tombol kontrol YouTube muncul
+      'rel=0',
+      'modestbranding=1',
+      'iv_load_policy=3',
+      'disablekb=1',
+      'fs=0',
+      'loop=1',
+      'playlist=' + VIDEO_ID // wajib untuk loop pada video tunggal
+    ];
+
+    // origin hanya dikirim kalau bukan file:// (mis. sudah di GitHub Pages)
+    if (location.origin && location.origin !== 'null') {
+      params.push('origin=' + encodeURIComponent(location.origin));
+    }
+
+    iframe.src = 'https://www.youtube.com/embed/' + VIDEO_ID + '?' + params.join('&');
+
+    /* ------------------------------------------------------------------
+       2. Kirim perintah ke player YouTube lewat postMessage
+       ------------------------------------------------------------------ */
+    function sendCommand(func, args) {
+      if (!iframe || !iframe.contentWindow) return;
+      try {
+        iframe.contentWindow.postMessage(JSON.stringify({
+          event: 'command',
+          func: func,
+          args: args || []
+        }), '*');
+      } catch (e) { /* diamkan */ }
+    }
+
+    /* ------------------------------------------------------------------
+       3. Fullscreen seperti F11 (harus dipicu gesture user)
+       ------------------------------------------------------------------ */
+    function isFullscreen() {
+      return !!(
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement ||
+        document.msFullscreenElement
+      );
+    }
+
+    function goFullscreen() {
+      var el  = document.documentElement;
+      var req = el.requestFullscreen ||
+                el.webkitRequestFullscreen ||
+                el.mozRequestFullScreen ||
+                el.msRequestFullscreen;
+      if (!req) return;
+      try {
+        var p = req.call(el);
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      } catch (e) { /* diabaikan */ }
+    }
+
+    /* ------------------------------------------------------------------
+       4. Pastikan suara ON + video jalan (tanpa mute, tanpa restart)
+       ------------------------------------------------------------------ */
+    function ensureSoundAndPlay() {
+      sendCommand('unMute', []);
+      sendCommand('setVolume', [100]);
+      sendCommand('playVideo', []);
+
+      // Retry kalau player YouTube belum siap saat perintah dikirim
+      var delays = [250, 700, 1500, 2500, 4000];
+      for (var i = 0; i < delays.length; i++) {
+        (function (d) {
+          setTimeout(function () {
+            sendCommand('unMute', []);
+            sendCommand('setVolume', [100]);
+            sendCommand('playVideo', []);
+          }, d);
+        })(delays[i]);
+      }
+    }
+
+    // Coba paksa suara ON + play begitu halaman siap
+    // (kalau browser mengizinkan autoplay bersuara, video langsung jalan dengan suara)
+    window.addEventListener('load', function () {
+      ensureSoundAndPlay();
+    });
+
+    /* ------------------------------------------------------------------
+       5. Aksi pada interaksi pertama
+          - sembunyikan overlay
+          - fullscreen (F11)
+          - pastikan suara ON + video jalan (tanpa restart)
+       ------------------------------------------------------------------ */
+    var overlayHidden = false;
+    var activated     = false;
+    var fsAttempts    = 0;
+
+    function activate() {
+      if (!overlayHidden) {
+        overlayHidden = true;
+        overlay.classList.add('hidden');
+      }
+
+      // Minta fullscreen (boleh diulang kalau percobaan sebelumnya gagal)
+      if (!isFullscreen() && fsAttempts < 6) {
+        fsAttempts++;
+        goFullscreen();
+      }
+
+      // Pastikan video jalan dengan suara (ini juga yang "menyelamatkan"
+      // autoplay kalau browser tadi memblokir autoplay bersuara)
+      if (!activated) {
+        activated = true;
+        ensureSoundAndPlay();
+      } else {
+        // Klik berikutnya: hanya retry unmute kalau perlu
+        sendCommand('unMute', []);
+        sendCommand('setVolume', [100]);
+      }
+    }
+
+    /* ------------------------------------------------------------------
+       6. Listener interaksi pertama
+          click    -> mouse & tap (mobile) / pencet
+          touchend -> respons lebih cepat di layar sentuh
+          keydown  -> tombol keyboard apa saja
+       ------------------------------------------------------------------ */
+    document.addEventListener('click',    activate, true);
+    document.addEventListener('touchend', activate, { capture: true, passive: true });
+    document.addEventListener('keydown',  activate, true);
+
+  })();
+  </script>
 </body>
 </html>
