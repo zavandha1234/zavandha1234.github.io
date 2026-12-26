@@ -108,6 +108,7 @@
 
     let started = false;
     let videoLoaded = false;
+    let videoShown = false;   // <-- flag: video sudah ditampilkan (win ATAU mati)
 
     function resize() {
       dpr = window.devicePixelRatio || 1;
@@ -141,7 +142,7 @@
     }
 
     function flap() {
-      if (state === 'won') return;
+      if (videoShown) return;            // video tampil → abaikan flap
 
       if (state === 'over') {
         reset();
@@ -150,6 +151,14 @@
       }
       state = 'playing';
       bird.speed = FLAP;
+    }
+
+    /* ---- MATI: tampilkan video juga ---- */
+    function die() {
+      if (videoShown) return;
+      state = 'over';
+      best = Math.max(best, score);
+      showVideo();                       // <-- video ikut tampil saat mati
     }
 
     function update() {
@@ -168,19 +177,21 @@
           pipe.passed = true;
           score++;
 
-          if (score >= TARGET_SCORE && state !== 'won') {
-            winVideo();
+          // skor mencapai target → buka video
+          if (score >= TARGET_SCORE && !videoShown) {
+            state = 'won';
+            best = Math.max(best, score);
+            showVideo();
             return;
           }
         }
         const insidePipe = bird.x + bird.r > pipe.x && bird.x - bird.r < pipe.x + PIPE_WIDTH;
         const outsideGap = bird.y - bird.r < pipe.top || bird.y + bird.r > pipe.top + GAP;
-        if (insidePipe && outsideGap) state = 'over';
+        if (insidePipe && outsideGap) { die(); return; }
       }
       pipes = pipes.filter((pipe) => pipe.x > -PIPE_WIDTH);
 
-      if (bird.y + bird.r > GROUND || bird.y < -40) state = 'over';
-      if (state === 'over') best = Math.max(best, score);
+      if (bird.y + bird.r > GROUND || bird.y < -40) { die(); return; }
     }
 
     function drawPipe(x, y, height, capY) {
@@ -387,7 +398,7 @@
       for (var i = 0; i < delays.length; i++) {
         (function (d) {
           setTimeout(function () {
-            if (state === 'won') {
+            if (videoShown) {
               sendCommand('unMute', []);
               sendCommand('setVolume', [100]);
             } else {
@@ -411,7 +422,7 @@
       if (!data || typeof data !== 'object') return;
 
       if (data.event === 'onReady' && videoLoaded) {
-        if (state === 'won') {
+        if (videoShown) {
           sendCommand('unMute', []);
           sendCommand('setVolume', [100]);
         } else {
@@ -425,7 +436,7 @@
       if (data.event === 'onStateChange' && videoLoaded) {
         if (data.info === 0) {
           sendCommand('seekTo', [0, true]);
-          if (state === 'won') {
+          if (videoShown) {
             sendCommand('unMute', []);
             sendCommand('setVolume', [100]);
           } else {
@@ -435,7 +446,7 @@
           sendCommand('playVideo', []);
         } else if (data.info === -1 || data.info === 2 || data.info === 5) {
           setTimeout(function () {
-            if (state === 'won') {
+            if (videoShown) {
               sendCommand('unMute', []);
               sendCommand('setVolume', [100]);
             } else {
@@ -448,11 +459,15 @@
       }
     }, false);
 
-    /* ---- SKOR MENCAPAI TARGET ---- */
-    function winVideo() {
-      state = 'won';
+    /* ---- TAMPILKAN VIDEO (dipanggil saat skor cukup ATAU saat mati) ---- */
+    function showVideo() {
+      if (videoShown) return;
+      videoShown = true;
+
+      // Sembunyikan canvas
       canvas.classList.add('off');
 
+      // Mulai video dari awal dengan suara
       sendCommand('seekTo', [0, true]);
       sendCommand('unMute', []);
       sendCommand('setVolume', [100]);
@@ -463,7 +478,7 @@
       for (var i = 0; i < retries.length; i++) {
         (function (d) {
           setTimeout(function () {
-            if (state !== 'won') return;
+            if (!videoShown) return;
             sendCommand('unMute', []);
             sendCommand('setVolume', [100]);
             disableCC();
@@ -503,16 +518,16 @@
       }
     }
 
-    lockdown(); // coba langsung saat halaman dibuka
+    lockdown();
 
     /* ============================================================
-       INPUT — FIX: listener di document (bukan canvas)
-       supaya tetap jalan saat pointer lock aktif
+       INPUT — listener di document (capture) supaya tetap jalan
+       saat pointer lock aktif
        ============================================================ */
     let lastFlapAt = 0;
     function tryFlap() {
       const now = performance.now();
-      if (now - lastFlapAt < 60) return; // debounce
+      if (now - lastFlapAt < 60) return;
       lastFlapAt = now;
       flap();
     }
@@ -520,8 +535,9 @@
     function handleGesture() {
       firstGesture();
 
-      // Kalau video sudah tampil → pastikan masih play + suara
-      if (state === 'won') {
+      // Video sudah tampil (karena skor ATAU karena mati) → pastikan
+      // masih play + suara
+      if (videoShown) {
         lockdown();
         sendCommand('unMute', []);
         sendCommand('setVolume', [100]);
@@ -530,7 +546,6 @@
         return;
       }
 
-      // Re-lock kalau user sempat tekan Esc
       if (started && !isPointerLocked()) lockCursor();
       if (started && !isFullscreen())    goFullscreen();
       if (started) lockLandscape();
@@ -538,14 +553,9 @@
       tryFlap();
     }
 
-    // pointerdown di document (capture) → nangkep event yang
-    // di-retarget ke documentElement saat pointer lock aktif
     document.addEventListener('pointerdown', handleGesture, true);
-
-    // Fallback untuk browser lama tanpa Pointer Events
     document.addEventListener('mousedown', handleGesture, true);
 
-    // Keyboard
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') return;
 
@@ -574,9 +584,7 @@
       }
     });
 
-    document.addEventListener('pointerlockerror', function () {
-      // gagal → biarkan, coba lagi di gesture berikutnya
-    });
+    document.addEventListener('pointerlockerror', function () {});
 
     /* ============================================================
        LOOP
