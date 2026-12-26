@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
-  <title>Video Easter egg</title>
+  <title>Flappy Bird</title>
   <style>
-    * { box-sizing: border-box; }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
-      margin: 0;
-      padding: 0;
       width: 100%;
       height: 100%;
-      background: #000;
       overflow: hidden;
+      background: #70c5ce;
+      touch-action: none;
       overscroll-behavior: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Sembunyikan cursor saat fullscreen / playing */
     html:fullscreen,
     html:-webkit-full-screen,
     html:-moz-full-screen,
@@ -26,10 +26,7 @@
     html:fullscreen *,
     html:-webkit-full-screen *,
     html:-moz-full-screen *,
-    html:-ms-fullscreen * {
-      cursor: none !important;
-    }
-
+    html:-ms-fullscreen *,
     body.playing,
     body.playing * {
       cursor: none !important;
@@ -37,103 +34,218 @@
 
     #stage {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100vh;   /* fallback browser lama */
-      height: 100dvh;  /* ukuran dinamis (address bar HP) */
+      inset: 0;
       background: #000;
       overflow: hidden;
     }
 
     #video {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
-      display: block;
       background: #000;
       opacity: 0;
-      transition: opacity .2s ease;
+      transition: opacity .2s;
+      z-index: 1;
     }
     #video.ready { opacity: 1; }
 
-    /* Layar hitam + tulisan Click */
-    #gate {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 2147483647;
-      background: #000;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    #game {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      touch-action: none;
       cursor: pointer;
-      -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-      touch-action: manipulation;
-      -webkit-user-select: none;
-      user-select: none;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      transition: opacity .2s ease;
+      z-index: 2;
     }
-
-    #gate .click-text {
-      font-size: clamp(28px, 8vw, 64px);
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: #fff;
-      opacity: .9;
-      animation: pulse 1.6s ease-in-out infinite;
-      user-select: none;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: .55; }
-      50%      { opacity: 1;   }
-    }
-
-    #gate.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
+    #game.off { display: none; }
   </style>
 </head>
 <body>
-
   <div id="stage">
     <iframe id="video"
-            title="Video Easter egg"
+            title="Video"
             frameborder="0"
             allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
             allowfullscreen></iframe>
-  </div>
-
-  <!-- Layar hitam dengan tulisan Click -->
-  <div id="gate" role="button" aria-label="Click untuk memutar video">
-    <span class="click-text">Click</span>
+    <canvas id="game"></canvas>
   </div>
 
   <script>
   (function () {
     'use strict';
 
-    var VIDEO_ID = 'zebErOjkeEk';
+    /* ============================================================
+       KONFIGURASI
+       ============================================================ */
+    var VIDEO_ID     = 'zebErOjkeEk';
+    var TARGET_SCORE = 1;
 
-    var iframe   = document.getElementById('video');
-    var gate     = document.getElementById('gate');
+    var canvas = document.getElementById('game');
+    var ctx    = canvas.getContext('2d');
+    var iframe = document.getElementById('video');
 
-    var started  = false;
-    var loadTime = 0;
+    /* ============================================================
+       FLAPPY BIRD
+       ============================================================ */
+    const BASE_W = 320, BASE_H = 480;
+    let W = BASE_W, H = BASE_H;
+    let GROUND = H - 60;
 
-    /* ------------------------------------------------------------------
-       Kirim perintah ke player YouTube lewat postMessage
-       ------------------------------------------------------------------ */
+    const GRAVITY = 0.35;
+    const FLAP = -6;
+    const GAP = 130;
+    const PIPE_SPEED = 2;
+    const PIPE_EVERY = 95;
+    const PIPE_WIDTH = 54;
+
+    let bird, pipes, frame, score, best = 0, state = 'ready';
+    let scale = 1, dpr = 1;
+
+    let started = false;
+    let videoLoaded = false;
+
+    function resize() {
+      dpr = window.devicePixelRatio || 1;
+      const cw = window.innerWidth;
+      const ch = window.innerHeight;
+
+      canvas.width  = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      canvas.style.width  = cw + 'px';
+      canvas.style.height = ch + 'px';
+
+      const aspect     = cw / ch;
+      const baseAspect = BASE_W / BASE_H;
+
+      if (aspect > baseAspect) {
+        scale = ch / BASE_H;
+        H = BASE_H;
+        W = cw / scale;
+      } else {
+        scale = cw / BASE_W;
+        W = BASE_W;
+        H = ch / scale;
+      }
+      GROUND = H - 60;
+    }
+
+    function reset() {
+      bird  = { x: 80, y: H * 0.4375, r: 13, speed: 0 };
+      pipes = [];
+      frame = score = 0;
+    }
+
+    function flap() {
+      if (state === 'won') return;
+
+      if (state === 'over') {
+        reset();
+        state = 'ready';
+        return;
+      }
+      state = 'playing';
+      bird.speed = FLAP;
+    }
+
+    function update() {
+      frame++;
+      bird.speed += GRAVITY;
+      bird.y += bird.speed;
+
+      if (frame % PIPE_EVERY === 1) {
+        const top = 50 + Math.random() * Math.max(1, GROUND - GAP - 100);
+        pipes.push({ x: W, top, passed: false });
+      }
+
+      for (const pipe of pipes) {
+        pipe.x -= PIPE_SPEED;
+        if (!pipe.passed && pipe.x + PIPE_WIDTH < bird.x) {
+          pipe.passed = true;
+          score++;
+
+          if (score >= TARGET_SCORE && state !== 'won') {
+            winVideo();
+            return;
+          }
+        }
+        const insidePipe = bird.x + bird.r > pipe.x && bird.x - bird.r < pipe.x + PIPE_WIDTH;
+        const outsideGap = bird.y - bird.r < pipe.top || bird.y + bird.r > pipe.top + GAP;
+        if (insidePipe && outsideGap) state = 'over';
+      }
+      pipes = pipes.filter((pipe) => pipe.x > -PIPE_WIDTH);
+
+      if (bird.y + bird.r > GROUND || bird.y < -40) state = 'over';
+      if (state === 'over') best = Math.max(best, score);
+    }
+
+    function drawPipe(x, y, height, capY) {
+      ctx.fillStyle = '#5fbf3f';
+      ctx.fillRect(x, y, PIPE_WIDTH, height);
+      ctx.fillStyle = '#4a9a30';
+      ctx.fillRect(x - 3, capY, PIPE_WIDTH + 6, 20);
+    }
+
+    function draw() {
+      ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
+
+      ctx.fillStyle = '#70c5ce';
+      ctx.fillRect(0, 0, W, H);
+
+      for (const pipe of pipes) {
+        const bottom = pipe.top + GAP;
+        drawPipe(pipe.x, 0, pipe.top, pipe.top - 20);
+        drawPipe(pipe.x, bottom, GROUND - bottom, bottom);
+      }
+
+      ctx.fillStyle = '#ded895';
+      ctx.fillRect(0, GROUND, W, H - GROUND);
+      ctx.fillStyle = '#73bf2e';
+      ctx.fillRect(0, GROUND, W, 12);
+
+      ctx.save();
+      ctx.translate(bird.x, bird.y);
+      ctx.rotate(Math.max(-0.4, Math.min(1, bird.speed / 12)));
+      ctx.fillStyle = '#f7d308';
+      ctx.beginPath(); ctx.arc(0, 0, bird.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff6c2';
+      ctx.beginPath(); ctx.ellipse(-5, 3, 7, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(5, -4, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#222';
+      ctx.beginPath(); ctx.arc(6.5, -4, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f3742b';
+      ctx.fillRect(9, 0, 10, 6);
+      ctx.restore();
+
+      ctx.fillStyle = '#fff';
+      ctx.strokeStyle = '#333';
+      ctx.lineWidth = 4;
+      ctx.textAlign = 'center';
+      const write = (text, y, size) => {
+        ctx.font = 'bold ' + size + 'px system-ui, sans-serif';
+        ctx.strokeText(text, W / 2, y);
+        ctx.fillText(text, W / 2, y);
+      };
+      if (state === 'playing') write(score, H * 0.125, 40);
+      if (state === 'ready') {
+        write('Flappy Bird', H * 0.25, 36);
+        write('Press Space, click or tap', H * 0.625, 18);
+      }
+      if (state === 'over') {
+        write('Game Over', H * 0.354, 38);
+        write('Score ' + score + '   Best ' + best, H * 0.448, 22);
+        write('Click or tap to restart', H * 0.625, 18);
+      }
+    }
+
+    /* ============================================================
+       VIDEO YOUTUBE
+       ============================================================ */
     function sendCommand(func, args) {
       if (!iframe || !iframe.contentWindow) return;
       try {
@@ -142,12 +254,18 @@
           func: func,
           args: args || []
         }), '*');
-      } catch (e) { /* diamkan */ }
+      } catch (e) {}
     }
 
-    /* ------------------------------------------------------------------
-       Fullscreen seperti F11
-       ------------------------------------------------------------------ */
+    function disableCC() {
+      sendCommand('setOption', ['captions', 'track', {}]);
+      sendCommand('setOption', ['captions', 'reload', false]);
+      sendCommand('unloadModule', ['captions']);
+    }
+
+    /* ============================================================
+       FULLSCREEN + POINTER LOCK + LANDSCAPE
+       ============================================================ */
     function isFullscreen() {
       return !!(
         document.fullscreenElement ||
@@ -158,7 +276,8 @@
     }
 
     function goFullscreen() {
-      var el  = document.documentElement;
+      if (isFullscreen()) return;
+      var el = document.documentElement;
       var req = el.requestFullscreen ||
                 el.webkitRequestFullscreen ||
                 el.mozRequestFullScreen ||
@@ -168,15 +287,13 @@
         var p = req.call(el);
         if (p && typeof p.then === 'function') {
           p.then(function () {
-            if (started && !isPointerLocked()) lockCursor();
+            if (!isPointerLocked()) lockCursor();
+            hideCursor();
           }).catch(function () {});
         }
-      } catch (e) { /* diabaikan */ }
+      } catch (e) {}
     }
 
-    /* ------------------------------------------------------------------
-       Pointer Lock (kunci cursor -> muncul banner tekan Esc)
-       ------------------------------------------------------------------ */
     function isPointerLocked() {
       return !!(
         document.pointerLockElement ||
@@ -188,7 +305,7 @@
 
     function lockCursor() {
       if (isPointerLocked()) return;
-      var el  = document.documentElement;
+      var el = document.documentElement;
       var req = el.requestPointerLock ||
                 el.webkitRequestPointerLock ||
                 el.mozRequestPointerLock ||
@@ -197,12 +314,9 @@
       try {
         var p = req.call(el);
         if (p && typeof p.catch === 'function') p.catch(function () {});
-      } catch (e) { /* diamkan */ }
+      } catch (e) {}
     }
 
-    /* ------------------------------------------------------------------
-       Kunci Landscape (HP / Android Chrome setelah fullscreen)
-       ------------------------------------------------------------------ */
     function lockLandscape() {
       try {
         var so = screen.orientation;
@@ -216,12 +330,9 @@
         } else if (screen.msLockOrientation) {
           screen.msLockOrientation('landscape');
         }
-      } catch (e) { /* diamkan */ }
+      } catch (e) {}
     }
 
-    /* ------------------------------------------------------------------
-       Sembunyikan cursor fallback
-       ------------------------------------------------------------------ */
     function hideCursor() {
       document.body.classList.add('playing');
       document.documentElement.style.cursor = 'none';
@@ -229,23 +340,20 @@
       if (iframe) iframe.style.cursor = 'none';
     }
 
-    function showCursorFallback() {
+    function showCursor() {
       document.body.classList.remove('playing');
       document.documentElement.style.cursor = '';
       document.body.style.cursor = '';
       if (iframe) iframe.style.cursor = '';
     }
 
-    /* ------------------------------------------------------------------
-       Muat video (autoplay + suara + loop)
-       ------------------------------------------------------------------ */
-    function loadVideo() {
-      if (iframe.src && iframe.src.indexOf(VIDEO_ID) !== -1) return;
-
-      loadTime = Date.now();
+    /* ---- PRELOAD VIDEO (muted) ---- */
+    function preloadVideoMuted() {
+      if (videoLoaded) return;
+      videoLoaded = true;
 
       var params = [
-        'autoplay=1',
+        'autoplay=0',
         'playsinline=1',
         'enablejsapi=1',
         'controls=0',
@@ -254,6 +362,8 @@
         'iv_load_policy=3',
         'disablekb=1',
         'fs=0',
+        'cc_load_policy=0',
+        'hl=id',
         'loop=1',
         'playlist=' + VIDEO_ID
       ];
@@ -265,39 +375,34 @@
       iframe.src = 'https://www.youtube.com/embed/' + VIDEO_ID + '?' + params.join('&');
     }
 
-    /* ------------------------------------------------------------------
-       Pastikan suara ON + video langsung main
-       ------------------------------------------------------------------ */
-    function ensureSoundAndPlay() {
-      sendCommand('unMute', []);
-      sendCommand('setVolume', [100]);
+    iframe.addEventListener('load', function () {
+      if (!videoLoaded) return;
+      iframe.classList.add('ready');
+
+      sendCommand('mute', []);
+      disableCC();
       sendCommand('playVideo', []);
 
-      var delays = [50, 200, 500, 1000, 1800, 3000, 4500];
+      var delays = [100, 300, 600, 1000, 1800];
       for (var i = 0; i < delays.length; i++) {
         (function (d) {
           setTimeout(function () {
-            sendCommand('unMute', []);
-            sendCommand('setVolume', [100]);
+            if (state === 'won') {
+              sendCommand('unMute', []);
+              sendCommand('setVolume', [100]);
+            } else {
+              sendCommand('mute', []);
+            }
+            disableCC();
             sendCommand('playVideo', []);
           }, d);
         })(delays[i]);
       }
-    }
-
-    /* Saat iframe selesai dimuat, paksa main langsung */
-    iframe.addEventListener('load', function () {
-      if (started) ensureSoundAndPlay();
     });
 
-    /* ------------------------------------------------------------------
-       Pantau event dari player YouTube:
-       - onReady            -> paksa unMute + play
-       - onStateChange = 0  -> video habis, putar ulang (loop backup)
-       - onStateChange = -1 / 2 / 5 -> belum main / paused / cued -> paksa play
-       ------------------------------------------------------------------ */
     window.addEventListener('message', function (e) {
       if (!e.data) return;
+
       var data;
       try {
         data = (typeof e.data === 'string') ? JSON.parse(e.data) : e.data;
@@ -305,108 +410,155 @@
 
       if (!data || typeof data !== 'object') return;
 
-      if (data.event === 'onReady' && started) {
-        ensureSoundAndPlay();
+      if (data.event === 'onReady' && videoLoaded) {
+        if (state === 'won') {
+          sendCommand('unMute', []);
+          sendCommand('setVolume', [100]);
+        } else {
+          sendCommand('mute', []);
+        }
+        disableCC();
+        sendCommand('playVideo', []);
         return;
       }
 
-      if (data.event === 'onStateChange' && started) {
+      if (data.event === 'onStateChange' && videoLoaded) {
         if (data.info === 0) {
-          // Selesai -> loop dari awal dengan suara tetap ON
           sendCommand('seekTo', [0, true]);
-          sendCommand('unMute', []);
-          sendCommand('setVolume', [100]);
-          sendCommand('playVideo', []);
-        } else if (data.info === -1 || data.info === 2 || data.info === 5) {
-          // Unstarted / paused / cued -> paksa main
-          // (beri sedikit jeda agar tidak bertabrakan dengan load awal)
-          setTimeout(function () {
+          if (state === 'won') {
             sendCommand('unMute', []);
             sendCommand('setVolume', [100]);
+          } else {
+            sendCommand('mute', []);
+          }
+          disableCC();
+          sendCommand('playVideo', []);
+        } else if (data.info === -1 || data.info === 2 || data.info === 5) {
+          setTimeout(function () {
+            if (state === 'won') {
+              sendCommand('unMute', []);
+              sendCommand('setVolume', [100]);
+            } else {
+              sendCommand('mute', []);
+            }
+            disableCC();
             sendCommand('playVideo', []);
           }, 120);
         }
       }
     }, false);
 
-    /* ------------------------------------------------------------------
-       Aksi klik pertama
-       ------------------------------------------------------------------ */
-    function start() {
+    /* ---- SKOR MENCAPAI TARGET ---- */
+    function winVideo() {
+      state = 'won';
+      canvas.classList.add('off');
+
+      sendCommand('seekTo', [0, true]);
+      sendCommand('unMute', []);
+      sendCommand('setVolume', [100]);
+      disableCC();
+      sendCommand('playVideo', []);
+
+      var retries = [100, 300, 700, 1500, 3000];
+      for (var i = 0; i < retries.length; i++) {
+        (function (d) {
+          setTimeout(function () {
+            if (state !== 'won') return;
+            sendCommand('unMute', []);
+            sendCommand('setVolume', [100]);
+            disableCC();
+            sendCommand('playVideo', []);
+          }, d);
+        })(retries[i]);
+      }
+
+      if (!isFullscreen())    goFullscreen();
+      if (!isPointerLocked()) lockCursor();
+      lockLandscape();
+      hideCursor();
+    }
+
+    /* ============================================================
+       LOCKDOWN
+       ============================================================ */
+    function lockdown() {
+      if (!isFullscreen())    goFullscreen();
+      if (!isPointerLocked()) lockCursor();
+      lockLandscape();
+      hideCursor();
+    }
+
+    function firstGesture() {
       if (started) return;
       started = true;
 
-      // 1) MUAT & PLAY VIDEO PALING DULU saat gesture klik masih aktif
-      loadVideo();
-      iframe.classList.add('ready');
-      ensureSoundAndPlay();
+      lockdown();
+      preloadVideoMuted();
 
-      // 2) Sembunyikan layar hitam + tulisan Click
-      gate.classList.add('hidden');
-
-      // 3) Kunci cursor (Pointer Lock) -> banner "tekan Esc"
-      lockCursor();
-
-      // 4) Fullscreen seperti F11
-      if (!isFullscreen()) goFullscreen();
-
-      // 5) Fallback cursor none
-      hideCursor();
-
-      // 6) Kunci landscape di HP
-      lockLandscape();
-
-      // 7) Retry berlapis kalau transisi belum selesai
-      setTimeout(function () {
-        sendCommand('unMute', []);
-        sendCommand('setVolume', [100]);
-        sendCommand('playVideo', []);
-
-        if (!isPointerLocked()) lockCursor();
-        if (!isFullscreen()) goFullscreen();
-        lockLandscape();
-        hideCursor();
-      }, 350);
-
-      setTimeout(function () {
-        if (!isPointerLocked()) lockCursor();
-        lockLandscape();
-        hideCursor();
-      }, 1000);
+      var delays = [120, 300, 600, 1000, 1600, 2500];
+      for (var i = 0; i < delays.length; i++) {
+        (function (d) {
+          setTimeout(function () { lockdown(); }, d);
+        })(delays[i]);
+      }
     }
 
-    /* ------------------------------------------------------------------
-       Listener klik / tap / tombol keyboard
-       (touchend TIDAK di-preventDefault supaya autoplay di HP tidak diblokir)
-       ------------------------------------------------------------------ */
-    gate.addEventListener('click', function () {
-      if (!started) {
-        start();
-      } else if (!isPointerLocked()) {
-        lockCursor();
+    lockdown(); // coba langsung saat halaman dibuka
+
+    /* ============================================================
+       INPUT — FIX: listener di document (bukan canvas)
+       supaya tetap jalan saat pointer lock aktif
+       ============================================================ */
+    let lastFlapAt = 0;
+    function tryFlap() {
+      const now = performance.now();
+      if (now - lastFlapAt < 60) return; // debounce
+      lastFlapAt = now;
+      flap();
+    }
+
+    function handleGesture() {
+      firstGesture();
+
+      // Kalau video sudah tampil → pastikan masih play + suara
+      if (state === 'won') {
+        lockdown();
+        sendCommand('unMute', []);
+        sendCommand('setVolume', [100]);
+        disableCC();
+        sendCommand('playVideo', []);
+        return;
       }
+
+      // Re-lock kalau user sempat tekan Esc
+      if (started && !isPointerLocked()) lockCursor();
+      if (started && !isFullscreen())    goFullscreen();
+      if (started) lockLandscape();
+
+      tryFlap();
+    }
+
+    // pointerdown di document (capture) → nangkep event yang
+    // di-retarget ke documentElement saat pointer lock aktif
+    document.addEventListener('pointerdown', handleGesture, true);
+
+    // Fallback untuk browser lama tanpa Pointer Events
+    document.addEventListener('mousedown', handleGesture, true);
+
+    // Keyboard
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') return;
+
+      firstGesture();
+
+      if (event.code !== 'Space' && event.code !== 'ArrowUp' && event.key !== 'Enter') return;
+      event.preventDefault();
+      if (!event.repeat) handleGesture();
     }, true);
 
-    gate.addEventListener('touchend', function () {
-      if (!started) {
-        start();
-      } else if (!isPointerLocked()) {
-        lockCursor();
-      }
-    }, { passive: true });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') return;
-      if (!started) {
-        start();
-      } else if (!isPointerLocked()) {
-        lockCursor();
-      }
-    }, true);
-
-    /* ------------------------------------------------------------------
-       Sinkronisasi status fullscreen & pointer lock
-       ------------------------------------------------------------------ */
+    /* ============================================================
+       SINKRONISASI FULLSCREEN & POINTER LOCK
+       ============================================================ */
     document.addEventListener('fullscreenchange', function () {
       if (isFullscreen() && started) {
         hideCursor();
@@ -418,14 +570,34 @@
       if (isPointerLocked()) {
         hideCursor();
       } else if (started) {
-        // Sesuai banner: saat Esc ditekan, kursor kembali terlihat
-        showCursorFallback();
+        showCursor();
       }
     });
 
     document.addEventListener('pointerlockerror', function () {
-      hideCursor();
+      // gagal → biarkan, coba lagi di gesture berikutnya
     });
+
+    /* ============================================================
+       LOOP
+       ============================================================ */
+    window.addEventListener('resize', resize);
+    window.addEventListener('orientationchange', resize);
+
+    let last = performance.now(), lag = 0;
+    function loop(now) {
+      lag = Math.min(lag + now - last, 100);
+      last = now;
+      for (; lag >= 1000 / 60; lag -= 1000 / 60) {
+        if (state === 'playing') update();
+      }
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    resize();
+    reset();
+    requestAnimationFrame(loop);
 
   })();
   </script>
