@@ -88,9 +88,10 @@
     var SEG_START = 2 * 3600 + 3 * 60 + 24; // 7404 detik
     var SEG_END   = 2 * 3600 + 3 * 60 + 38; // 7418 detik
 
-    var SEEK_COOLDOWN = 1000; // jeda min antar seek paksa (ms)
-    var STALE_GRACE   = 2500; // tunggu buffering sebelum re-seek (ms)
-    var END_TOLERANCE = 0.15; // detik sebelum SEG_END
+    var SEEK_COOLDOWN  = 1000; // jeda min antar seek paksa (ms)
+    var END_TOLERANCE  = 0.2;  // detik sebelum SEG_END → loop balik
+    var STALE_GRACE    = 4000; // kalau tidak ada infoDelivery selama ini (ms) → paksa seek
+    var PENDING_TIMEOUT = 4000; // seekPending dianggap gagal setelah ini (ms)
 
     var canvas = document.getElementById('game');
     var ctx    = canvas.getContext('2d');
@@ -109,8 +110,6 @@
     const PIPE_SPEED = 2;
     const PIPE_EVERY = 95;
     const PIPE_WIDTH = 54;
-
-    // Jarak aman agar pipa baru tidak menumpuk pipa lama
     const SPAWN_CLEARANCE = PIPE_WIDTH + 46;
 
     let bird, pipes, frame, score, best = 0, state = 'ready';
@@ -122,8 +121,13 @@
     let videoLoaded = false;
     let videoShown = false;
 
-    let lastSeekAt = 0;
-    let loopTimer = null;
+    /* state loop video */
+    let lastSeekAt      = -100000;
+    let lastInfoAt      = 0;
+    let lastKnownTime   = 0;
+    let lastPlayerState = -1;
+    let seekPending     = false;
+    let loopTimer       = null;
 
     function viewportSize() {
       const cw = document.documentElement.clientWidth || window.innerWidth;
@@ -193,8 +197,6 @@
       bird.y += bird.speed;
 
       if (frame % PIPE_EVERY === 1) {
-        // FIX: jangan spawn kalau sudah ada pipa dekat W
-        // (mencegah pipa dobel saat W berubah karena resize / fullscreen / landscape)
         let canSpawn = true;
         for (let i = 0; i < pipes.length; i++) {
           if (Math.abs(pipes[i].x - W) < SPAWN_CLEARANCE) {
@@ -202,7 +204,6 @@
             break;
           }
         }
-
         if (canSpawn && W > PIPE_WIDTH + 20) {
           const top = 50 + Math.random() * Math.max(1, GROUND - GAP - 100);
           pipes.push({ x: W, top, passed: false });
@@ -313,11 +314,15 @@
       sendCommand('unloadModule', ['captions']);
     }
 
+    /* Paksa balik ke SEG_START dengan cooldown + flag pending */
     function forceSeekStart() {
       const now = performance.now();
-      if (now - lastSeekAt < SEEK_COOLDOWN) return;
+      if (now - lastSeekAt < SEEK_COOLDOWN) return false;
       lastSeekAt = now;
+      seekPending = true;
+      lastKnownTime = SEG_START;
       sendCommand('seekTo', [SEG_START, true]);
+      return true;
     }
 
     function ensureSoundAndPlay() {
@@ -327,12 +332,44 @@
       sendCommand('playVideo', []);
     }
 
+    /* ---- Watchdog auto-loop segmen 7404–7418 ---- */
     function startSegmentLoop() {
       if (loopTimer) return;
       loopTimer = setInterval(function () {
         if (!videoShown) return;
         sendCommand('getCurrentTime', []);
-      }, 200);
+
+        const now = performance.now();
+
+        // seekPending gagal/timeout → lepas supaya bisa coba lagi
+        if (seekPending && now - lastSeekAt > PENDING_TIMEOUT) {
+          seekPending = false;
+        }
+
+        // Kalau sudah lewat batas akhir → balik ke awal segmen
+        if (!seekPending && lastKnownTime >= SEG_END - END_TOLERANCE) {
+          if (forceSeekStart()) {
+            sendCommand('playVideo', []);
+          }
+          return;
+        }
+
+        // Kalau loop native melompat ke 0 (di luar segmen) → koreksi cepat
+        if (!seekPending && lastKnownTime > 0 && lastKnownTime < SEG_START - 1) {
+          if (forceSeekStart()) {
+            sendCommand('playVideo', []);
+          }
+          return;
+        }
+
+        // Watchdog: playing tapi tidak ada infoDelivery lama → paksa seek + play
+        if (lastPlayerState === 1 && now - lastInfoAt > STALE_GRACE) {
+          if (forceSeekStart()) {
+            sendCommand('playVideo', []);
+            lastInfoAt = now;
+          }
+        }
+      }, 300);
     }
 
     /* ============================================================
@@ -481,20 +518,37 @@
 
       if (!data || typeof data !== 'object') return;
 
-      if (data.event === 'infoDelivery' && data.info && videoShown) {
-        var t = data.info.currentTime;
-        if (typeof t === 'number') {
-          var since = performance.now() - lastSeekAt;
+      /* ---- infoDelivery: update currentTime + loop ---- */
+      if (data.event === 'infoDelivery' && data.info) {
+        if (typeof data.info.currentTime === 'number') {
+          lastInfoAt = performance.now();
+          lastKnownTime = data.info.currentTime;
 
-          if (t >= SEG_END - END_TOLERANCE) {
-            if (since > 400) {
-              forceSeekStart();
-              sendCommand('playVideo', []);
+          if (videoShown) {
+            var t = lastKnownTime;
+
+            // Kalau seekPending dan sekarang sudah dekat SEG_START → seek sukses
+            if (seekPending) {
+              if (t >= SEG_START - 2 && t <= SEG_START + 6) {
+                seekPending = false;
+              }
+              return;
             }
-          } else if (t < SEG_START - 0.5) {
-            if (since > STALE_GRACE) {
-              forceSeekStart();
-              sendCommand('playVideo', []);
+
+            // Mendekati/melewati batas akhir → loop balik
+            if (t >= SEG_END - END_TOLERANCE) {
+              if (forceSeekStart()) {
+                sendCommand('playVideo', []);
+              }
+              return;
+            }
+
+            // Di luar segmen (mis. loop native lompat ke 0) → koreksi cepat
+            if (t > 0 && t < SEG_START - 1) {
+              if (forceSeekStart()) {
+                sendCommand('playVideo', []);
+              }
+              return;
             }
           }
         }
@@ -502,8 +556,12 @@
       }
 
       if (data.event === 'onReady' && videoLoaded) {
+        lastPlayerState = -1;
         if (videoShown) {
-          forceSeekStart();
+          lastKnownTime = SEG_START;
+          seekPending = true;
+          lastSeekAt = performance.now();
+          sendCommand('seekTo', [SEG_START, true]);
           ensureSoundAndPlay();
         } else {
           sendCommand('mute', []);
@@ -514,16 +572,39 @@
       }
 
       if (data.event === 'onStateChange' && videoLoaded) {
+        lastPlayerState = data.info;
+
         if (data.info === 0) {
-          forceSeekStart();
+          // Video selesai (kena end=7418) → loop dari SEG_START
           if (videoShown) {
-            ensureSoundAndPlay();
+            if (forceSeekStart()) {
+              ensureSoundAndPlay();
+            } else {
+              // Cooldown → coba lagi sebentar
+              setTimeout(function () {
+                if (videoShown && forceSeekStart()) ensureSoundAndPlay();
+              }, 300);
+            }
           } else {
             sendCommand('mute', []);
             disableCC();
             sendCommand('playVideo', []);
           }
-        } else if (data.info === -1 || data.info === 2 || data.info === 5) {
+        } else if (data.info === 2) {
+          // Paused: kalau di ujung segmen → seek balik, kalau di tengah → play
+          if (videoShown) {
+            if (lastKnownTime >= SEG_END - 1) {
+              if (forceSeekStart()) ensureSoundAndPlay();
+            } else {
+              ensureSoundAndPlay();
+            }
+          } else {
+            sendCommand('mute', []);
+            disableCC();
+            sendCommand('playVideo', []);
+          }
+        } else if (data.info === -1 || data.info === 5) {
+          // Unstarted / cued → paksa play
           setTimeout(function () {
             if (videoShown) {
               ensureSoundAndPlay();
@@ -545,7 +626,11 @@
       canvas.classList.add('off');
       iframe.classList.add('show');
 
-      lastSeekAt = performance.now();
+      lastSeekAt      = performance.now();
+      lastKnownTime   = SEG_START;
+      seekPending     = true;
+      lastInfoAt      = performance.now();
+
       sendCommand('seekTo', [SEG_START, true]);
       ensureSoundAndPlay();
 
