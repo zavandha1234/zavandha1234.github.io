@@ -18,7 +18,23 @@
       overscroll-behavior: none;
     }
 
-    /* Panggung video: full layar, pas di HP / tablet / laptop */
+    /* Fallback sembunyikan cursor saat fullscreen */
+    html:fullscreen,
+    html:-webkit-full-screen,
+    html:-moz-full-screen,
+    html:-ms-fullscreen,
+    html:fullscreen *,
+    html:-webkit-full-screen *,
+    html:-moz-full-screen *,
+    html:-ms-fullscreen * {
+      cursor: none !important;
+    }
+
+    body.playing,
+    body.playing * {
+      cursor: none !important;
+    }
+
     #stage {
       position: fixed;
       top: 0;
@@ -39,26 +55,53 @@
       border: 0;
       display: block;
       background: #000;
+      opacity: 0;
+      transition: opacity .25s ease;
     }
+    #video.ready { opacity: 1; }
 
-    /* Lapisan transparan di atas video untuk menangkap klik pertama */
-    #overlay {
+    /* Layar hitam + tulisan Click */
+    #gate {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
       z-index: 2147483647;
-      background: transparent;
+      background: #000;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
       touch-action: manipulation;
       -webkit-user-select: none;
       user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      transition: opacity .25s ease;
     }
 
-    /* Setelah interaksi pertama, lapisan dihilangkan */
-    #overlay.hidden { display: none; }
+    #gate .click-text {
+      font-size: clamp(28px, 8vw, 64px);
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #fff;
+      opacity: .9;
+      animation: pulse 1.6s ease-in-out infinite;
+      user-select: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: .55; }
+      50%      { opacity: 1;   }
+    }
+
+    #gate.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
@@ -71,45 +114,24 @@
             allowfullscreen></iframe>
   </div>
 
-  <!-- Lapisan transparan penangkap klik pertama -->
-  <div id="overlay" aria-hidden="true"></div>
+  <!-- Layar hitam dengan tulisan Click -->
+  <div id="gate" role="button" aria-label="Click untuk memutar video">
+    <span class="click-text">Click</span>
+  </div>
 
   <script>
   (function () {
     'use strict';
 
-    var VIDEO_ID = 'zksBCKoxW1M';
+    var VIDEO_ID = 'zebErOjkeEk';
+
     var iframe   = document.getElementById('video');
-    var overlay  = document.getElementById('overlay');
+    var gate     = document.getElementById('gate');
+
+    var started = false;
 
     /* ------------------------------------------------------------------
-       1. Bangun URL embed YouTube
-          - TIDAK pakai mute=1 (video diminta autoplay dengan suara)
-          - autoplay=1 & playsinline=1 & enablejsapi=1
-       ------------------------------------------------------------------ */
-    var params = [
-      'autoplay=1',
-      'playsinline=1',
-      'enablejsapi=1',
-      'controls=0',          // ubah ke 1 kalau ingin tombol kontrol YouTube muncul
-      'rel=0',
-      'modestbranding=1',
-      'iv_load_policy=3',
-      'disablekb=1',
-      'fs=0',
-      'loop=1',
-      'playlist=' + VIDEO_ID // wajib untuk loop pada video tunggal
-    ];
-
-    // origin hanya dikirim kalau bukan file:// (mis. sudah di GitHub Pages)
-    if (location.origin && location.origin !== 'null') {
-      params.push('origin=' + encodeURIComponent(location.origin));
-    }
-
-    iframe.src = 'https://www.youtube.com/embed/' + VIDEO_ID + '?' + params.join('&');
-
-    /* ------------------------------------------------------------------
-       2. Kirim perintah ke player YouTube lewat postMessage
+       Kirim perintah ke player YouTube lewat postMessage
        ------------------------------------------------------------------ */
     function sendCommand(func, args) {
       if (!iframe || !iframe.contentWindow) return;
@@ -123,7 +145,7 @@
     }
 
     /* ------------------------------------------------------------------
-       3. Fullscreen seperti F11 (harus dipicu gesture user)
+       Cek status fullscreen
        ------------------------------------------------------------------ */
     function isFullscreen() {
       return !!(
@@ -134,6 +156,9 @@
       );
     }
 
+    /* ------------------------------------------------------------------
+       Fullscreen seperti F11
+       ------------------------------------------------------------------ */
     function goFullscreen() {
       var el  = document.documentElement;
       var req = el.requestFullscreen ||
@@ -143,19 +168,108 @@
       if (!req) return;
       try {
         var p = req.call(el);
-        if (p && typeof p.catch === 'function') p.catch(function () {});
+        if (p && typeof p.then === 'function') {
+          p.then(function () {
+            if (started && !isPointerLocked()) lockCursor();
+          }).catch(function () {});
+        }
       } catch (e) { /* diabaikan */ }
     }
 
     /* ------------------------------------------------------------------
-       4. Pastikan suara ON + video jalan (tanpa mute, tanpa restart)
+       Cek status pointer lock
+       ------------------------------------------------------------------ */
+    function isPointerLocked() {
+      return !!(
+        document.pointerLockElement ||
+        document.webkitPointerLockElement ||
+        document.mozPointerLockElement ||
+        document.msPointerLockElement
+      );
+    }
+
+    /* ------------------------------------------------------------------
+       KUNCI CURSOR (Pointer Lock API)
+       - Memunculkan banner: "Untuk menampilkan kursor, tekan Esc"
+       - Kursor hilang & tidak bisa bergerak sama sekali
+       - Wajib dipanggil synchronous di dalam gesture user (click)
+       ------------------------------------------------------------------ */
+    function lockCursor() {
+      if (isPointerLocked()) return;
+      var el = document.documentElement;
+      var req = el.requestPointerLock ||
+                el.webkitRequestPointerLock ||
+                el.mozRequestPointerLock ||
+                el.msRequestPointerLock;
+      if (!req) return;
+      try {
+        var p = req.call(el);
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      } catch (e) { /* diamkan */ }
+    }
+
+    /* ------------------------------------------------------------------
+       Kunci orientasi ke Landscape (hanya jalan di HP + setelah fullscreen)
+       ------------------------------------------------------------------ */
+    function lockLandscape() {
+      try {
+        var so = screen.orientation;
+        if (so && typeof so.lock === 'function') {
+          var p = so.lock('landscape');
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        } else if (screen.lockOrientation) {
+          screen.lockOrientation('landscape');
+        } else if (screen.mozLockOrientation) {
+          screen.mozLockOrientation('landscape');
+        } else if (screen.msLockOrientation) {
+          screen.msLockOrientation('landscape');
+        }
+      } catch (e) { /* diamkan */ }
+    }
+
+    /* ------------------------------------------------------------------
+       Fallback sembunyikan cursor via CSS/JS
+       ------------------------------------------------------------------ */
+    function hideCursor() {
+      document.body.classList.add('playing');
+      document.documentElement.style.cursor = 'none';
+      document.body.style.cursor = 'none';
+      if (iframe) iframe.style.cursor = 'none';
+    }
+
+    /* ------------------------------------------------------------------
+       Muat video dengan loop native YouTube
+       ------------------------------------------------------------------ */
+    function loadVideo() {
+      var params = [
+        'autoplay=1',
+        'playsinline=1',
+        'enablejsapi=1',
+        'controls=0',
+        'rel=0',
+        'modestbranding=1',
+        'iv_load_policy=3',
+        'disablekb=1',
+        'fs=0',
+        'loop=1',
+        'playlist=' + VIDEO_ID  // wajib untuk loop single video
+      ];
+
+      if (location.origin && location.origin !== 'null') {
+        params.push('origin=' + encodeURIComponent(location.origin));
+      }
+
+      iframe.src = 'https://www.youtube.com/embed/' + VIDEO_ID + '?' + params.join('&');
+    }
+
+    /* ------------------------------------------------------------------
+       Pastikan suara ON + video jalan
        ------------------------------------------------------------------ */
     function ensureSoundAndPlay() {
       sendCommand('unMute', []);
       sendCommand('setVolume', [100]);
       sendCommand('playVideo', []);
 
-      // Retry kalau player YouTube belum siap saat perintah dikirim
       var delays = [250, 700, 1500, 2500, 4000];
       for (var i = 0; i < delays.length; i++) {
         (function (d) {
@@ -168,55 +282,124 @@
       }
     }
 
-    // Coba paksa suara ON + play begitu halaman siap
-    // (kalau browser mengizinkan autoplay bersuara, video langsung jalan dengan suara)
-    window.addEventListener('load', function () {
-      ensureSoundAndPlay();
-    });
-
     /* ------------------------------------------------------------------
-       5. Aksi pada interaksi pertama
-          - sembunyikan overlay
-          - fullscreen (F11)
-          - pastikan suara ON + video jalan (tanpa restart)
+       Backup loop lewat event onStateChange YouTube
+       state 0 = ENDED -> langsung putar ulang
        ------------------------------------------------------------------ */
-    var overlayHidden = false;
-    var activated     = false;
-    var fsAttempts    = 0;
+    window.addEventListener('message', function (e) {
+      if (!e.data) return;
+      var data;
+      try {
+        data = (typeof e.data === 'string') ? JSON.parse(e.data) : e.data;
+      } catch (err) { return; }
 
-    function activate() {
-      if (!overlayHidden) {
-        overlayHidden = true;
-        overlay.classList.add('hidden');
-      }
+      if (!data || typeof data !== 'object') return;
 
-      // Minta fullscreen (boleh diulang kalau percobaan sebelumnya gagal)
-      if (!isFullscreen() && fsAttempts < 6) {
-        fsAttempts++;
-        goFullscreen();
-      }
-
-      // Pastikan video jalan dengan suara (ini juga yang "menyelamatkan"
-      // autoplay kalau browser tadi memblokir autoplay bersuara)
-      if (!activated) {
-        activated = true;
-        ensureSoundAndPlay();
-      } else {
-        // Klik berikutnya: hanya retry unmute kalau perlu
+      if (data.event === 'onStateChange' && data.info === 0) {
+        sendCommand('seekTo', [0, true]);
+        sendCommand('playVideo', []);
         sendCommand('unMute', []);
         sendCommand('setVolume', [100]);
       }
+    }, false);
+
+    /* ------------------------------------------------------------------
+       Aksi klik pertama
+       ------------------------------------------------------------------ */
+    function start() {
+      if (started) return;
+      started = true;
+
+      // 1) KUNCI CURSOR DULU (Pointer Lock) — wajib synchronous dalam gesture
+      //    Supaya banner "Untuk menampilkan kursor, tekan Esc" muncul
+      //    dan kursor benar-benar tidak bisa bergerak.
+      lockCursor();
+
+      // 2) Fullscreen seperti F11
+      if (!isFullscreen()) goFullscreen();
+
+      // 3) Fallback cursor none
+      hideCursor();
+
+      // 4) Kunci landscape di HP
+      lockLandscape();
+
+      // 5) Sembunyikan layar hitam + tulisan Click
+      gate.classList.add('hidden');
+
+      // 6) Muat video (autoplay + suara)
+      loadVideo();
+      iframe.classList.add('ready');
+
+      // 7) Paksa suara ON + play
+      ensureSoundAndPlay();
+
+      // 8) Retry aman kalau transisi fullscreen sempat mengganggu pointer lock
+      setTimeout(function () {
+        if (!isPointerLocked()) lockCursor();
+        if (!isFullscreen()) goFullscreen();
+        lockLandscape();
+        hideCursor();
+      }, 300);
+
+      setTimeout(function () {
+        if (!isPointerLocked()) lockCursor();
+        lockLandscape();
+        hideCursor();
+      }, 900);
     }
 
     /* ------------------------------------------------------------------
-       6. Listener interaksi pertama
-          click    -> mouse & tap (mobile) / pencet
-          touchend -> respons lebih cepat di layar sentuh
-          keydown  -> tombol keyboard apa saja
+       Listener interaksi pertama
        ------------------------------------------------------------------ */
-    document.addEventListener('click',    activate, true);
-    document.addEventListener('touchend', activate, { capture: true, passive: true });
-    document.addEventListener('keydown',  activate, true);
+    gate.addEventListener('click', function () {
+      if (!started) {
+        start();
+      } else if (!isPointerLocked()) {
+        lockCursor();
+      }
+    }, true);
+
+    gate.addEventListener('touchend', function (e) {
+      e.preventDefault();
+      if (!started) {
+        start();
+      } else if (!isPointerLocked()) {
+        lockCursor();
+      }
+    }, { passive: false });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') return;
+      if (!started) {
+        start();
+      } else if (!isPointerLocked()) {
+        lockCursor();
+      }
+    }, true);
+
+    /* ------------------------------------------------------------------
+       Jika fullscreen berubah, pastikan cursor tetap terkunci
+       ------------------------------------------------------------------ */
+    document.addEventListener('fullscreenchange', function () {
+      if (isFullscreen() && started) {
+        hideCursor();
+        if (!isPointerLocked()) lockCursor();
+      }
+    });
+
+    /* ------------------------------------------------------------------
+       Pointer lock berubah
+       ------------------------------------------------------------------ */
+    document.addEventListener('pointerlockchange', function () {
+      if (isPointerLocked()) {
+        hideCursor();
+      }
+    });
+
+    document.addEventListener('pointerlockerror', function () {
+      hideCursor();
+    });
 
   })();
   </script>
