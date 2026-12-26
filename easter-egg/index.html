@@ -46,18 +46,17 @@
       height: 100%;
       border: 0;
       background: #000;
-      opacity: 0;
-      transition: opacity .2s;
+      display: none;
       z-index: 1;
     }
-    #video.ready { opacity: 1; }
+    #video.show { display: block; }
 
     #game {
       position: absolute;
       inset: 0;
       display: block;
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100%;
       touch-action: none;
       cursor: pointer;
       z-index: 2;
@@ -82,8 +81,12 @@
     /* ============================================================
        KONFIGURASI
        ============================================================ */
-    var VIDEO_ID     = 'zebErOjkeEk';
+    var VIDEO_ID     = 'ipsQlLXI_xg';
     var TARGET_SCORE = 1;
+
+    // 2:03:23 -> 2:03:38
+    var SEG_START = 2 * 3600 + 3 * 60 + 23; // 7403 detik
+    var SEG_END   = 2 * 3600 + 3 * 60 + 38; // 7418 detik
 
     var canvas = document.getElementById('game');
     var ctx    = canvas.getContext('2d');
@@ -104,19 +107,38 @@
     const PIPE_WIDTH = 54;
 
     let bird, pipes, frame, score, best = 0, state = 'ready';
-    let scale = 1, dpr = 1;
+
+    let dpr = 1;
+    let viewW = 0, viewH = 0;
 
     let started = false;
     let videoLoaded = false;
-    let videoShown = false;   // <-- flag: video sudah ditampilkan (win ATAU mati)
+    let videoShown = false;
+
+    let lastSeekAt = 0;
+    let loopTimer = null;
+
+    function viewportSize() {
+      const cw = document.documentElement.clientWidth || window.innerWidth;
+      const ch = document.documentElement.clientHeight || window.innerHeight;
+      return { cw, ch };
+    }
 
     function resize() {
-      dpr = window.devicePixelRatio || 1;
-      const cw = window.innerWidth;
-      const ch = window.innerHeight;
+      const size = viewportSize();
+      const cw = size.cw;
+      const ch = size.ch;
 
-      canvas.width  = Math.round(cw * dpr);
-      canvas.height = Math.round(ch * dpr);
+      viewW = cw;
+      viewH = ch;
+
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const bw = Math.max(1, Math.round(cw * dpr));
+      const bh = Math.max(1, Math.round(ch * dpr));
+
+      if (canvas.width !== bw)  canvas.width  = bw;
+      if (canvas.height !== bh) canvas.height = bh;
       canvas.style.width  = cw + 'px';
       canvas.style.height = ch + 'px';
 
@@ -124,13 +146,11 @@
       const baseAspect = BASE_W / BASE_H;
 
       if (aspect > baseAspect) {
-        scale = ch / BASE_H;
         H = BASE_H;
-        W = cw / scale;
+        W = cw / (ch / BASE_H);
       } else {
-        scale = cw / BASE_W;
         W = BASE_W;
-        H = ch / scale;
+        H = ch / (cw / BASE_W);
       }
       GROUND = H - 60;
     }
@@ -142,7 +162,7 @@
     }
 
     function flap() {
-      if (videoShown) return;            // video tampil → abaikan flap
+      if (videoShown) return;
 
       if (state === 'over') {
         reset();
@@ -153,12 +173,11 @@
       bird.speed = FLAP;
     }
 
-    /* ---- MATI: tampilkan video juga ---- */
     function die() {
       if (videoShown) return;
       state = 'over';
       best = Math.max(best, score);
-      showVideo();                       // <-- video ikut tampil saat mati
+      showVideo();
     }
 
     function update() {
@@ -177,7 +196,6 @@
           pipe.passed = true;
           score++;
 
-          // skor mencapai target → buka video
           if (score >= TARGET_SCORE && !videoShown) {
             state = 'won';
             best = Math.max(best, score);
@@ -202,7 +220,9 @@
     }
 
     function draw() {
-      ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
+      const sx = canvas.width / W;
+      const sy = canvas.height / H;
+      ctx.setTransform(sx, 0, 0, sy, 0, 0);
 
       ctx.fillStyle = '#70c5ce';
       ctx.fillRect(0, 0, W, H);
@@ -274,6 +294,25 @@
       sendCommand('unloadModule', ['captions']);
     }
 
+    function seekToSegmentStart(force) {
+      const now = performance.now();
+      if (!force && now - lastSeekAt < 800) return;
+      lastSeekAt = now;
+      sendCommand('seekTo', [SEG_START, true]);
+    }
+
+    /* ---- Loop segmen 2:03:23 – 2:03:38 ---- */
+    function startSegmentLoop() {
+      if (loopTimer) return;
+      loopTimer = setInterval(function () {
+        if (!videoShown) return;
+        // Minta currentTime agar YouTube mengirim infoDelivery
+        sendCommand('getCurrentTime', []);
+        // Safety: kalau dekat/lewati batas akhir, balik ke awal segmen
+        // (dilakukan juga di handler infoDelivery)
+      }, 200);
+    }
+
     /* ============================================================
        FULLSCREEN + POINTER LOCK + LANDSCAPE
        ============================================================ */
@@ -300,6 +339,7 @@
           p.then(function () {
             if (!isPointerLocked()) lockCursor();
             hideCursor();
+            resize();
           }).catch(function () {});
         }
       } catch (e) {}
@@ -358,7 +398,7 @@
       if (iframe) iframe.style.cursor = '';
     }
 
-    /* ---- PRELOAD VIDEO (muted) ---- */
+    /* ---- PRELOAD VIDEO (tetap display:none) ---- */
     function preloadVideoMuted() {
       if (videoLoaded) return;
       videoLoaded = true;
@@ -375,8 +415,8 @@
         'fs=0',
         'cc_load_policy=0',
         'hl=id',
-        'loop=1',
-        'playlist=' + VIDEO_ID
+        'start=' + SEG_START,
+        'end=' + SEG_END
       ];
 
       if (location.origin && location.origin !== 'null') {
@@ -388,7 +428,6 @@
 
     iframe.addEventListener('load', function () {
       if (!videoLoaded) return;
-      iframe.classList.add('ready');
 
       sendCommand('mute', []);
       disableCC();
@@ -399,6 +438,7 @@
         (function (d) {
           setTimeout(function () {
             if (videoShown) {
+              seekToSegmentStart(false);
               sendCommand('unMute', []);
               sendCommand('setVolume', [100]);
             } else {
@@ -421,8 +461,26 @@
 
       if (!data || typeof data !== 'object') return;
 
+      /* ---- Pantau currentTime untuk loop segmen ---- */
+      if (data.event === 'infoDelivery' && data.info && videoShown) {
+        var t = data.info.currentTime;
+        if (typeof t === 'number') {
+          if (t >= SEG_END - 0.15) {
+            // Lewat batas akhir → ulang ke 2:03:23
+            seekToSegmentStart(true);
+            sendCommand('playVideo', []);
+          } else if (t < SEG_START - 1 && performance.now() - lastSeekAt > 1200) {
+            // Masih di luar segmen (mis. baru load) → paksa masuk
+            seekToSegmentStart(true);
+            sendCommand('playVideo', []);
+          }
+        }
+        return;
+      }
+
       if (data.event === 'onReady' && videoLoaded) {
         if (videoShown) {
+          seekToSegmentStart(true);
           sendCommand('unMute', []);
           sendCommand('setVolume', [100]);
         } else {
@@ -435,7 +493,8 @@
 
       if (data.event === 'onStateChange' && videoLoaded) {
         if (data.info === 0) {
-          sendCommand('seekTo', [0, true]);
+          // Video selesai → ulang dari awal segmen
+          seekToSegmentStart(true);
           if (videoShown) {
             sendCommand('unMute', []);
             sendCommand('setVolume', [100]);
@@ -447,6 +506,7 @@
         } else if (data.info === -1 || data.info === 2 || data.info === 5) {
           setTimeout(function () {
             if (videoShown) {
+              seekToSegmentStart(false);
               sendCommand('unMute', []);
               sendCommand('setVolume', [100]);
             } else {
@@ -459,26 +519,29 @@
       }
     }, false);
 
-    /* ---- TAMPILKAN VIDEO (dipanggil saat skor cukup ATAU saat mati) ---- */
+    /* ---- TAMPILKAN VIDEO (skor target ATAU mati) ---- */
     function showVideo() {
       if (videoShown) return;
       videoShown = true;
 
-      // Sembunyikan canvas
       canvas.classList.add('off');
+      iframe.classList.add('show');
 
-      // Mulai video dari awal dengan suara
-      sendCommand('seekTo', [0, true]);
+      // Mulai tepat di 2:03:23 dengan suara
+      seekToSegmentStart(true);
       sendCommand('unMute', []);
       sendCommand('setVolume', [100]);
       disableCC();
       sendCommand('playVideo', []);
+
+      startSegmentLoop();
 
       var retries = [100, 300, 700, 1500, 3000];
       for (var i = 0; i < retries.length; i++) {
         (function (d) {
           setTimeout(function () {
             if (!videoShown) return;
+            seekToSegmentStart(false);
             sendCommand('unMute', []);
             sendCommand('setVolume', [100]);
             disableCC();
@@ -513,7 +576,10 @@
       var delays = [120, 300, 600, 1000, 1600, 2500];
       for (var i = 0; i < delays.length; i++) {
         (function (d) {
-          setTimeout(function () { lockdown(); }, d);
+          setTimeout(function () {
+            lockdown();
+            resize();
+          }, d);
         })(delays[i]);
       }
     }
@@ -521,8 +587,7 @@
     lockdown();
 
     /* ============================================================
-       INPUT — listener di document (capture) supaya tetap jalan
-       saat pointer lock aktif
+       INPUT
        ============================================================ */
     let lastFlapAt = 0;
     function tryFlap() {
@@ -535,10 +600,10 @@
     function handleGesture() {
       firstGesture();
 
-      // Video sudah tampil (karena skor ATAU karena mati) → pastikan
-      // masih play + suara
       if (videoShown) {
         lockdown();
+        // Kalau user tap saat video tampil, pastikan tetap di segmen & main
+        seekToSegmentStart(false);
         sendCommand('unMute', []);
         sendCommand('setVolume', [100]);
         disableCC();
@@ -570,6 +635,7 @@
        SINKRONISASI FULLSCREEN & POINTER LOCK
        ============================================================ */
     document.addEventListener('fullscreenchange', function () {
+      resize();
       if (isFullscreen() && started) {
         hideCursor();
         if (!isPointerLocked()) lockCursor();
@@ -590,10 +656,23 @@
        LOOP
        ============================================================ */
     window.addEventListener('resize', resize);
-    window.addEventListener('orientationchange', resize);
+    window.addEventListener('orientationchange', function () {
+      resize();
+      setTimeout(resize, 100);
+      setTimeout(resize, 300);
+    });
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', resize);
+    }
 
     let last = performance.now(), lag = 0;
     function loop(now) {
+      const size = viewportSize();
+      if (size.cw !== viewW || size.ch !== viewH) {
+        resize();
+      }
+
       lag = Math.min(lag + now - last, 100);
       last = now;
       for (; lag >= 1000 / 60; lag -= 1000 / 60) {
