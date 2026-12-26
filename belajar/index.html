@@ -54,7 +54,6 @@
             --ease: cubic-bezier(.2,.8,.2,1);
         }
 
-        /* ============ AUTO DARK (SYSTEM) ============ */
         @media (prefers-color-scheme: dark) {
             :root:not([data-theme="light"]) {
                 color-scheme: dark;
@@ -81,7 +80,6 @@
             }
         }
 
-        /* ============ MANUAL DARK ============ */
         :root[data-theme="dark"] {
             color-scheme: dark;
             --primary: #4F8DFB;
@@ -108,7 +106,6 @@
         :root[data-theme="light"] { color-scheme: light; }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
         html { scroll-behavior: smooth; }
 
         body {
@@ -124,15 +121,12 @@
 
         ::selection { background: var(--primary); color: #fff; }
 
-        /* Scrollbar premium */
         ::-webkit-scrollbar { width: 10px; height: 10px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 8px; border: 3px solid transparent; background-clip: content-box; }
         ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); background-clip: content-box; }
 
-        /* ============================================================
-           ANIMATIONS
-        ============================================================ */
+        /* ============ ANIMATIONS ============ */
         @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes slideInRight { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
         @keyframes popIn { 0% { transform: scale(.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
@@ -143,52 +137,30 @@
         @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
         @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
-        /* ============================================================
-           4) SCROLL REVEAL
-        ============================================================ */
-        html.js .reveal {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity .7s var(--ease), transform .7s var(--ease);
-            transition-delay: var(--rd, 0ms);
-        }
+        html.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--rd, 0ms); }
         html.js .reveal.in { opacity: 1; transform: translateY(0); }
 
-        .app-container {
-            max-width: 480px;
-            margin: 0 auto;
-            background: var(--bg-color);
-            min-height: 100vh;
-            position: relative;
-        }
+        .app-container { max-width: 480px; margin: 0 auto; background: var(--bg-color); min-height: 100vh; position: relative; }
 
-        /* ============================================================
-           TOAST
-        ============================================================ */
+        /* ============ TOAST ============ */
         .toast-container {
             position: fixed; bottom: calc(var(--nav-height) + 24px); left: 50%; transform: translateX(-50%);
             z-index: 2500; display: flex; flex-direction: column; gap: 8px;
             width: calc(100% - 40px); max-width: 360px; pointer-events: none;
         }
         .toast {
-            background: rgba(20,26,40,.96);
-            backdrop-filter: blur(12px);
+            background: rgba(20,26,40,.96); backdrop-filter: blur(12px);
             color: #F8FAFC; padding: 12px 16px; border-radius: 14px;
-            font-size: 13px; font-weight: 600;
-            box-shadow: 0 12px 30px rgba(0,0,0,.28);
+            font-size: 13px; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,.28);
             display: flex; align-items: center; gap: 10px;
             animation: toastIn .25s var(--ease) forwards;
             border: 1px solid rgba(255,255,255,.1);
         }
-        :root[data-theme="dark"] .toast,
-        @media (prefers-color-scheme: dark) { }
         :root[data-theme="dark"] .toast { background: #2A2A2A; color: #F1F5F9; border: 1px solid #3A3A3A; }
         .toast.hide { animation: toastOut .2s ease forwards; }
         .toast-icon { font-size: 16px; flex-shrink: 0; }
 
-        /* ============================================================
-           ICON COLORS
-        ============================================================ */
+        /* ============ ICON COLORS ============ */
         .icon-blue   { background: #EAF2FC; color: #3B82F6; }
         .icon-purple { background: #F3E8FF; color: #9333EA; }
         .icon-green  { background: #E6F9F0; color: #10B981; }
@@ -210,18 +182,10 @@
             :root:not([data-theme="light"]) .icon-orange { background: rgba(234,88,12,.18); color: #FB923C; }
         }
 
-        /* ============================================================
-           MOBILE SIDEBAR
-        ============================================================ */
+        /* ============ MOBILE SIDEBAR ============ */
         .sidebar-overlay { position: fixed; inset: 0; background: rgba(2,6,23,.55); backdrop-filter: blur(3px); z-index: 200; opacity: 0; pointer-events: none; transition: .3s ease; }
         .sidebar-overlay.open { opacity: 1; pointer-events: auto; }
-        .sidebar {
-            position: fixed; top: 0; left: -290px; width: 285px; height: 100vh;
-            background: var(--white); z-index: 201;
-            transition: .35s var(--ease);
-            display: flex; flex-direction: column;
-            box-shadow: 4px 0 28px rgba(0,0,0,.18);
-        }
+        .sidebar { position: fixed; top: 0; left: -290px; width: 285px; height: 100vh; background: var(--white); z-index: 201; transition: .35s var(--ease); display: flex; flex-direction: column; box-shadow: 4px 0 28px rgba(0,0,0,.18); }
         .sidebar.open { left: 0; }
         .sidebar-header { padding: 22px 20px; background: var(--grad-hero); color: #fff; display: flex; align-items: center; gap: 14px; }
         .sidebar-avatar { width: 46px; height: 46px; background: rgba(255,255,255,.25); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; font-weight: bold; color: #fff; overflow: hidden; flex-shrink: 0; border: 2px solid rgba(255,255,255,.35); }
@@ -231,37 +195,25 @@
         .sidebar-item:hover { background: var(--primary-light); color: var(--primary); border-left-color: var(--primary); padding-left: 24px; }
         .sidebar-divider { height: 1px; background: var(--border-color); margin: 10px 20px; }
 
-        /* ============================================================
-           DESKTOP SHELL
-        ============================================================ */
+        /* ============ DESKTOP SHELL ============ */
         .pc-rail-sidebar { display: none; }
         .pc-topbar { display: none; }
         .pc-buka-btn { display: none; }
         .pc-collapse-btn { display: none; }
 
-        /* ============================================================
-           5) STICKY HEADER + SHRINK
-        ============================================================ */
+        /* ============ STICKY HEADER ============ */
         .page { display: none; min-height: 100vh; }
         .page.active { display: block; animation: slideInRight .28s var(--ease); }
 
         .header {
-            background: var(--grad-hero);
-            color: #fff;
+            background: var(--grad-hero); color: #fff;
             padding: 20px 20px 36px 20px;
             border-radius: 0 0 28px 28px;
-            position: sticky;
-            top: 0;
-            z-index: 60;
+            position: sticky; top: 0; z-index: 60;
             overflow: visible;
             transition: padding .3s var(--ease), box-shadow .3s var(--ease), border-radius .3s var(--ease);
         }
-        .header.scrolled {
-            padding-top: 12px;
-            padding-bottom: 18px;
-            border-radius: 0 0 22px 22px;
-            box-shadow: 0 14px 34px rgba(15,23,42,.22);
-        }
+        .header.scrolled { padding-top: 12px; padding-bottom: 18px; border-radius: 0 0 22px 22px; box-shadow: 0 14px 34px rgba(15,23,42,.22); }
         .header-deco { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 0; }
         .header-deco::after { content: ''; position: absolute; right: -24px; bottom: -26px; width: 152px; height: 152px; background: rgba(255,255,255,.11); border-radius: 50%; }
         .header > *:not(.header-deco) { position: relative; z-index: 1; }
@@ -294,24 +246,12 @@
         .section-title { font-size: 16px; font-weight: 800; margin: 18px 0 14px 0; color: var(--text-main); letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
         .section-title::before { content: ''; width: 4px; height: 16px; border-radius: 4px; background: var(--grad); }
 
-        /* ============================================================
-           2 & 3) SPOTLIGHT + TILT CARD
-        ============================================================ */
-        .fx-card {
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-        }
+        .fx-card { position: relative; overflow: hidden; isolation: isolate; }
         .fx-card::before {
-            content: '';
-            position: absolute; inset: 0;
-            border-radius: inherit;
+            content: ''; position: absolute; inset: 0; border-radius: inherit;
             background: radial-gradient(520px circle at var(--mx,50%) var(--my,50%),
                         rgba(59,130,246,.16), rgba(99,102,241,.08) 30%, transparent 46%);
-            opacity: 0;
-            transition: opacity .4s ease;
-            pointer-events: none;
-            z-index: 0;
+            opacity: 0; transition: opacity .4s ease; pointer-events: none; z-index: 0;
         }
         .fx-card:hover::before { opacity: 1; }
         .fx-card > * { position: relative; z-index: 1; }
@@ -321,13 +261,8 @@
         }
 
         .card {
-            background: var(--white);
-            border-radius: var(--radius);
-            padding: 16px;
-            margin-bottom: 14px;
-            box-shadow: var(--shadow);
-            display: flex; align-items: center; gap: 15px;
-            cursor: pointer;
+            background: var(--white); border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+            box-shadow: var(--shadow); display: flex; align-items: center; gap: 15px; cursor: pointer;
             border: 1px solid var(--border-color);
             transform: perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px)) scale(var(--sc,1));
             transition: transform .3s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
@@ -346,9 +281,6 @@
 
         .home-cards-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
 
-        /* ============================================================
-           1 & 6) MAGNETIC BUTTON + HOVER FEEDBACK
-        ============================================================ */
         .btn-outline {
             width: 100%; padding: 13px; border-radius: var(--radius);
             border: 1.5px solid var(--primary); background: transparent; color: var(--primary);
@@ -390,23 +322,13 @@
         .btn-secondary:active { filter: brightness(.96); }
         button:disabled { opacity: .45; cursor: not-allowed; transform: none !important; }
 
-        /* ============================================================
-           7) DROPDOWN MENU
-        ============================================================ */
         .dropdown { position: relative; display: inline-block; }
         .dd-menu {
-            position: absolute; right: 0; top: calc(100% + 10px);
-            width: 226px;
-            background: var(--white);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            box-shadow: var(--shadow-md);
-            padding: 8px;
-            opacity: 0; visibility: hidden;
-            transform: translateY(-10px) scale(.96);
-            transform-origin: top right;
-            transition: .22s var(--ease);
-            z-index: 400;
+            position: absolute; right: 0; top: calc(100% + 10px); width: 226px;
+            background: var(--white); border: 1px solid var(--border-color); border-radius: 16px;
+            box-shadow: var(--shadow-md); padding: 8px;
+            opacity: 0; visibility: hidden; transform: translateY(-10px) scale(.96);
+            transform-origin: top right; transition: .22s var(--ease); z-index: 400;
         }
         .dropdown.open .dd-menu { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
         .dd-head { padding: 10px 12px 12px; border-bottom: 1px solid var(--border-color); margin-bottom: 6px; }
@@ -424,14 +346,10 @@
         .dd-item.danger:hover { background: var(--danger-bg); color: var(--danger-text); }
         .dd-sep { height: 1px; background: var(--border-color); margin: 6px 4px; }
 
-        /* ============================================================
-           TOOLS GRID
-        ============================================================ */
         .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
         .tool-item {
             display: flex; flex-direction: column; align-items: center; gap: 8px;
-            cursor: pointer;
-            transition: transform .3s var(--ease);
+            cursor: pointer; transition: transform .3s var(--ease);
             padding: 6px 2px; border-radius: 14px;
         }
         .tool-item:hover { transform: translateY(-5px); }
@@ -440,14 +358,10 @@
         .tool-icon svg { width: 26px; height: 26px; stroke: currentColor; }
         .tool-label { font-size: 12px; font-weight: 700; text-align: center; color: var(--text-main); }
 
-        /* ============================================================
-           BOTTOM NAV
-        ============================================================ */
         .bottom-nav {
             position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
             width: 100%; max-width: 480px; height: var(--nav-height);
-            background: var(--white);
-            backdrop-filter: blur(12px);
+            background: var(--white); backdrop-filter: blur(12px);
             display: flex; justify-content: space-around; align-items: center;
             box-shadow: 0 -4px 24px rgba(15,23,42,.08);
             z-index: 100; border-top: 1px solid var(--border-color);
@@ -455,23 +369,17 @@
         .nav-item {
             display: flex; flex-direction: column; align-items: center; gap: 4px;
             color: var(--text-muted); font-size: 11px; font-weight: 700;
-            cursor: pointer; transition: .25s var(--ease); width: 76px; padding: 6px 0;
-            border-radius: 12px;
+            cursor: pointer; transition: .25s var(--ease); width: 76px; padding: 6px 0; border-radius: 12px;
         }
         .nav-item.active { color: var(--primary); }
         .nav-item:hover { color: var(--primary); transform: translateY(-2px); }
         .nav-item svg { width: 22px; height: 22px; stroke: currentColor; transition: transform .25s var(--ease); }
         .nav-item.active svg { transform: scale(1.12); }
 
-        /* ============================================================
-           PROFIL
-        ============================================================ */
         #page-profil .profile-banner-header {
             background: url('https://raw.githubusercontent.com/zavandha1234/zavandha1234.github.io/refs/heads/main/belajar/Banner.png') center/cover no-repeat, var(--grad-hero);
-            padding: 18px 20px 54px 20px;
-            border-radius: 0 0 28px 28px;
-            text-align: center;
-            position: sticky; top: 0; z-index: 60; overflow: hidden;
+            padding: 18px 20px 54px 20px; border-radius: 0 0 28px 28px;
+            text-align: center; position: sticky; top: 0; z-index: 60; overflow: hidden;
         }
         #page-profil .profile-banner-header::after {
             content: ''; position: absolute; right: -30px; bottom: -25px; width: 190px; height: 190px;
@@ -499,9 +407,6 @@
         .profile-row-edit:hover { background: var(--primary-light); opacity: 1; }
         .profile-row-value { font-size: 14px; color: var(--text-muted); font-weight: 600; }
 
-        /* ============================================================
-           EXAM
-        ============================================================ */
         .question-box { background: var(--white); padding: 20px; border-radius: 16px; margin-bottom: 16px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
         .question-text { font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--text-main); }
         .question-text sup { font-size: 10px; }
@@ -515,18 +420,14 @@
         .option-item:hover { border-color: var(--primary); transform: translateX(4px); box-shadow: 0 6px 18px rgba(59,130,246,.14); }
         .option-letter { width: 30px; height: 30px; border-radius: 9px; background: var(--bg-color); display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 13px; color: var(--text-main); flex-shrink: 0; transition: .25s; }
         .option-text { font-size: 14px; font-weight: 600; color: var(--text-main); }
-
         .option-item.selected { border-color: var(--primary); background: var(--primary-light); animation: bounceClick .3s ease; }
         .option-item.selected .option-letter { background: var(--primary); color: #fff; }
-
         .option-item.correct { border-color: var(--success); background: var(--success-bg); animation: popIn .25s ease; }
         .option-item.correct .option-letter { background: var(--success); color: #fff; }
         .option-item.correct .option-text { color: var(--success-text); }
-
         .option-item.wrong { border-color: var(--danger); background: var(--danger-bg); animation: shake .35s ease; }
         .option-item.wrong .option-letter { background: var(--danger); color: #fff; }
         .option-item.wrong .option-text { color: var(--danger-text); }
-
         .option-item.disabled { pointer-events: none; }
         .option-item.dimmed { opacity: .45; }
 
@@ -546,9 +447,6 @@
         .exam-nav { display: flex; gap: 10px; margin-top: 18px; }
         .exam-nav button { flex: 1; }
 
-        /* ============================================================
-           FORMS
-        ============================================================ */
         .form-group { margin-bottom: 15px; }
         .form-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--text-main); }
         .form-input {
@@ -581,16 +479,12 @@
         }
         .fab:hover { box-shadow: 0 16px 34px rgba(59,130,246,.6); }
 
-        /* Modals */
         .modal-overlay { position: fixed; inset: 0; background: rgba(2,6,23,.55); backdrop-filter: blur(4px); z-index: 1000; display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: .3s var(--ease); }
         .modal-overlay.open { opacity: 1; pointer-events: auto; }
         .modal-content { background: var(--white); width: 100%; max-width: 480px; border-radius: 22px 22px 0 0; padding: 22px; transform: translateY(100%); transition: .35s var(--ease); max-height: 92vh; overflow-y: auto; color: var(--text-main); border: 1px solid var(--border-color); border-bottom: none; }
         .modal-overlay.open .modal-content { transform: translateY(0); }
         .modal-title { font-size: 18px; font-weight: 800; margin-bottom: 15px; color: var(--text-main); letter-spacing: -.01em; }
 
-        /* ============================================================
-           KALKULATOR
-        ============================================================ */
         .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding-bottom: 90px; }
         .calc-btn { background: var(--white); color: var(--text-main); padding: 15px 0; text-align: center; font-size: 20px; font-weight: 700; border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--border-color); cursor: pointer; display: flex; justify-content: center; align-items: center; height: 64px; transition: transform .2s var(--ease), background .2s, box-shadow .25s; font-family: inherit; }
         .calc-btn:hover { background: var(--surface-2); box-shadow: var(--shadow-md); transform: translateY(-2px); }
@@ -599,9 +493,6 @@
         .calc-btn.span-2 { grid-column: span 2; }
         .calc-display { background: var(--white); color: var(--text-main); padding: 22px; border-radius: 16px; font-size: 34px; font-weight: 800; text-align: right; margin-bottom: 15px; box-shadow: var(--shadow); border: 1px solid var(--border-color); overflow-x: auto; letter-spacing: -.02em; }
 
-        /* ============================================================
-           NOTES
-        ============================================================ */
         .note-card { background: var(--white); border: 1px solid var(--border-color); border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); transition: transform .3s var(--ease), box-shadow .3s; }
         .note-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(59,130,246,.3); }
         .note-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
@@ -612,42 +503,23 @@
         .note-body { font-size: 13px; color: var(--text-muted); line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
         .note-date { font-size: 11px; color: var(--text-muted); margin-top: 10px; opacity: .75; }
 
-        /* ============================================================
-           GLOSSARY
-        ============================================================ */
         .gloss-item { background: var(--white); border: 1px solid var(--border-color); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; box-shadow: var(--shadow); transition: transform .25s var(--ease), border-color .25s; }
         .gloss-item:hover { transform: translateX(4px); border-color: var(--primary); }
         .gloss-term { font-size: 14px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
         .gloss-def { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
 
-        /* ============================================================
-           TIMER
-        ============================================================ */
-        .timer-display {
-            font-size: 52px; font-weight: 800; text-align: center; letter-spacing: -.03em;
-            color: var(--primary); padding: 26px 0 30px;
-            font-variant-numeric: tabular-nums;
-        }
+        .timer-display { font-size: 52px; font-weight: 800; text-align: center; letter-spacing: -.03em; color: var(--primary); padding: 26px 0 30px; font-variant-numeric: tabular-nums; }
 
-        /* ============================================================
-           HISTORY
-        ============================================================ */
         .history-item { display: flex; justify-content: space-between; align-items: center; padding: 13px 14px; border: 1px solid var(--border-color); border-radius: 13px; margin-bottom: 9px; background: var(--surface-2); transition: .2s; }
         .history-item:hover { border-color: var(--primary); transform: translateX(3px); }
         .history-date { font-size: 12px; color: var(--text-muted); }
         .history-score { font-size: 17px; font-weight: 800; color: var(--primary); }
 
-        /* ============================================================
-           FLASHCARD
-        ============================================================ */
         .fc-box { background: var(--primary-light); border-radius: 18px; padding: 32px 22px; text-align: center; min-height: 210px; display: flex; flex-direction: column; justify-content: center; cursor: pointer; transition: transform .3s var(--ease), background .3s; border: 1px solid var(--border-color); }
         .fc-box:hover { transform: scale(1.015); }
         .fc-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); opacity: .8; margin-bottom: 12px; }
         .fc-text { font-size: 16px; font-weight: 700; color: var(--text-main); line-height: 1.55; }
 
-        /* ============================================================
-           HELPERS
-        ============================================================ */
         .hidden { display: none !important; }
         .flex { display: flex; }
         .items-center { align-items: center; }
@@ -658,13 +530,8 @@
 
         #exam-content { padding-bottom: 40px; }
 
-        /* ============================================================
-           EXAM FOCUS MODE
-        ============================================================ */
         body.exam-mode {
-            padding-left: 0 !important;
-            padding-top: 0 !important;
-            padding-bottom: 0 !important;
+            padding-left: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important;
             background: var(--bg-color) !important;
         }
         body.exam-mode .pc-rail-sidebar,
@@ -673,20 +540,15 @@
         body.exam-mode .sidebar,
         body.exam-mode .sidebar-overlay,
         body.exam-mode .pc-collapse-btn { display: none !important; }
-
         body.exam-mode .app-container { max-width: 680px !important; margin: 0 auto !important; padding: 0 16px !important; background: var(--bg-color) !important; }
         body.exam-mode #page-ujian .header { border-radius: 0 0 26px 26px; padding: 18px 20px 26px 20px; margin: 0 -16px 16px -16px; }
         body.exam-mode #exam-content { margin-top: 0; padding: 0 0 36px 0; }
 
-        /* ============================================================
-           DESKTOP (>= 900px)
-        ============================================================ */
         @media (min-width: 900px) {
             body { padding-bottom: 20px; padding-left: 78px; padding-top: 74px; background-color: #EDF2FA; }
             :root[data-theme="dark"] body { background-color: #121212; }
             @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background-color: #121212; } }
 
-            /* --- Rail --- */
             .pc-rail-sidebar {
                 display: flex; flex-direction: column; align-items: center;
                 position: fixed; top: 0; left: 0; bottom: 0; width: 78px;
@@ -710,7 +572,6 @@
             .pc-rail-item:hover svg { transform: scale(1.14); }
             .pc-rail-item.active::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; background: #fff; border-radius: 0 4px 4px 0; }
 
-            /* --- Topbar --- */
             .pc-topbar {
                 display: flex; align-items: center; justify-content: space-between;
                 position: fixed; top: 0; left: 78px; right: 0; height: 66px;
@@ -730,20 +591,17 @@
             .pc-topbar-avatar:hover { transform: scale(1.08); box-shadow: 0 0 0 4px var(--primary-light); }
             .pc-topbar-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-            /* --- Container --- */
             .app-container { max-width: 1280px; margin: 0 auto; padding: 0 28px 40px 28px; background: transparent !important; }
 
             .page:not(#page-ujian):not(#page-profil) .header { display: none; }
             .page:not(#page-ujian):not(#page-profil) .content { margin-top: 0; padding: 18px 0; }
 
-            /* --- Profil PC --- */
             #page-profil { padding-top: 8px; }
             #page-profil .profile-banner-header { display: block !important; max-width: 720px; margin: 0 auto; border-radius: 22px; padding: 22px 24px 64px 24px; position: relative; box-shadow: var(--shadow); }
             #page-profil .profile-hero-avatar { width: 92px; height: 92px; }
             #page-profil .profile-hero-name { font-size: 20px; margin-top: 14px; }
             #page-profil .content.profile-content { max-width: 720px; margin: -42px auto 0 auto !important; padding: 0 !important; position: relative; z-index: 2; }
 
-            /* --- Home PC --- */
             #page-beranda .home-cards-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 340px)); gap: 18px; margin-bottom: 20px; }
             #page-beranda .home-cards-grid .card { padding: 20px; align-items: flex-start; border-radius: 16px; }
             #page-beranda .home-cards-grid .card-icon { width: 60px; height: 60px; border-radius: 17px; }
@@ -795,7 +653,6 @@
             #page-pengacak .btn-primary { position: static !important; width: 100% !important; margin-top: 16px; }
         }
 
-        /* Reduced motion */
         @media (prefers-reduced-motion: reduce) {
             * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
             html.js .reveal { opacity: 1 !important; transform: none !important; }
@@ -804,7 +661,6 @@
 </head>
 <body>
 
-<!-- ================= PC RAIL SIDEBAR ================= -->
 <aside class="pc-rail-sidebar" id="pc-rail-sidebar">
     <div class="pc-rail-logo" onclick="switchPage('beranda')">
         <img src="https://raw.githubusercontent.com/zavandha1234/zavandha1234.github.io/refs/heads/main/belajar/PB.png" alt="Logo">
@@ -848,7 +704,6 @@
     </div>
 </aside>
 
-<!-- ================= PC TOPBAR (dengan DROPDOWN) ================= -->
 <header class="pc-topbar" id="pc-topbar">
     <div class="pc-topbar-title">Selamat Datang, <span id="pc-greeting-name">Zavandha</span></div>
     <div class="pc-topbar-user">
@@ -879,7 +734,6 @@
 
 <div class="app-container">
 
-    <!-- MOBILE SIDEBAR -->
     <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
     <div class="sidebar" id="sidebar">
         <div class="sidebar-header">
@@ -922,7 +776,6 @@
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <div id="date-display" style="font-weight: 600;">Selasa, 01 Desember 2026</div>
 
-                    <!-- MOBILE DROPDOWN -->
                     <div class="dropdown" id="dd-mobile-user">
                         <button class="profile-avatar" style="border:2px solid rgba(255,255,255,.4)" onclick="toggleDropdown(event,'dd-mobile-user')" aria-label="Menu pengguna">
                             <img src="https://raw.githubusercontent.com/zavandha1234/zavandha1234.github.io/refs/heads/main/belajar/Foto%20Profil.png" alt="Profil">
@@ -1034,6 +887,21 @@
         </header>
 
         <div class="content">
+
+            <!-- ✅ BARU: Kartu Tutorial -->
+            <div class="card reveal" onclick="openPenilaianTutorial()">
+                <div class="card-icon icon-purple">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                    </svg>
+                </div>
+                <div class="card-text">
+                    <h4>Cara Pakai</h4>
+                    <p>Tutorial lengkap mengerjakan ujian &amp; penilaian</p>
+                </div>
+            </div>
+
             <div class="card reveal" onclick="openAIPromptModal()">
                 <div class="card-icon icon-orange">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
@@ -1097,6 +965,24 @@
             </div>
         </header>
         <div class="content">
+
+            <!-- ✅ BARU: Import Materi -->
+            <div class="card reveal" onclick="document.getElementById('materi-upload').click()">
+                <div class="card-icon icon-blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                </div>
+                <div class="card-text">
+                    <h4>Import Materi</h4>
+                    <p>PDF, DOCX, TXT, atau MD (Maks. 10MB)</p>
+                </div>
+            </div>
+            <input type="file" id="materi-upload" accept=".pdf,.docx,.txt,.md" class="hidden" onchange="handleMateriUpload(event)">
+            <div id="materi-upload-status" class="mt-3"></div>
+
             <div class="search-bar">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:.6;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <input type="text" placeholder="Cari judul atau isi catatan" id="search-catatan" oninput="renderNotes()">
@@ -1163,22 +1049,18 @@
                     <div class="calc-btn op" onclick="calcInput('DEL')">⌫</div>
                     <div class="calc-btn op" onclick="calcInput('%')">%</div>
                     <div class="calc-btn op" onclick="calcInput('/')">÷</div>
-
                     <div class="calc-btn" onclick="calcInput('7')">7</div>
                     <div class="calc-btn" onclick="calcInput('8')">8</div>
                     <div class="calc-btn" onclick="calcInput('9')">9</div>
                     <div class="calc-btn op" onclick="calcInput('*')">×</div>
-
                     <div class="calc-btn" onclick="calcInput('4')">4</div>
                     <div class="calc-btn" onclick="calcInput('5')">5</div>
                     <div class="calc-btn" onclick="calcInput('6')">6</div>
                     <div class="calc-btn op" onclick="calcInput('-')">−</div>
-
                     <div class="calc-btn" onclick="calcInput('1')">1</div>
                     <div class="calc-btn" onclick="calcInput('2')">2</div>
                     <div class="calc-btn" onclick="calcInput('3')">3</div>
                     <div class="calc-btn op" onclick="calcInput('+')">+</div>
-
                     <div class="calc-btn span-2" onclick="calcInput('0')">0</div>
                     <div class="calc-btn" onclick="calcInput('.')">.</div>
                     <div class="calc-btn op" onclick="calcInput('=')">=</div>
@@ -1201,7 +1083,6 @@
         </header>
         <div class="content">
             <div class="timer-display" id="timer-display">00:00:00</div>
-
             <div class="flex gap-2 justify-between mb-3">
                 <div style="flex: 1; text-align: center;">
                     <input type="number" id="timer-h" class="form-input" style="font-size: 28px; text-align: center; padding: 16px 0; font-weight:800;" value="0" min="0" max="99">
@@ -1216,7 +1097,6 @@
                     <div style="font-weight: 700; color: var(--primary); margin-top: 8px; font-size:12px;">Detik</div>
                 </div>
             </div>
-
             <button class="btn-primary mb-3" id="btn-start-timer" onclick="toggleTimer()">▶ Mulai</button>
             <button class="btn-secondary" onclick="resetTimer()">↺ Reset</button>
         </div>
@@ -1246,11 +1126,9 @@
                 <input type="checkbox" id="rand-no-dup" style="width: 20px; height: 20px; accent-color: var(--primary);">
                 <label for="rand-no-dup" style="font-size: 12px; color: var(--text-muted); line-height: 1.45;">Angka yang sudah terpilih tidak akan muncul lagi. Pengacak akan diatur ulang setelah semua angka dalam range telah muncul.</label>
             </div>
-
             <div style="text-align: center; padding: 36px 0;">
                 <div id="rand-result" style="font-size: 72px; font-weight: 800; color: var(--primary); letter-spacing:-.04em;">?</div>
             </div>
-
             <button class="btn-primary" style="position: absolute; bottom: 20px; left: 20px; right: 20px; width: calc(100% - 40px);" onclick="rollRandom()">🎲 Acak</button>
         </div>
     </div>
@@ -1324,7 +1202,6 @@
         </div>
     </div>
 
-    <!-- ================= BOTTOM NAV ================= -->
     <nav class="bottom-nav">
         <div class="nav-item active" onclick="switchPage('beranda')" id="nav-beranda">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -1342,14 +1219,12 @@
 
     <!-- ================= MODALS ================= -->
 
-    <!-- Pengaturan -->
     <div class="modal-overlay" id="modal-settings">
         <div class="modal-content">
             <div class="flex justify-between items-center mb-3">
                 <div class="modal-title" style="margin:0;">Pengaturan ⚙️</div>
                 <div style="cursor:pointer; font-size: 20px;" onclick="closeModal('modal-settings')">✕</div>
             </div>
-
             <div class="form-group">
                 <label class="form-label">Tampilan Tema</label>
                 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
@@ -1358,9 +1233,7 @@
                     <button type="button" class="btn-secondary" id="theme-btn-dark" style="padding: 10px 6px; font-size: 12px;" onclick="applyTheme('dark')">Gelap</button>
                 </div>
             </div>
-
             <div style="height:1px; background:var(--border-color); margin: 15px 0;"></div>
-
             <div class="form-group">
                 <label class="form-label">Nama Tampilan</label>
                 <input type="text" id="setting-name" class="form-input" placeholder="Nama siswa">
@@ -1391,21 +1264,16 @@
                     <option value="Konghucu">Konghucu</option>
                 </select>
             </div>
-
             <button class="btn-primary mb-3" onclick="saveProfileSettings()">Simpan Perubahan</button>
-
             <div style="height:1px; background:var(--border-color); margin: 15px 0;"></div>
-
             <div style="display: flex; flex-direction: column; gap: 10px;" class="mb-3">
                 <button class="btn-secondary" style="color: var(--danger); border-color: rgba(239,68,68,.35);" onclick="askClearData('history')">Hapus Riwayat Ujian</button>
                 <button class="btn-secondary" style="color: var(--danger); border-color: rgba(239,68,68,.35);" onclick="askClearData('notes')">Hapus Semua Catatan</button>
             </div>
-
             <button class="btn-secondary" onclick="closeModal('modal-settings')">Tutup</button>
         </div>
     </div>
 
-    <!-- Edit Alamat -->
     <div class="modal-overlay" id="modal-edit-alamat">
         <div class="modal-content">
             <div class="modal-title">Edit Informasi Alamat 🏠</div>
@@ -1430,7 +1298,6 @@
         </div>
     </div>
 
-    <!-- Konfirmasi Hapus Data -->
     <div class="modal-overlay" id="modal-confirm-action">
         <div class="modal-content" style="text-align: center;">
             <div class="modal-title" id="confirm-action-title">Konfirmasi</div>
@@ -1440,7 +1307,6 @@
         </div>
     </div>
 
-    <!-- AI Prompt -->
     <div class="modal-overlay" id="modal-ai">
         <div class="modal-content">
             <div class="modal-title">Edit Soal Pake AI Lain 🤖</div>
@@ -1468,7 +1334,6 @@ Materi/Soal:
         </div>
     </div>
 
-    <!-- Paste Manual -->
     <div class="modal-overlay" id="modal-manual">
         <div class="modal-content">
             <div class="modal-title">Paste Teks Soal</div>
@@ -1478,7 +1343,6 @@ Materi/Soal:
         </div>
     </div>
 
-    <!-- Add Note -->
     <div class="modal-overlay" id="modal-note">
         <div class="modal-content">
             <div class="modal-title" id="note-modal-title">Tambah Catatan</div>
@@ -1489,7 +1353,6 @@ Materi/Soal:
         </div>
     </div>
 
-    <!-- Exit Exam -->
     <div class="modal-overlay" id="modal-exit">
         <div class="modal-content" style="text-align: center;">
             <div class="modal-title">Keluar dari Ujian?</div>
@@ -1499,7 +1362,6 @@ Materi/Soal:
         </div>
     </div>
 
-    <!-- Confirm Delete Note -->
     <div class="modal-overlay" id="modal-confirm-delete">
         <div class="modal-content" style="text-align: center;">
             <div class="modal-title">Hapus Catatan?</div>
@@ -1509,7 +1371,6 @@ Materi/Soal:
         </div>
     </div>
 
-    <!-- History -->
     <div class="modal-overlay" id="modal-history">
         <div class="modal-content">
             <div class="modal-title">Riwayat Pengumpulan</div>
@@ -1518,7 +1379,6 @@ Materi/Soal:
         </div>
     </div>
 
-    <!-- Result -->
     <div class="modal-overlay" id="modal-result">
         <div class="modal-content" style="text-align: center;">
             <div class="modal-title">Ujian Selesai! 🎉</div>
@@ -1533,7 +1393,6 @@ Materi/Soal:
         </div>
     </div>
 
-    <!-- Flashcard -->
     <div class="modal-overlay" id="modal-flashcard">
         <div class="modal-content">
             <div class="flex justify-between items-center mb-3">
@@ -1548,12 +1407,91 @@ Materi/Soal:
         </div>
     </div>
 
+    <!-- ✅ BARU: Modal Tutorial Penilaian -->
+    <div class="modal-overlay" id="modal-tutorial-penilaian">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-3">
+                <div class="modal-title" style="margin:0;">Tutorial Penilaian 📘</div>
+                <div style="cursor:pointer; font-size: 20px;" onclick="closeModal('modal-tutorial-penilaian')">✕</div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-title">1️⃣ Edit Soal Pake AI Lain</div>
+                <div class="info-desc">Klik kartu ini → salin prompt → tempel ke ChatGPT / Gemini bersama soalmu. AI akan merapikan soal + kunci + penjelasan + trik.</div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-title">2️⃣ Upload File Soal</div>
+                <div class="info-desc">Upload file PDF atau DOCX yang sudah berformat benar. Sistem akan mengekstrak soal otomatis.</div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-title">3️⃣ Paste Teks Manual</div>
+                <div class="info-desc">Tempel teks soal langsung ke kotak input (ikuti format di bawah). Cocok untuk soal yang ditulis sendiri.</div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-title">4️⃣ Format Soal yang Diperlukan</div>
+                <div class="info-desc" style="font-family:monospace; font-size:12px; line-height:1.6;">
+1. Teks soal di sini<br>
+A. Pilihan A<br>
+B. Pilihan B<br>
+C. Pilihan C<br>
+D. Pilihan D<br>
+Jawaban: B<br>
+Penjelasan: alasan singkat<br>
+Trik: jembatan keledai
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-title">5️⃣ Mengerjakan Soal</div>
+                <div class="info-desc">Pilihan jawaban <b>diacak otomatis</b> tiap kali soal dibuka. Pilih jawaban → langsung dapat feedback benar/salah + penjelasan + trik. Timer berjalan otomatis.</div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-title">6️⃣ Melihat Hasil &amp; Mode Hafalan</div>
+                <div class="info-desc">Setelah selesai, muncul skor + predikat + jumlah benar/salah. Klik <b>Mode Hafalan 📇</b> untuk mengulang soal sebagai flashcard.</div>
+            </div>
+
+            <div class="info-box" style="border-color:var(--primary); background:var(--primary-light);">
+                <div class="info-title">💡 Tips</div>
+                <div class="info-desc">Progress ujian <b>tersimpan otomatis</b>. Kalau keluar di tengah ujian, bisa dilanjutkan lagi dari halaman Penilaian. Jawaban selalu diacak agar kamu hafal materi, bukan hafal A B C D.</div>
+            </div>
+
+            <button class="btn-primary mt-3" onclick="closeModal('modal-tutorial-penilaian')">Mengerti!</button>
+        </div>
+    </div>
+
 </div>
 
 <button class="pc-collapse-btn" id="pc-collapse-btn" onclick="togglePcRail()" title="Sembunyikan/Tampilkan Menu">‹</button>
 <div class="toast-container" id="toast-container"></div>
 
 <script>
+/* ============================================================
+   STORAGE KEYS
+============================================================ */
+const K = {
+    theme: 'app_theme',
+    notes: 'app_notes',
+    history: 'app_history',
+    profile: 'app_profile',
+    alamat: 'app_alamat',
+    examProgress: 'app_exam_progress',
+    pcRail: 'app_pc_rail'
+};
+
+const store = {
+    get(key, def) {
+        try { const v = localStorage.getItem(key); return v === null ? def : JSON.parse(v); }
+        catch { return def; }
+    },
+    set(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+};
+
 /* ============================================================
    UTILITIES
 ============================================================ */
@@ -1602,6 +1540,14 @@ function shuffle(arr) {
     return arr;
 }
 
+function formatDate(iso) {
+    if (!iso) return '';
+    try {
+        const d = new Date(iso);
+        return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    } catch { return ''; }
+}
+
 /* ============================================================
    GLOBAL STATE
 ============================================================ */
@@ -1615,13 +1561,19 @@ let isExamActive = false;
 let noteToDeleteId = null;
 let editingNoteId = null;
 let pendingClearType = null;
+let flashcards = [];
+let flashcardIndex = 0;
+let flashcardFlipped = false;
+let timerRemaining = 0;
+let timerInterval = null;
+let timerRunning = false;
+let randomUsedSet = new Set();
 
 /* ============================================================
    PREMIUM EFFECTS
 ============================================================ */
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-/* 2 & 3 — Spotlight + Tilt */
 function initCardEffects(root = document) {
     root.querySelectorAll('.card, .question-box, .tools-section-card, .profile-card').forEach(card => {
         if (card.dataset.fx) return;
@@ -1648,7 +1600,6 @@ function initCardEffects(root = document) {
     });
 }
 
-/* 1 — Magnetic buttons */
 function initMagnetic(root = document) {
     if (!finePointer) return;
     root.querySelectorAll('.btn-primary, .btn-outline, .pc-buka-btn, .fab').forEach(el => {
@@ -1660,850 +1611,255 @@ function initMagnetic(root = document) {
             const y = e.clientY - r.top - r.height / 2;
             el.style.transform = `translate(${(x * 0.15).toFixed(2)}px, ${(y * 0.28).toFixed(2)}px)`;
         });
-        el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+        el.addEventListener('mouseleave', () => {
+            el.style.transform = '';
+        });
     });
-}
-
-/* 4 — Scroll reveal (once: true) */
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            revealObserver.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
-
-function observeReveals(root = document) {
-    root.querySelectorAll('.reveal:not(.in)').forEach(el => revealObserver.observe(el));
-}
-
-/* 5 — Sticky header shrink */
-let lastScrolledState = null;
-function onScrollHandler() {
-    const scrolled = window.scrollY > 32;
-    if (scrolled === lastScrolledState) return;
-    lastScrolledState = scrolled;
-    document.querySelectorAll('.header').forEach(h => h.classList.toggle('scrolled', scrolled));
-    const tb = document.getElementById('pc-topbar');
-    if (tb) tb.classList.toggle('scrolled', scrolled);
-}
-window.addEventListener('scroll', () => requestAnimationFrame(onScrollHandler), { passive: true });
-
-/* 7 — Dropdown */
-function toggleDropdown(e, id) {
-    e.stopPropagation();
-    const el = document.getElementById(id);
-    const wasOpen = el.classList.contains('open');
-    closeAllDropdowns();
-    if (!wasOpen) el.classList.add('open');
-}
-function closeAllDropdowns() {
-    document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
-}
-document.addEventListener('click', closeAllDropdowns);
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAllDropdowns(); } });
-
-/* ============================================================
-   PROFILE
-============================================================ */
-const defaultProfile = {
-    name: 'Zavandha',
-    username: 'zavandha10979',
-    kelas: 'Kelas 7 KM F',
-    badgeKelas: '7 F',
-    gender: 'Laki-Laki',
-    agama: 'Islam',
-    alamat: '-',
-    kota: '-',
-    provinsi: '-',
-    kodepos: '-'
-};
-
-function getProfile() {
-    try {
-        const saved = JSON.parse(localStorage.getItem('student_profile') || '{}');
-        return { ...defaultProfile, ...saved };
-    } catch { return { ...defaultProfile }; }
-}
-
-function applyProfileToUI() {
-    const p = getProfile();
-
-    document.querySelectorAll('.student-name-text').forEach(el => el.textContent = p.name);
-
-    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-    set('pc-greeting-name', p.name);
-    set('pc-username-display', p.name);
-    set('sidebar-name-display', p.name);
-    set('sidebar-kelas-display', p.badgeKelas ? ('Kelas ' + p.badgeKelas) : p.kelas);
-    set('badge-kelas', p.badgeKelas);
-    set('dd-mobile-kelas', p.badgeKelas ? ('Kelas ' + p.badgeKelas) : p.kelas);
-    set('display-username', p.username);
-    set('display-kelas', p.kelas);
-    set('display-gender', p.gender);
-    set('display-agama', p.agama);
-    set('display-alamat', p.alamat || '-');
-    set('display-kota', p.kota || '-');
-    set('display-provinsi', p.provinsi || '-');
-    set('display-kodepos', p.kodepos || '-');
-}
-
-function switchProfileTab(tab) {
-    const tP = document.getElementById('tab-personal');
-    const tA = document.getElementById('tab-alamat');
-    const cP = document.getElementById('profile-tab-personal');
-    const cA = document.getElementById('profile-tab-alamat');
-    if (tab === 'alamat') {
-        tA.classList.add('active'); tP.classList.remove('active');
-        cA.classList.remove('hidden'); cP.classList.add('hidden');
-    } else {
-        tP.classList.add('active'); tA.classList.remove('active');
-        cP.classList.remove('hidden'); cA.classList.add('hidden');
-    }
-}
-
-/* ============================================================
-   THEME
-============================================================ */
-function applyTheme(theme) {
-    if (theme === 'auto') {
-        document.documentElement.removeAttribute('data-theme');
-    } else {
-        document.documentElement.setAttribute('data-theme', theme);
-    }
-    localStorage.setItem('app_theme', theme);
-    updateThemeButtons(theme);
-    showToast(theme === 'auto' ? 'Tema mengikuti sistem' : (theme === 'dark' ? 'Mode gelap aktif 🌙' : 'Mode terang aktif ☀️'), '🎨');
-}
-
-function cycleTheme() {
-    const cur = localStorage.getItem('app_theme') || 'auto';
-    const next = cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto';
-    applyTheme(next);
-}
-
-function updateThemeButtons(activeTheme) {
-    ['auto', 'light', 'dark'].forEach(t => {
-        const btn = document.getElementById('theme-btn-' + t);
-        if (!btn) return;
-        if (t === activeTheme) {
-            btn.style.background = 'var(--primary)';
-            btn.style.color = '#fff';
-            btn.style.borderColor = 'var(--primary)';
-            btn.style.boxShadow = '0 6px 16px rgba(59,130,246,.35)';
-        } else {
-            btn.style.background = 'var(--white)';
-            btn.style.color = 'var(--text-main)';
-            btn.style.borderColor = 'var(--border-color)';
-            btn.style.boxShadow = 'none';
-        }
-    });
-}
-
-/* ============================================================
-   SETTINGS
-============================================================ */
-function openSettingsModal() {
-    const p = getProfile();
-    document.getElementById('setting-name').value = p.name;
-    document.getElementById('setting-username').value = p.username;
-    document.getElementById('setting-kelas').value = p.kelas;
-    document.getElementById('setting-gender').value = p.gender;
-    document.getElementById('setting-agama').value = p.agama;
-    updateThemeButtons(localStorage.getItem('app_theme') || 'auto');
-    openModal('modal-settings');
-}
-
-function saveProfileSettings() {
-    const p = getProfile();
-    const name = document.getElementById('setting-name').value.trim() || defaultProfile.name;
-    const username = document.getElementById('setting-username').value.trim() || defaultProfile.username;
-    const kelas = document.getElementById('setting-kelas').value.trim() || defaultProfile.kelas;
-    const gender = document.getElementById('setting-gender').value;
-    const agama = document.getElementById('setting-agama').value;
-
-    let badgeKelas = p.badgeKelas;
-    const m = kelas.match(/(\d+)\s*(?:KM\s*)?([A-Za-z])/i);
-    if (m) badgeKelas = `${m[1]} ${m[2].toUpperCase()}`;
-    else if (kelas) badgeKelas = kelas;
-
-    const updated = { ...p, name, username, kelas, badgeKelas, gender, agama };
-    localStorage.setItem('student_profile', JSON.stringify(updated));
-    applyProfileToUI();
-    closeModal('modal-settings');
-    showToast('Profil berhasil diperbarui ✅');
-}
-
-function openEditAlamatModal() {
-    const p = getProfile();
-    document.getElementById('alamat-input').value = p.alamat === '-' ? '' : p.alamat;
-    document.getElementById('kota-input').value = p.kota === '-' ? '' : p.kota;
-    document.getElementById('provinsi-input').value = p.provinsi === '-' ? '' : p.provinsi;
-    document.getElementById('kodepos-input').value = p.kodepos === '-' ? '' : p.kodepos;
-    openModal('modal-edit-alamat');
-}
-
-function saveAlamat() {
-    const p = getProfile();
-    p.alamat = document.getElementById('alamat-input').value.trim() || '-';
-    p.kota = document.getElementById('kota-input').value.trim() || '-';
-    p.provinsi = document.getElementById('provinsi-input').value.trim() || '-';
-    p.kodepos = document.getElementById('kodepos-input').value.trim() || '-';
-    localStorage.setItem('student_profile', JSON.stringify(p));
-    applyProfileToUI();
-    closeModal('modal-edit-alamat');
-    showToast('Informasi alamat tersimpan 🏠');
-}
-
-/* ============================================================
-   CLEAR DATA
-============================================================ */
-function askClearData(type) {
-    pendingClearType = type;
-    const title = document.getElementById('confirm-action-title');
-    const desc = document.getElementById('confirm-action-desc');
-    if (type === 'history') {
-        title.textContent = 'Hapus Riwayat Ujian?';
-        desc.textContent = 'Semua riwayat nilai dan pengumpulan ujian akan dihapus permanen.';
-    } else {
-        title.textContent = 'Hapus Semua Catatan?';
-        desc.textContent = 'Semua catatan belajar yang tersimpan akan dihapus permanen.';
-    }
-    openModal('modal-confirm-action');
-}
-
-function executeClearData() {
-    if (pendingClearType === 'history') {
-        localStorage.removeItem('exam_history');
-        showToast('Riwayat ujian dihapus 🗑️');
-    } else if (pendingClearType === 'notes') {
-        localStorage.removeItem('notes');
-        renderNotes();
-        showToast('Semua catatan dihapus 🗑️');
-    }
-    pendingClearType = null;
-    closeModal('modal-confirm-action');
 }
 
 /* ============================================================
    NAVIGATION
 ============================================================ */
-function togglePcRail() {
-    document.body.classList.toggle('pc-rail-collapsed');
-    const btn = document.getElementById('pc-collapse-btn');
-    if (btn) btn.textContent = document.body.classList.contains('pc-rail-collapsed') ? '›' : '‹';
-}
-
-function switchPage(pageId) {
-    if (isExamActive && (pageId === 'beranda' || pageId === 'profil' || pageId === 'penilaian')) {
-        confirmExitExam();
-        return;
-    }
-
+function switchPage(page) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    const pageEl = document.getElementById('page-' + pageId);
-    if (pageEl) pageEl.classList.add('active');
+    const target = document.getElementById('page-' + page);
+    if (target) target.classList.add('active');
+    currentPage = page;
 
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    const navBtn = document.getElementById('nav-' + pageId);
-    if (navBtn) navBtn.classList.add('active');
+    const navEl = document.getElementById('nav-' + page);
+    if (navEl) navEl.classList.add('active');
 
-    document.querySelectorAll('.pc-rail-item').forEach(n => {
-        n.classList.toggle('active', n.dataset.page === pageId);
-    });
+    document.querySelectorAll('.pc-rail-item').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('.pc-rail-item[data-page="' + page + '"]').forEach(n => n.classList.add('active'));
 
-    currentPage = pageId;
-    document.body.classList.toggle('exam-mode', pageId === 'ujian');
+    if (page === 'catatan') renderNotes();
+    if (page === 'penilaian') renderResumeContainer();
+    if (page === 'profil') loadProfileDisplay();
 
-    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
-    toggleSidebar(false);
-    closeAllDropdowns();
-
-    if (pageId === 'catatan') renderNotes();
-    if (pageId === 'penilaian') renderResumeCard();
-
-    setTimeout(() => { observeReveals(); initCardEffects(); initMagnetic(); }, 30);
-}
-
-function toggleSidebar(forceClose) {
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('sidebar-overlay');
-    if (window.innerWidth >= 900) return;
-    if (forceClose === false || sidebar.classList.contains('open')) {
+    if (sidebar.classList.contains('open')) {
         sidebar.classList.remove('open');
         overlay.classList.remove('open');
-    } else {
-        sidebar.classList.add('open');
-        overlay.classList.add('open');
     }
+
+    window.scrollTo(0, 0);
+    initCardEffects();
+    initMagnetic();
 }
 
-/* ============================================================
-   DATE
-============================================================ */
-function updateDate() {
-    const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-    const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-    const now = new Date();
-    const dateStr = `${days[now.getDay()]}, ${String(now.getDate()).padStart(2, '0')} ${months[now.getMonth()]} ${now.getFullYear()}`;
-    const el = document.getElementById('date-display');
-    if (el) el.textContent = dateStr;
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('sidebar-overlay').classList.toggle('open');
 }
 
-/* ============================================================
-   MODAL SYSTEM
-============================================================ */
-function openModal(id) { const el = document.getElementById(id); if (el) el.classList.add('open'); }
-function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove('open'); }
-document.querySelectorAll('.modal-overlay').forEach(m => {
-    m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
+function toggleDropdown(event, id) {
+    event.stopPropagation();
+    const dd = document.getElementById(id);
+    const wasOpen = dd.classList.contains('open');
+    document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
+    if (!wasOpen) dd.classList.add('open');
+}
+
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.dropdown')) {
+        document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
+    }
 });
 
 /* ============================================================
-   AI PROMPT
+   THEME
 ============================================================ */
-function openAIPromptModal() { openModal('modal-ai'); }
-function copyPrompt() {
-    const text = document.getElementById('ai-prompt-text').value;
-    navigator.clipboard.writeText(text).then(() => {
-        showToast('Prompt berhasil disalin!', '📋');
-        confetti({ particleCount: 60, spread: 70, origin: { y: 0.8 } });
-    }).catch(() => {
-        const ta = document.getElementById('ai-prompt-text');
-        ta.select(); document.execCommand('copy');
-        showToast('Prompt berhasil disalin!', '📋');
+function applyTheme(theme) {
+    store.set(K.theme, theme);
+    if (theme === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', theme);
+    updateThemeButtons();
+    showToast('Tema: ' + theme, '🎨');
+}
+
+function cycleTheme() {
+    const current = store.get(K.theme, 'auto');
+    const next = current === 'auto' ? 'light' : current === 'light' ? 'dark' : 'auto';
+    applyTheme(next);
+}
+
+function updateThemeButtons() {
+    const current = store.get(K.theme, 'auto');
+    ['auto','light','dark'].forEach(t => {
+        const el = document.getElementById('theme-btn-' + t);
+        if (el) {
+            el.style.borderColor = '';
+            el.style.background = '';
+            el.style.color = '';
+        }
     });
-}
-
-/* ============================================================
-   QUESTION PARSER
-============================================================ */
-function parseQuestions(text) {
-    if (!text) return [];
-    text = text.replace(/\r\n?/g, '\n');
-
-    let blocks = text.split(/\n\s*(?=\d{1,3}\s*[\.\)]\s)/);
-    if (blocks.length < 2) {
-        blocks = text.split(/\n\s*(?=\d{1,3}\s*[\.\)])/);
-    }
-
-    const questions = [];
-
-    blocks.forEach(block => {
-        block = block.trim();
-        if (!block) return;
-
-        const qMatch = block.match(/^\s*\d{1,3}\s*[\.\)]\s*([\s\S]*?)(?=\n\s*[A-Da-d]\s*[\.\)]|$)/);
-        if (!qMatch) return;
-        const soal = qMatch[1].trim();
-        if (!soal) return;
-
-        // Options
-        let options = [];
-        const optRe = /\n\s*([A-Da-d])\s*[\.\)]\s*([^\n]+)/g;
-        let m;
-        while ((m = optRe.exec(block)) !== null) {
-            options.push({ text: m[2].trim(), isCorrect: false });
-        }
-
-        // Fallback: inline options
-        if (options.length < 2) {
-            const inline = block.match(/([A-Da-d])\s*[\.\)]\s*([^A-Da-d]+?)(?=\s*[A-Da-d]\s*[\.\)]|$)/g);
-            if (inline) {
-                options = [];
-                inline.forEach(seg => {
-                    const mm = seg.match(/^([A-Da-d])\s*[\.\)]\s*([\s\S]+)$/);
-                    if (mm) options.push({ text: mm[2].trim(), isCorrect: false });
-                });
-            }
-        }
-
-        if (options.length < 2) return;
-        while (options.length < 4) options.push({ text: '-', isCorrect: false });
-        options = options.slice(0, 4);
-
-        // Answer
-        let correctIndex = -1;
-        const ansLetter = block.match(/(?:jawaban(?:\s*benar)?|kunci(?:\s*jawaban)?)\s*[:\-]?\s*\(?([A-Da-d])\)?/i);
-        if (ansLetter) {
-            correctIndex = 'ABCD'.indexOf(ansLetter[1].toUpperCase());
-        } else {
-            const ansText = block.match(/(?:jawaban(?:\s*benar)?|kunci(?:\s*jawaban)?)\s*[:\-]?\s*([^\n]+)/i);
-            if (ansText) {
-                const t = ansText[1].trim().replace(/^[A-Da-d]\s*[\.\)]\s*/, '').toLowerCase();
-                correctIndex = options.findIndex(o => {
-                    const ot = o.text.toLowerCase();
-                    return ot && (ot.includes(t) || t.includes(ot));
-                });
-            }
-        }
-        if (correctIndex < 0) correctIndex = 0;
-        if (options[correctIndex]) options[correctIndex].isCorrect = true;
-
-        // Penjelasan & Trik
-        const penMatch = block.match(/penjelasan\s*[:\-]?\s*([\s\S]*?)(?=\n\s*(?:trik|inti|kunci|jawaban|\d{1,3}\s*[\.\)])|$)/i);
-        const trikMatch = block.match(/trik(?:\s*cepat)?\s*[:\-]?\s*([\s\S]*?)(?=\n\s*(?:penjelasan|inti|kunci|jawaban|\d{1,3}\s*[\.\)])|$)/i);
-        const intiMatch = block.match(/inti(?:\s*materi)?\s*[:\-]?\s*([\s\S]*?)(?=\n\s*(?:penjelasan|trik|kunci|jawaban|\d{1,3}\s*[\.\)])|$)/i);
-
-        questions.push({
-            soal,
-            options,
-            penjelasan: penMatch ? penMatch[1].trim() : '',
-            trik: trikMatch ? trikMatch[1].trim() : '',
-            inti: intiMatch ? intiMatch[1].trim() : ''
-        });
-    });
-
-    return questions;
-}
-
-/* ============================================================
-   FILE UPLOAD
-============================================================ */
-if (window.pdfjsLib) {
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-}
-
-async function extractPdfText(file) {
-    const buf = await file.arrayBuffer();
-    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-    let out = '';
-    for (let i = 1; i <= pdf.numPages; i++) {
-        const page = await pdf.getPage(i);
-        const content = await page.getTextContent();
-        content.items.forEach(item => {
-            out += item.str;
-            out += (item.hasEOL ? '\n' : ' ');
-        });
-        out += '\n';
-    }
-    return out;
-}
-
-async function extractDocxText(file) {
-    const buf = await file.arrayBuffer();
-    const res = await mammoth.extractRawText({ arrayBuffer: buf });
-    return res.value;
-}
-
-async function handleFileUpload(e) {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    e.target.value = '';
-
-    const status = document.getElementById('upload-status');
-
-    if (file.size > 5 * 1024 * 1024) {
-        showToast('File terlalu besar (maks 5MB)', '⚠️');
-        return;
-    }
-
-    status.innerHTML = `<div class="card"><div class="card-icon icon-blue">⏳</div><div class="card-text"><h4>Memproses file...</h4><p>${escapeHtml(file.name)}</p></div></div>`;
-    initCardEffects();
-
-    try {
-        let text = '';
-        const lower = file.name.toLowerCase();
-
-        if (lower.endsWith('.pdf')) {
-            text = await extractPdfText(file);
-        } else if (lower.endsWith('.docx')) {
-            text = await extractDocxText(file);
-        } else {
-            showToast('Format tidak didukung (hanya PDF/DOCX)', '⚠️');
-            status.innerHTML = '';
-            return;
-        }
-
-        const qs = parseQuestions(text);
-
-        if (!qs.length) {
-            showToast('Soal tidak terdeteksi. Cek format file.', '⚠️');
-            status.innerHTML = `<div class="card"><div class="card-icon icon-amber">⚠️</div><div class="card-text"><h4>Tidak ada soal terdeteksi</h4><p>Pastikan format: 1. Soal ... A. ... B. ... C. ... D. ... Jawaban: B</p></div></div>`;
-            initCardEffects();
-            return;
-        }
-
-        status.innerHTML = `<div class="card"><div class="card-icon icon-green">✅</div><div class="card-text"><h4>${qs.length} soal terdeteksi</h4><p>${escapeHtml(file.name)} — memulai ujian...</p></div></div>`;
-        initCardEffects();
-
-        setTimeout(() => { status.innerHTML = ''; startExam(qs); }, 600);
-
-    } catch (err) {
-        console.error(err);
-        showToast('Gagal memproses file 😕', '⚠️');
-        status.innerHTML = '';
+    const active = document.getElementById('theme-btn-' + current);
+    if (active) {
+        active.style.borderColor = 'var(--primary)';
+        active.style.background = 'var(--primary-light)';
+        active.style.color = 'var(--primary)';
     }
 }
 
 /* ============================================================
-   MANUAL PASTE
+   PROFILE
 ============================================================ */
-function openManualPasteModal() {
-    document.getElementById('manual-text').value = '';
-    openModal('modal-manual');
+function loadProfileDisplay() {
+    const profile = store.get(K.profile, {
+        name: 'Zavandha',
+        username: 'zavandha10979',
+        kelas: 'Kelas 7 KM F',
+        gender: 'Laki-Laki',
+        agama: 'Islam'
+    });
+    const alamat = store.get(K.alamat, { alamat: '-', kota: '-', provinsi: '-', kodepos: '-' });
+
+    document.querySelectorAll('.student-name-text').forEach(el => el.textContent = profile.name);
+    document.querySelectorAll('#pc-greeting-name, #pc-username-display, #sidebar-name-display').forEach(el => {
+        if (el) el.textContent = profile.name;
+    });
+    document.querySelectorAll('#sidebar-kelas-display').forEach(el => {
+        if (el) el.textContent = profile.kelas;
+    });
+
+    const badgeKelas = document.getElementById('badge-kelas');
+    if (badgeKelas) {
+        const short = profile.kelas.replace(/kelas\s*/i, '').trim();
+        badgeKelas.textContent = short || 'Siswa';
+    }
+    const ddMobileKelas = document.getElementById('dd-mobile-kelas');
+    if (ddMobileKelas) ddMobileKelas.textContent = profile.kelas;
+
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setText('display-username', profile.username);
+    setText('display-kelas', profile.kelas);
+    setText('display-gender', profile.gender);
+    setText('display-agama', profile.agama);
+    setText('display-alamat', alamat.alamat || '-');
+    setText('display-kota', alamat.kota || '-');
+    setText('display-provinsi', alamat.provinsi || '-');
+    setText('display-kodepos', alamat.kodepos || '-');
 }
 
-function processManualText() {
-    const text = document.getElementById('manual-text').value;
-    const qs = parseQuestions(text);
-    if (!qs.length) {
-        showToast('Format soal tidak terbaca', '⚠️');
-        return;
-    }
-    closeModal('modal-manual');
-    showToast(`${qs.length} soal berhasil diproses 🎯`);
-    startExam(qs);
+function openSettingsModal() {
+    const profile = store.get(K.profile, {
+        name: 'Zavandha', username: 'zavandha10979',
+        kelas: 'Kelas 7 KM F', gender: 'Laki-Laki', agama: 'Islam'
+    });
+    document.getElementById('setting-name').value = profile.name;
+    document.getElementById('setting-username').value = profile.username;
+    document.getElementById('setting-kelas').value = profile.kelas;
+    document.getElementById('setting-gender').value = profile.gender;
+    document.getElementById('setting-agama').value = profile.agama;
+    updateThemeButtons();
+    openModal('modal-settings');
+}
+
+function saveProfileSettings() {
+    const profile = {
+        name: document.getElementById('setting-name').value.trim() || 'Siswa',
+        username: document.getElementById('setting-username').value.trim() || 'siswa',
+        kelas: document.getElementById('setting-kelas').value.trim() || 'Kelas -',
+        gender: document.getElementById('setting-gender').value,
+        agama: document.getElementById('setting-agama').value
+    };
+    store.set(K.profile, profile);
+    loadProfileDisplay();
+    showToast('Profil disimpan ✅');
+    closeModal('modal-settings');
+}
+
+function openEditAlamatModal() {
+    const alamat = store.get(K.alamat, { alamat: '', kota: '', provinsi: '', kodepos: '' });
+    document.getElementById('alamat-input').value = alamat.alamat === '-' ? '' : alamat.alamat;
+    document.getElementById('kota-input').value = alamat.kota === '-' ? '' : alamat.kota;
+    document.getElementById('provinsi-input').value = alamat.provinsi === '-' ? '' : alamat.provinsi;
+    document.getElementById('kodepos-input').value = alamat.kodepos === '-' ? '' : alamat.kodepos;
+    openModal('modal-edit-alamat');
+}
+
+function saveAlamat() {
+    const alamat = {
+        alamat: document.getElementById('alamat-input').value.trim() || '-',
+        kota: document.getElementById('kota-input').value.trim() || '-',
+        provinsi: document.getElementById('provinsi-input').value.trim() || '-',
+        kodepos: document.getElementById('kodepos-input').value.trim() || '-'
+    };
+    store.set(K.alamat, alamat);
+    loadProfileDisplay();
+    showToast('Alamat disimpan ✅');
+    closeModal('modal-edit-alamat');
+}
+
+function switchProfileTab(tab) {
+    document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    document.getElementById('profile-tab-personal').classList.toggle('hidden', tab !== 'personal');
+    document.getElementById('profile-tab-alamat').classList.toggle('hidden', tab !== 'alamat');
 }
 
 /* ============================================================
-   EXAM ENGINE
+   MODALS
 ============================================================ */
-function startExam(questions) {
-    const qs = questions.map(q => {
-        const opts = q.options.slice();
-        shuffle(opts);
-        return { ...q, options: opts };
+function openModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('open');
+}
+
+function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+}
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.classList.remove('open');
     });
-    shuffle(qs);
-
-    examQuestions = qs;
-    currentExamIndex = 0;
-    userAnswers = {};
-    examStartTime = Date.now();
-    isExamActive = true;
-
-    switchPage('ujian');
-    startExamTimer();
-    renderQuestion();
-    saveExamProgress();
-}
-
-function renderQuestion() {
-    const q = examQuestions[currentExamIndex];
-    if (!q) return;
-
-    const total = examQuestions.length;
-    const titleEl = document.getElementById('exam-title-display');
-    if (titleEl) titleEl.textContent = `Soal ${currentExamIndex + 1} dari ${total}`;
-
-    const answered = userAnswers[currentExamIndex] !== undefined;
-    const chosen = userAnswers[currentExamIndex];
-
-    let optsHtml = '';
-    q.options.forEach((o, i) => {
-        let cls = 'option-item';
-        if (answered) {
-            if (o.isCorrect) cls += ' correct';
-            else if (i === chosen) cls += ' wrong';
-            else cls += ' dimmed';
-            cls += ' disabled';
-        }
-        optsHtml += `
-            <div class="${cls}" onclick="selectOption(${i})">
-                <div class="option-letter">${'ABCD'[i] || '?'}</div>
-                <div class="option-text">${formatMathText(o.text)}</div>
-            </div>`;
-    });
-
-    let feedback = '';
-    if (answered) {
-        const ok = q.options[chosen] && q.options[chosen].isCorrect;
-        feedback = `
-            <div class="feedback-box show ${ok ? 'correct' : 'wrong'}">
-                <div class="feedback-title">${ok ? '✅ Jawaban Benar!' : '❌ Jawaban Salah'}</div>
-                ${q.penjelasan ? `<div class="info-box"><div class="info-title">📘 Pembahasan</div><div class="info-desc">${formatMathText(q.penjelasan)}</div></div>` : ''}
-                ${q.trik ? `<div class="info-box"><div class="info-title">⚡ Trik Cepat</div><div class="info-desc">${formatMathText(q.trik)}</div></div>` : ''}
-                ${q.inti ? `<div class="info-box"><div class="info-title">🎯 Inti Materi</div><div class="info-desc">${formatMathText(q.inti)}</div></div>` : ''}
-            </div>`;
-    }
-
-    const navHtml = `
-        <div class="exam-nav">
-            <button class="btn-secondary" ${currentExamIndex === 0 ? 'disabled' : ''} onclick="prevQuestion()">← Sebelumnya</button>
-            ${currentExamIndex === total - 1
-                ? `<button class="btn-primary" onclick="finishExam()">Selesai ✓</button>`
-                : `<button class="btn-primary" onclick="nextQuestion()">Selanjutnya →</button>`}
-        </div>`;
-
-    const el = document.getElementById('exam-content');
-    el.innerHTML = `
-        <div class="question-box">
-            <div class="question-text">${formatMathText(q.soal)}</div>
-        </div>
-        ${optsHtml}
-        ${feedback}
-        ${navHtml}`;
-
-    initCardEffects();
-    initMagnetic();
-    observeReveals();
-}
-
-function selectOption(i) {
-    if (userAnswers[currentExamIndex] !== undefined) return;
-    userAnswers[currentExamIndex] = i;
-    saveExamProgress();
-    renderQuestion();
-    const box = document.querySelector('#exam-content .feedback-box');
-    if (box && box.classList.contains('correct')) {
-        confetti({ particleCount: 28, spread: 50, startVelocity: 24, origin: { y: 0.75 } });
-    }
-}
-
-function prevQuestion() {
-    if (currentExamIndex > 0) {
-        currentExamIndex--;
-        saveExamProgress();
-        renderQuestion();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-}
-
-function nextQuestion() {
-    if (currentExamIndex < examQuestions.length - 1) {
-        currentExamIndex++;
-        saveExamProgress();
-        renderQuestion();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-}
-
-function finishExam() {
-    const total = examQuestions.length;
-    let correct = 0;
-    examQuestions.forEach((q, i) => {
-        const a = userAnswers[i];
-        if (a !== undefined && q.options[a] && q.options[a].isCorrect) correct++;
-    });
-    const wrong = total - correct;
-    const score = total ? Math.round((correct / total) * 100) : 0;
-
-    let predikat = 'E';
-    if (score >= 90) predikat = 'A';
-    else if (score >= 80) predikat = 'B';
-    else if (score >= 70) predikat = 'C';
-    else if (score >= 60) predikat = 'D';
-
-    document.getElementById('result-score').textContent = score;
-    document.getElementById('res-benar').textContent = correct;
-    document.getElementById('res-salah').textContent = wrong;
-    document.getElementById('res-predikat').textContent = predikat;
-
-    // Simpan riwayat
-    try {
-        const hist = JSON.parse(localStorage.getItem('exam_history') || '[]');
-        hist.unshift({
-            date: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
-            score, correct, total, predikat
-        });
-        localStorage.setItem('exam_history', JSON.stringify(hist.slice(0, 30)));
-    } catch (e) {}
-
-    stopExamTimer();
-    clearExamProgress();
-    isExamActive = false;
-    document.body.classList.remove('exam-mode');
-
-    openModal('modal-result');
-
-    if (score >= 70) {
-        confetti({ particleCount: 160, spread: 100, origin: { y: 0.6 } });
-    } else {
-        confetti({ particleCount: 60, spread: 70, origin: { y: 0.6 }, colors: ['#94A3B8', '#64748B'] });
-    }
-}
-
-/* ---- Timer Ujian ---- */
-function startExamTimer() {
-    stopExamTimer();
-    updateExamTimer();
-    examTimerInterval = setInterval(updateExamTimer, 1000);
-}
-function stopExamTimer() {
-    if (examTimerInterval) clearInterval(examTimerInterval);
-    examTimerInterval = null;
-}
-function updateExamTimer() {
-    const el = document.getElementById('exam-timer');
-    if (!el || !examStartTime) return;
-    const secs = Math.max(0, Math.floor((Date.now() - examStartTime) / 1000));
-    const m = String(Math.floor(secs / 60)).padStart(2, '0');
-    const s = String(secs % 60).padStart(2, '0');
-    el.textContent = `${m}:${s}`;
-}
-
-/* ---- Progress / Resume ---- */
-function saveExamProgress() {
-    if (!isExamActive) return;
-    try {
-        localStorage.setItem('exam_progress', JSON.stringify({
-            questions: examQuestions,
-            index: currentExamIndex,
-            answers: userAnswers,
-            elapsed: examStartTime ? Math.floor((Date.now() - examStartTime) / 1000) : 0
-        }));
-    } catch (e) {}
-}
-function getExamProgress() {
-    try {
-        const raw = localStorage.getItem('exam_progress');
-        if (!raw) return null;
-        const p = JSON.parse(raw);
-        if (!p || !Array.isArray(p.questions) || !p.questions.length) return null;
-        return p;
-    } catch { return null; }
-}
-function clearExamProgress() {
-    localStorage.removeItem('exam_progress');
-    renderResumeCard();
-}
-
-function renderResumeCard() {
-    const el = document.getElementById('resume-container');
-    if (!el) return;
-    const saved = getExamProgress();
-    if (!saved) { el.innerHTML = ''; return; }
-
-    const answered = Object.keys(saved.answers || {}).length;
-    el.innerHTML = `
-        <div class="card reveal" onclick="resumeExam()">
-            <div class="card-icon icon-amber">📝</div>
-            <div class="card-text">
-                <h4>Lanjutkan Ujian</h4>
-                <p>Soal ${(saved.index || 0) + 1} dari ${saved.questions.length} • ${answered} terjawab</p>
-            </div>
-        </div>`;
-    initCardEffects();
-    observeReveals();
-}
-
-function resumeExam() {
-    const p = getExamProgress();
-    if (!p) return;
-    examQuestions = p.questions;
-    currentExamIndex = p.index || 0;
-    userAnswers = p.answers || {};
-    examStartTime = Date.now() - (p.elapsed || 0) * 1000;
-    isExamActive = true;
-    switchPage('ujian');
-    startExamTimer();
-    renderQuestion();
-}
-
-function discardExam() {
-    clearExamProgress();
-    isExamActive = false;
-    stopExamTimer();
-    document.body.classList.remove('exam-mode');
-    switchPage('penilaian');
-}
-
-function confirmExitExam() {
-    openModal('modal-exit');
-}
-
-function exitExam() {
-    saveExamProgress();
-    isExamActive = false;
-    stopExamTimer();
-    closeModal('modal-exit');
-    document.body.classList.remove('exam-mode');
-    switchPage('penilaian');
-    renderResumeCard();
-    showToast('Progres ujian tersimpan 💾');
-}
-
-/* ============================================================
-   FLASHCARDS
-============================================================ */
-let fcIndex = 0;
-let fcFlipped = false;
-
-function startFlashcards() {
-    if (!examQuestions.length) { showToast('Tidak ada soal untuk dihafal', '⚠️'); return; }
-    fcIndex = 0;
-    fcFlipped = false;
-    closeModal('modal-result');
-    renderFlashcard();
-    openModal('modal-flashcard');
-}
-
-function renderFlashcard() {
-    const el = document.getElementById('flashcard-content');
-    if (!el) return;
-    const q = examQuestions[fcIndex];
-    if (!q) return;
-
-    if (!fcFlipped) {
-        el.innerHTML = `
-            <div class="fc-label">Pertanyaan ${fcIndex + 1} / ${examQuestions.length}</div>
-            <div class="fc-text">${formatMathText(q.soal)}</div>
-            <div style="margin-top:16px; font-size:11px; color:var(--text-muted);">Tap untuk lihat jawaban</div>`;
-    } else {
-        const correct = q.options.find(o => o.isCorrect);
-        el.innerHTML = `
-            <div class="fc-label">Jawaban</div>
-            <div class="fc-text" style="color:var(--success);">${formatMathText(correct ? correct.text : '-')}</div>
-            ${q.trik ? `<div style="margin-top:14px; font-size:12px; color:var(--text-muted); line-height:1.5;"><strong>Trik:</strong> ${formatMathText(q.trik)}</div>` : ''}
-            <div style="margin-top:16px; font-size:11px; color:var(--text-muted);">Tap untuk kembali</div>`;
-    }
-}
-
-function flipFlashcard() { fcFlipped = !fcFlipped; renderFlashcard(); }
-function nextFlashcard() {
-    if (fcIndex < examQuestions.length - 1) { fcIndex++; fcFlipped = false; renderFlashcard(); }
-    else showToast('Sudah di kartu terakhir 📇');
-}
-function prevFlashcard() {
-    if (fcIndex > 0) { fcIndex--; fcFlipped = false; renderFlashcard(); }
-}
+});
 
 /* ============================================================
    NOTES
 ============================================================ */
-function getNotes() {
-    try { return JSON.parse(localStorage.getItem('notes') || '[]'); }
-    catch { return []; }
-}
-
 function renderNotes() {
     const list = document.getElementById('notes-list');
     if (!list) return;
-    const q = (document.getElementById('search-catatan')?.value || '').toLowerCase().trim();
-
-    let notes = getNotes();
-    if (q) notes = notes.filter(n =>
-        (n.title || '').toLowerCase().includes(q) || (n.body || '').toLowerCase().includes(q)
+    const search = (document.getElementById('search-catatan')?.value || '').toLowerCase();
+    const notes = store.get(K.notes, []);
+    const filtered = notes.filter(n =>
+        !search || (n.title || '').toLowerCase().includes(search) || (n.body || '').toLowerCase().includes(search)
     );
 
-    if (!notes.length) {
+    if (filtered.length === 0) {
         list.innerHTML = `
             <div class="empty-state">
                 <div class="empty-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                    </svg>
                 </div>
-                <div class="empty-title">${q ? 'Catatan tidak ditemukan' : 'Belum ada catatan'}</div>
-                <div class="empty-desc">${q ? 'Coba kata kunci lain' : 'Tap tombol + di kanan bawah untuk menulis catatan baru'}</div>
-            </div>`;
+                <div class="empty-title">Belum ada catatan</div>
+                <div class="empty-desc">Tekan tombol + atau import materi dari file</div>
+            </div>
+        `;
         return;
     }
 
-    list.innerHTML = notes.map(n => `
-        <div class="note-card reveal">
+    list.innerHTML = filtered.map(n => `
+        <div class="note-card">
             <div class="note-head">
-                <div class="note-title">${escapeHtml(n.title)}</div>
+                <div class="note-title">${escapeHtml(n.title || 'Tanpa Judul')}</div>
                 <div class="note-actions">
-                    <button class="icon-btn" onclick="editNote('${n.id}')" title="Edit">✏️</button>
-                    <button class="icon-btn" onclick="deleteNote('${n.id}')" title="Hapus">🗑️</button>
+                    <button class="icon-btn" onclick="editNote(${n.id})" title="Edit">✏️</button>
+                    <button class="icon-btn" onclick="openDeleteNote(${n.id})" title="Hapus">🗑️</button>
                 </div>
             </div>
-            <div class="note-body">${escapeHtml(n.body)}</div>
-            <div class="note-date">${escapeHtml(n.date || '')}</div>
-        </div>`).join('');
-
-    observeReveals();
+            <div class="note-body">${escapeHtml((n.body || '').slice(0, 500))}${(n.body || '').length > 500 ? '...' : ''}</div>
+            <div class="note-date">${formatDate(n.date)}</div>
+        </div>
+    `).join('');
 }
 
 function openAddNoteModal() {
@@ -2515,50 +1871,53 @@ function openAddNoteModal() {
 }
 
 function editNote(id) {
-    const notes = getNotes();
-    const n = notes.find(x => x.id === id);
-    if (!n) return;
+    const notes = store.get(K.notes, []);
+    const note = notes.find(n => n.id === id);
+    if (!note) return;
     editingNoteId = id;
     document.getElementById('note-modal-title').textContent = 'Edit Catatan';
-    document.getElementById('note-title').value = n.title;
-    document.getElementById('note-body').value = n.body;
+    document.getElementById('note-title').value = note.title || '';
+    document.getElementById('note-body').value = note.body || '';
     openModal('modal-note');
 }
 
 function saveNote() {
     const title = document.getElementById('note-title').value.trim();
     const body = document.getElementById('note-body').value.trim();
-    if (!title) { showToast('Judul catatan wajib diisi', '⚠️'); return; }
+    if (!title && !body) { showToast('Isi judul atau isi catatan', '⚠️'); return; }
 
-    const notes = getNotes();
-    const date = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
-
+    const notes = store.get(K.notes, []);
     if (editingNoteId) {
         const idx = notes.findIndex(n => n.id === editingNoteId);
         if (idx >= 0) {
-            notes[idx] = { ...notes[idx], title, body, date };
+            notes[idx].title = title || 'Tanpa Judul';
+            notes[idx].body = body;
+            notes[idx].date = new Date().toISOString();
         }
         showToast('Catatan diperbarui ✅');
     } else {
-        notes.unshift({ id: 'n' + Date.now() + Math.random().toString(36).slice(2, 7), title, body, date });
-        showToast('Catatan tersimpan ✅');
+        notes.unshift({
+            id: Date.now(),
+            title: title || 'Tanpa Judul',
+            body: body,
+            date: new Date().toISOString()
+        });
+        showToast('Catatan disimpan ✅');
     }
-
-    localStorage.setItem('notes', JSON.stringify(notes));
+    store.set(K.notes, notes);
     editingNoteId = null;
     closeModal('modal-note');
     renderNotes();
 }
 
-function deleteNote(id) {
+function openDeleteNote(id) {
     noteToDeleteId = id;
     openModal('modal-confirm-delete');
 }
 
 function confirmDeleteNote() {
-    if (!noteToDeleteId) return;
-    const notes = getNotes().filter(n => n.id !== noteToDeleteId);
-    localStorage.setItem('notes', JSON.stringify(notes));
+    const notes = store.get(K.notes, []).filter(n => n.id !== noteToDeleteId);
+    store.set(K.notes, notes);
     noteToDeleteId = null;
     closeModal('modal-confirm-delete');
     renderNotes();
@@ -2566,326 +1925,766 @@ function confirmDeleteNote() {
 }
 
 /* ============================================================
-   GLOSARIUM
+   IMPORT MATERI (PDF / DOCX / TXT / MD) → CATATAN
 ============================================================ */
-const GLOSSARY = [
-    ['Fotosintesis', 'Proses tumbuhan hijau membuat makanan dari air (H₂O) dan karbon dioksida (CO₂) dengan bantuan cahaya matahari.'],
-    ['Respirasi', 'Proses pernapasan, yaitu pengambilan oksigen dan pengeluaran karbon dioksida untuk menghasilkan energi.'],
-    ['Transpirasi', 'Penguapan air dari permukaan daun tumbuhan melalui stomata.'],
-    ['Bilangan Bulat', 'Bilangan yang terdiri atas bilangan positif, nol, dan bilangan negatif.'],
-    ['Bilangan Prima', 'Bilangan asli lebih dari 1 yang hanya punya dua faktor: 1 dan dirinya sendiri.'],
-    ['KPK', 'Kelipatan Persekutuan Terkecil — kelipatan terkecil yang sama dari dua bilangan atau lebih.'],
-    ['FPB', 'Faktor Persekutuan Terbesar — faktor terbesar yang sama dari dua bilangan atau lebih.'],
-    ['Aljabar', 'Cabang matematika yang menggunakan huruf/simbol untuk mewakili bilangan.'],
-    ['Persamaan Linear', 'Persamaan yang variabelnya berpangkat satu, contoh: 2x + 3 = 11.'],
-    ['Bangun Datar', 'Bangun dua dimensi seperti persegi, segitiga, lingkaran, trapesium.'],
-    ['Bangun Ruang', 'Bangun tiga dimensi seperti kubus, balok, tabung, kerucut, bola.'],
-    ['Sudut Siku-siku', 'Sudut yang besarnya tepat 90 derajat.'],
-    ['Sudut Lancip', 'Sudut yang besarnya kurang dari 90 derajat.'],
-    ['Sudut Tumpul', 'Sudut yang besarnya lebih dari 90 derajat tetapi kurang dari 180 derajat.'],
-    ['Mean', 'Rata-rata, yaitu jumlah seluruh data dibagi banyaknya data.'],
-    ['Median', 'Nilai tengah setelah data diurutkan dari terkecil ke terbesar.'],
-    ['Modus', 'Nilai data yang paling sering muncul.'],
-    ['Ekosistem', 'Hubungan timbal balik antara makhluk hidup dengan lingkungannya.'],
-    ['Rantai Makanan', 'Urutan perpindahan energi dari produsen ke konsumen hingga pengurai.'],
-    ['Simbiose Mutualisme', 'Hubungan dua makhluk hidup yang saling menguntungkan.'],
-    ['Simbiose Komensalisme', 'Hubungan yang satu untung, yang lain tidak dirugikan.'],
-    ['Simbiose Parasitisme', 'Hubungan yang satu untung, yang lain dirugikan.'],
-    ['Sel', 'Unit terkecil kehidupan pada makhluk hidup.'],
-    ['Jaringan', 'Kumpulan sel yang memiliki fungsi dan bentuk sama.'],
-    ['Organ', 'Kumpulan jaringan yang melakukan fungsi tertentu.'],
-    ['Sistem Organ', 'Kumpulan organ yang bekerja sama menjalankan fungsi tubuh.'],
-    ['Zat', 'Sesuatu yang memiliki massa dan menempati ruang.'],
-    ['Unsur', 'Zat tunggal yang tidak dapat diuraikan lagi secara kimia.'],
-    ['Senyawa', 'Gabungan dua unsur atau lebih secara kimia dengan perbandingan tetap.'],
-    ['Campuran', 'Gabungan dua zat atau lebih tanpa reaksi kimia.'],
-    ['Perubahan Fisika', 'Perubahan zat yang tidak menghasilkan zat baru, contoh: es mencair.'],
-    ['Perubahan Kimia', 'Perubahan zat yang menghasilkan zat baru, contoh: pembakaran kertas.'],
-    ['Gaya', 'Dorongan atau tarikan yang dapat mengubah gerak atau bentuk benda.'],
-    ['Inersia', 'Kecenderungan benda untuk mempertahankan keadaannya (Hukum I Newton).'],
-    ['Energi Kinetik', 'Energi yang dimiliki benda karena geraknya.'],
-    ['Energi Potensial', 'Energi yang tersimpan pada benda karena posisi atau ketinggiannya.'],
-    ['Kalor', 'Energi yang berpindah dari benda bersuhu tinggi ke suhu rendah.'],
-    ['Konduksi', 'Perpindahan kalor melalui zat tanpa perpindahan partikel zat.'],
-    ['Konveksi', 'Perpindahan kalor disertai perpindahan partikel zat (aliran).'],
-    ['Radiasi', 'Perpindahan kalor tanpa memerlukan medium.'],
-    ['Tekanan', 'Gaya yang bekerja pada satu satuan luas (P = F/A).'],
-    ['Hukum Archimedes', 'Benda yang dicelupkan ke dalam fluida mendapat gaya apung sebesar berat fluida yang dipindahkan.'],
-    ['Teks Deskripsi', 'Teks yang menggambarkan objek dengan detail seolah pembaca melihatnya langsung.'],
-    ['Teks Narasi', 'Teks yang menceritakan rangkaian peristiwa secara kronologis.'],
-    ['Teks Eksposisi', 'Teks yang memaparkan informasi disertai fakta dan opini.'],
-    ['Teks Prosedur', 'Teks yang berisi langkah-langkah untuk membuat atau melakukan sesuatu.'],
-    ['Ide Pokok', 'Gagasan utama yang menjadi inti sebuah paragraf.'],
-    ['Kalimat Efektif', 'Kalimat yang singkat, jelas, padat, dan mudah dipahami.'],
-    ['Sinonim', 'Persamaan kata.'],
-    ['Antonim', 'Lawan kata.'],
-    ['Majalah', 'Kumpulan berita dan artikel yang diterbitkan secara berkala.'],
-    ['Subject', 'Subjek — pelaku dalam kalimat bahasa Inggris.'],
-    ['Verb', 'Kata kerja.'],
-    ['Adjective', 'Kata sifat.'],
-    ['Noun', 'Kata benda.'],
-    ['Adverb', 'Kata keterangan.']
-];
+async function handleMateriUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
 
-function searchGlosarium() {
-    const input = document.getElementById('search-glosarium');
-    const resultsEl = document.getElementById('glosarium-results');
-    const emptyEl = document.getElementById('glosarium-empty');
-    const q = (input?.value || '').toLowerCase().trim();
+    const status = document.getElementById('materi-upload-status');
+    const maxSize = 10 * 1024 * 1024;
 
-    if (!q) {
-        resultsEl.innerHTML = '';
-        emptyEl.classList.remove('hidden');
+    if (file.size > maxSize) {
+        showToast('File terlalu besar (maks 10MB)', '⚠️');
+        event.target.value = '';
         return;
     }
 
-    const results = GLOSSARY.filter(([term, def]) =>
-        term.toLowerCase().includes(q) || def.toLowerCase().includes(q)
-    );
-
-    if (!results.length) {
-        emptyEl.classList.add('hidden');
-        resultsEl.innerHTML = `
-            <div class="empty-state" style="height:auto; padding:30px 20px;">
-                <div class="empty-title">Kata tidak ditemukan</div>
-                <div class="empty-desc">Coba kata kunci lain, misalnya "fotosintesis" atau "aljabar"</div>
-            </div>`;
+    const ext = file.name.split('.').pop().toLowerCase();
+    if (!['pdf', 'docx', 'txt', 'md'].includes(ext)) {
+        showToast('Format tidak didukung. Gunakan PDF, DOCX, TXT, atau MD', '❌');
+        event.target.value = '';
         return;
     }
 
-    emptyEl.classList.add('hidden');
-    resultsEl.innerHTML = results.map(([term, def]) => `
-        <div class="gloss-item">
-            <div class="gloss-term">${escapeHtml(term)}</div>
-            <div class="gloss-def">${escapeHtml(def)}</div>
-        </div>`).join('');
+    status.innerHTML = `<div class="info-box">
+        <div class="info-title">⏳ Memproses file...</div>
+        <div class="info-desc">${escapeHtml(file.name)} (${(file.size / 1024).toFixed(1)} KB)</div>
+    </div>`;
+
+    try {
+        let text = '';
+        if (ext === 'pdf')       text = await extractPdfText(file);
+        else if (ext === 'docx') text = await extractDocxText(file);
+        else                     text = await readTextFile(file);
+
+        if (!text || !text.trim()) throw new Error('Tidak ada teks yang bisa diekstrak');
+
+        text = text.replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+
+        const notes = store.get(K.notes, []);
+        notes.unshift({
+            id: Date.now(),
+            title: file.name.replace(/\.[^.]+$/, ''),
+            body: text,
+            date: new Date().toISOString()
+        });
+        store.set(K.notes, notes);
+        renderNotes();
+
+        status.innerHTML = `<div class="info-box" style="border-color:var(--success); background:var(--success-bg);">
+            <div class="info-title" style="color:var(--success-text);">✓ Berhasil diimport</div>
+            <div class="info-desc">${escapeHtml(file.name)} sudah masuk ke daftar Catatan</div>
+        </div>`;
+        showToast('Materi berhasil diimport 📚', '✅');
+        setTimeout(() => { status.innerHTML = ''; }, 3500);
+    } catch (err) {
+        status.innerHTML = `<div class="info-box" style="border-color:var(--danger); background:var(--danger-bg);">
+            <div class="info-title" style="color:var(--danger-text);">✕ Gagal import</div>
+            <div class="info-desc">${escapeHtml(err.message)}</div>
+        </div>`;
+        showToast('Gagal: ' + err.message, '❌');
+    }
+    event.target.value = '';
+}
+
+function extractPdfText(file) {
+    return new Promise(async (resolve, reject) => {
+        try {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            let fullText = '';
+            for (let i = 1; i <= pdf.numPages; i++) {
+                const page = await pdf.getPage(i);
+                const content = await page.getTextContent();
+                fullText += content.items.map(item => item.str).join(' ') + '\n\n';
+            }
+            resolve(fullText);
+        } catch (err) {
+            reject(new Error('PDF tidak bisa dibaca (mungkin terproteksi)'));
+        }
+    });
+}
+
+async function extractDocxText(file) {
+    const arrayBuffer = await file.arrayBuffer();
+    const result = await mammoth.extractRawText({ arrayBuffer });
+    return result.value || '';
+}
+
+function readTextFile(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.onerror = () => reject(new Error('Gagal membaca file'));
+        reader.readAsText(file);
+    });
 }
 
 /* ============================================================
-   KALKULATOR
+   GLOSARIUM
 ============================================================ */
+const GLOSSARY = [
+    { term: 'Fotosintesis', def: 'Proses tumbuhan membuat makanan dengan bantuan cahaya matahari, air, dan karbon dioksida.' },
+    { term: 'Ekologi', def: 'Ilmu yang mempelajari hubungan makhluk hidup dengan lingkungannya.' },
+    { term: 'Simetri Lipat', def: 'Sumbu yang membagi bangun datar menjadi dua bagian sama besar dan saling menutupi.' },
+    { term: 'Aljabar', def: 'Cabang matematika yang menggunakan huruf untuk mewakili bilangan.' },
+    { term: 'Fosil', def: 'Sisa atau jejak makhluk hidup yang membatu.' },
+    { term: 'Gravitasi', def: 'Gaya tarik bumi yang membuat benda jatuh ke bawah.' },
+    { term: 'Sel', def: 'Unit terkecil penyusun makhluk hidup.' },
+    { term: 'Ekosistem', def: 'Kesatuan makhluk hidup dengan lingkungannya.' },
+    { term: 'Persamaan Linear', def: 'Persamaan yang pangkat tertinggi variabelnya satu.' },
+    { term: 'Sistem Pernapasan', def: 'Sistem organ yang berfungsi menghirup oksigen dan mengeluarkan karbon dioksida.' }
+];
+
+function searchGlosarium() {
+    const q = (document.getElementById('search-glosarium')?.value || '').toLowerCase().trim();
+    const results = document.getElementById('glosarium-results');
+    const empty = document.getElementById('glosarium-empty');
+    if (!q) {
+        empty.classList.remove('hidden');
+        results.innerHTML = '';
+        return;
+    }
+    empty.classList.add('hidden');
+    const matches = GLOSSARY.filter(g =>
+        g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q)
+    );
+    if (matches.length === 0) {
+        results.innerHTML = `<div class="empty-state" style="height: auto; padding: 24px;">
+            <div class="empty-title">Tidak ditemukan</div>
+            <div class="empty-desc">Coba kata kunci lain</div>
+        </div>`;
+        return;
+    }
+    results.innerHTML = matches.map(g => `
+        <div class="gloss-item">
+            <div class="gloss-term">${escapeHtml(g.term)}</div>
+            <div class="gloss-def">${escapeHtml(g.def)}</div>
+        </div>
+    `).join('');
+}
+
+/* ============================================================
+   CALCULATOR
+============================================================ */
+let calcExpression = '';
+
 function openStandardCalc() {
     document.getElementById('calc-menu').classList.add('hidden');
     document.getElementById('calc-standard').classList.remove('hidden');
+    calcExpression = '';
     document.getElementById('calc-screen').textContent = '0';
 }
+
 function closeStandardCalc() {
     document.getElementById('calc-menu').classList.remove('hidden');
     document.getElementById('calc-standard').classList.add('hidden');
 }
 
-let calcExpression = '';
-
-function calcInput(v) {
+function calcInput(val) {
     const screen = document.getElementById('calc-screen');
-    if (!screen) return;
-
-    if (v === 'C') { calcExpression = ''; screen.textContent = '0'; return; }
-
-    if (v === 'DEL') {
+    if (val === 'C') {
+        calcExpression = '';
+        screen.textContent = '0';
+        return;
+    }
+    if (val === 'DEL') {
         calcExpression = calcExpression.slice(0, -1);
         screen.textContent = calcExpression || '0';
         return;
     }
-
-    if (v === '=') {
-        if (!calcExpression) return;
+    if (val === '=') {
         try {
-            const expr = calcExpression.replace(/×/g, '*').replace(/÷/g, '/').replace(/%/g, '/100');
+            let expr = calcExpression.replace(/×/g, '*').replace(/÷/g, '/');
             const result = Function('"use strict"; return (' + expr + ')')();
-            if (!isFinite(result)) { screen.textContent = 'Error'; calcExpression = ''; return; }
-            const rounded = Math.round(result * 1e10) / 1e10;
-            screen.textContent = String(rounded);
-            calcExpression = String(rounded);
-        } catch (e) {
+            screen.textContent = String(result);
+            calcExpression = String(result);
+        } catch {
             screen.textContent = 'Error';
             calcExpression = '';
         }
         return;
     }
-
-    if (calcExpression === '' && /[\+\*\/]/.test(v)) return;
-    if (calcExpression === '' && v === '.') { calcExpression = '0.'; screen.textContent = calcExpression; return; }
-
-    const display = v === '*' ? '×' : v === '/' ? '÷' : v;
-    calcExpression += display;
-    screen.textContent = calcExpression;
+    calcExpression += val;
+    screen.textContent = calcExpression || '0';
 }
 
 /* ============================================================
-   PENGHITUNG WAKTU
+   TIMER
 ============================================================ */
-let timerInterval = null;
-let timerRemaining = 0;
-let timerRunning = false;
-
-function getTimerInputs() {
-    const h = parseInt(document.getElementById('timer-h').value) || 0;
-    const m = parseInt(document.getElementById('timer-m').value) || 0;
-    const s = parseInt(document.getElementById('timer-s').value) || 0;
-    return Math.max(0, h * 3600 + m * 60 + s);
-}
-
-function formatTime(secs) {
-    const h = String(Math.floor(secs / 3600)).padStart(2, '0');
-    const m = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
-    const s = String(secs % 60).padStart(2, '0');
-    return `${h}:${m}:${s}`;
-}
-
 function updateTimerDisplay() {
-    const el = document.getElementById('timer-display');
-    if (el) el.textContent = formatTime(timerRemaining);
+    const h = Math.floor(timerRemaining / 3600);
+    const m = Math.floor((timerRemaining % 3600) / 60);
+    const s = timerRemaining % 60;
+    document.getElementById('timer-display').textContent =
+        `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
 function toggleTimer() {
-    const btn = document.getElementById('btn-start-timer');
-    if (!timerRunning) {
-        if (timerRemaining <= 0) timerRemaining = getTimerInputs();
-        if (timerRemaining <= 0) { showToast('Atur waktu terlebih dahulu ⏱️', '⚠️'); return; }
+    if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('btn-start-timer').textContent = '▶ Lanjutkan';
+    } else {
+        if (timerRemaining === 0) {
+            const h = parseInt(document.getElementById('timer-h').value) || 0;
+            const m = parseInt(document.getElementById('timer-m').value) || 0;
+            const s = parseInt(document.getElementById('timer-s').value) || 0;
+            timerRemaining = h * 3600 + m * 60 + s;
+            if (timerRemaining === 0) { showToast('Atur waktu dulu', '⏱️'); return; }
+        }
         timerRunning = true;
-        btn.textContent = '⏸ Jeda';
+        document.getElementById('btn-start-timer').textContent = '⏸ Pause';
         timerInterval = setInterval(() => {
             timerRemaining--;
             updateTimerDisplay();
             if (timerRemaining <= 0) {
                 clearInterval(timerInterval);
-                timerInterval = null;
                 timerRunning = false;
-                btn.textContent = '▶ Mulai';
-                timerRemaining = 0;
-                updateTimerDisplay();
+                document.getElementById('btn-start-timer').textContent = '▶ Mulai';
                 showToast('Waktu habis! ⏰', '🔔');
-                confetti({ particleCount: 80, spread: 80, origin: { y: 0.6 } });
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+                }
             }
         }, 1000);
-    } else {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        timerRunning = false;
-        btn.textContent = '▶ Lanjutkan';
     }
 }
 
 function resetTimer() {
     clearInterval(timerInterval);
-    timerInterval = null;
     timerRunning = false;
     timerRemaining = 0;
-    const btn = document.getElementById('btn-start-timer');
-    if (btn) btn.textContent = '▶ Mulai';
-    document.getElementById('timer-h').value = 0;
-    document.getElementById('timer-m').value = 0;
-    document.getElementById('timer-s').value = 0;
+    document.getElementById('btn-start-timer').textContent = '▶ Mulai';
     updateTimerDisplay();
 }
 
 /* ============================================================
-   PENGACAK ANGKA
+   RANDOM
 ============================================================ */
-let usedRandom = new Set();
-
 function rollRandom() {
-    const min = parseInt(document.getElementById('rand-min').value);
-    const max = parseInt(document.getElementById('rand-max').value);
+    const min = parseInt(document.getElementById('rand-min').value) || 0;
+    const max = parseInt(document.getElementById('rand-max').value) || 10;
     const noDup = document.getElementById('rand-no-dup').checked;
-
-    if (isNaN(min) || isNaN(max)) { showToast('Isi minimum & maksimum dulu', '⚠️'); return; }
-    if (max < min) { showToast('Maksimum harus lebih besar dari minimum', '⚠️'); return; }
-    if (max - min > 100000) { showToast('Range terlalu besar', '⚠️'); return; }
-
     const resultEl = document.getElementById('rand-result');
 
-    let val;
+    if (min > max) { showToast('Min harus lebih kecil dari Max', '⚠️'); return; }
+
+    let num;
     if (noDup) {
         const total = max - min + 1;
-        if (usedRandom.size >= total) usedRandom.clear();
-        let tries = 0;
+        if (randomUsedSet.size >= total) {
+            randomUsedSet.clear();
+            showToast('Semua angka sudah keluar, reset! 🔄');
+        }
+        let attempts = 0;
         do {
-            val = Math.floor(Math.random() * (max - min + 1)) + min;
-            tries++;
-        } while (usedRandom.has(val) && tries < 5000);
-        usedRandom.add(val);
+            num = Math.floor(Math.random() * (max - min + 1)) + min;
+            attempts++;
+        } while (randomUsedSet.has(num) && attempts < 1000);
+        randomUsedSet.add(num);
     } else {
-        val = Math.floor(Math.random() * (max - min + 1)) + min;
+        num = Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
-    resultEl.style.transform = 'scale(.8)';
-    resultEl.style.opacity = '0.4';
-    resultEl.textContent = val;
-
-    setTimeout(() => {
-        resultEl.style.transition = 'transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s';
-        resultEl.style.transform = 'scale(1)';
-        resultEl.style.opacity = '1';
-    }, 40);
+    resultEl.textContent = num;
+    resultEl.style.animation = 'none';
+    setTimeout(() => resultEl.style.animation = 'popIn .4s ease', 10);
 }
 
 /* ============================================================
-   HISTORY
+   EXAM SYSTEM
 ============================================================ */
-function getHistory() {
-    try { return JSON.parse(localStorage.getItem('exam_history') || '[]'); }
-    catch { return []; }
+function openAIPromptModal() { openModal('modal-ai'); }
+
+function copyPrompt() {
+    const text = document.getElementById('ai-prompt-text').value;
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => showToast('Prompt disalin ✅'));
+    } else {
+        const ta = document.getElementById('ai-prompt-text');
+        ta.select();
+        document.execCommand('copy');
+        showToast('Prompt disalin ✅');
+    }
+}
+
+function openManualPasteModal() {
+    document.getElementById('manual-text').value = '';
+    openModal('modal-manual');
+}
+
+function processManualText() {
+    const text = document.getElementById('manual-text').value;
+    const questions = parseQuestions(text);
+    if (questions.length === 0) {
+        showToast('Tidak ada soal terdeteksi. Cek format.', '⚠️');
+        return;
+    }
+    closeModal('modal-manual');
+    startExam(questions);
+}
+
+async function handleFileUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const status = document.getElementById('upload-status');
+
+    if (file.size > 5 * 1024 * 1024) {
+        showToast('File terlalu besar (maks 5MB)', '⚠️');
+        event.target.value = '';
+        return;
+    }
+
+    status.innerHTML = `<div class="info-box"><div class="info-title">⏳ Memproses...</div><div class="info-desc">${escapeHtml(file.name)}</div></div>`;
+
+    try {
+        let text = '';
+        if (file.name.toLowerCase().endsWith('.pdf')) {
+            text = await extractPdfText(file);
+        } else {
+            text = await extractDocxText(file);
+        }
+
+        const questions = parseQuestions(text);
+        if (questions.length === 0) throw new Error('Tidak ada soal terdeteksi');
+
+        status.innerHTML = `<div class="info-box" style="border-color:var(--success); background:var(--success-bg);">
+            <div class="info-title" style="color:var(--success-text);">✓ ${questions.length} soal ditemukan</div>
+            <div class="info-desc">Memulai ujian...</div>
+        </div>`;
+
+        setTimeout(() => {
+            status.innerHTML = '';
+            startExam(questions);
+        }, 600);
+    } catch (err) {
+        status.innerHTML = `<div class="info-box" style="border-color:var(--danger); background:var(--danger-bg);">
+            <div class="info-title" style="color:var(--danger-text);">✕ Gagal</div>
+            <div class="info-desc">${escapeHtml(err.message)}</div>
+        </div>`;
+        showToast('Gagal: ' + err.message, '❌');
+    }
+    event.target.value = '';
+}
+
+function parseQuestions(text) {
+    text = String(text).replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+    if (!text) return [];
+
+    const lines = text.split('\n');
+    const questions = [];
+    let current = null;
+
+    for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+
+        const qMatch = line.match(/^(\d+)[\.\)]\s+(.+)$/);
+        if (qMatch) {
+            if (current && current.options.length >= 2 && current.question) {
+                finalizeQuestion(current);
+                questions.push(current);
+            }
+            current = { question: qMatch[2].trim(), options: [], correctLetter: null, explanation: '', trick: '' };
+            continue;
+        }
+        if (!current) continue;
+
+        const optMatch = line.match(/^([A-Da-d])[\.\)]\s+(.+)$/);
+        if (optMatch) {
+            current.options.push({ letter: optMatch[1].toUpperCase(), text: optMatch[2].trim(), correct: false });
+            continue;
+        }
+
+        if (/^jawaban\s*[:\-]/i.test(line)) {
+            const m = line.match(/^jawaban\s*[:\-]\s*([A-Da-d])/i);
+            if (m) current.correctLetter = m[1].toUpperCase();
+            continue;
+        }
+        if (/^penjelasan\s*[:\-]/i.test(line)) {
+            current.explanation = line.replace(/^penjelasan\s*[:\-]\s*/i, '').trim();
+            continue;
+        }
+        if (/^trik\s*[:\-]/i.test(line)) {
+            current.trick = line.replace(/^trik\s*[:\-]\s*/i, '').trim();
+            continue;
+        }
+
+        if (current.explanation) current.explanation += ' ' + line;
+        else if (current.trick) current.trick += ' ' + line;
+        else if (current.options.length === 0) current.question += ' ' + line;
+    }
+
+    if (current && current.options.length >= 2 && current.question) {
+        finalizeQuestion(current);
+        questions.push(current);
+    }
+    return questions;
+}
+
+function finalizeQuestion(q) {
+    if (!q.correctLetter) q.correctLetter = 'A';
+    q.options.forEach(o => o.correct = (o.letter === q.correctLetter));
+    q.options = shuffle(q.options.slice());
+}
+
+function startExam(questions) {
+    examQuestions = questions;
+    currentExamIndex = 0;
+    userAnswers = {};
+    isExamActive = true;
+    examStartTime = Date.now();
+    saveExamProgress();
+    document.body.classList.add('exam-mode');
+    switchPage('ujian');
+    renderQuestion();
+    startExamTimer();
+}
+
+function startExamTimer() {
+    clearInterval(examTimerInterval);
+    examTimerInterval = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
+        const m = Math.floor(elapsed / 60);
+        const s = elapsed % 60;
+        document.getElementById('exam-timer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }, 1000);
+}
+
+function saveExamProgress() {
+    if (!isExamActive) return;
+    store.set(K.examProgress, {
+        questions: examQuestions,
+        currentIndex: currentExamIndex,
+        answers: userAnswers,
+        startTime: examStartTime
+    });
+}
+
+function loadExamProgress() { return store.get(K.examProgress, null); }
+
+function renderResumeContainer() {
+    const container = document.getElementById('resume-container');
+    if (!container) return;
+    const progress = loadExamProgress();
+    if (progress && progress.questions && progress.questions.length > 0) {
+        container.innerHTML = `<div class="card reveal" onclick="resumeExam()" style="border-color:var(--primary); background:var(--primary-light);">
+            <div class="card-icon icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <div class="card-text">
+                <h4>Lanjutkan Ujian</h4>
+                <p>Soal ${progress.currentIndex + 1} dari ${progress.questions.length}</p>
+            </div>
+        </div>`;
+    } else {
+        container.innerHTML = '';
+    }
+}
+
+function resumeExam() {
+    const progress = loadExamProgress();
+    if (!progress) return;
+    examQuestions = progress.questions;
+    currentExamIndex = progress.currentIndex;
+    userAnswers = progress.answers || {};
+    examStartTime = progress.startTime || Date.now();
+    isExamActive = true;
+    document.body.classList.add('exam-mode');
+    switchPage('ujian');
+    renderQuestion();
+    startExamTimer();
+}
+
+function renderQuestion() {
+    const q = examQuestions[currentExamIndex];
+    if (!q) return;
+    document.getElementById('exam-title-display').textContent = `Soal ${currentExamIndex + 1} dari ${examQuestions.length}`;
+    const content = document.getElementById('exam-content');
+    const answered = userAnswers[currentExamIndex];
+
+    content.innerHTML = `
+        <div class="question-box">
+            <div class="question-text">${formatMathText(q.question)}</div>
+        </div>
+        <div id="options-container">
+            ${q.options.map((opt, i) => {
+                const letter = String.fromCharCode(65 + i);
+                let cls = 'option-item';
+                if (answered !== undefined && answered !== null) {
+                    cls += ' disabled';
+                    if (opt.correct) cls += ' correct';
+                    else if (answered === i && !opt.correct) cls += ' wrong';
+                    else if (answered !== i && !opt.correct) cls += ' dimmed';
+                }
+                return `<div class="${cls}" data-idx="${i}" onclick="selectOption(${i})">
+                    <div class="option-letter">${letter}</div>
+                    <div class="option-text">${formatMathText(opt.text)}</div>
+                </div>`;
+            }).join('')}
+        </div>
+        <div class="feedback-box ${answered !== undefined && answered !== null ? 'show' : ''} ${answered !== undefined && q.options[answered]?.correct ? 'correct' : 'wrong'}" id="feedback-box">
+            ${answered !== undefined && answered !== null ? `
+                <div class="feedback-title">${q.options[answered]?.correct ? '✓ Benar!' : '✕ Salah'}</div>
+                ${q.explanation ? `<div class="info-box"><div class="info-title">📝 Penjelasan</div><div class="info-desc">${formatMathText(q.explanation)}</div></div>` : ''}
+                ${q.trick ? `<div class="info-box"><div class="info-title">💡 Trik</div><div class="info-desc">${formatMathText(q.trick)}</div></div>` : ''}
+            ` : ''}
+        </div>
+        <div class="exam-nav">
+            <button class="btn-secondary" onclick="prevQuestion()" ${currentExamIndex === 0 ? 'disabled' : ''}>← Sebelumnya</button>
+            ${currentExamIndex < examQuestions.length - 1
+                ? `<button class="btn-primary" onclick="nextQuestion()">Selanjutnya →</button>`
+                : `<button class="btn-primary" onclick="submitExam()">Selesai ✓</button>`
+            }
+        </div>
+    `;
+    initCardEffects(content);
+}
+
+function selectOption(idx) {
+    if (userAnswers[currentExamIndex] !== undefined) return;
+    userAnswers[currentExamIndex] = idx;
+    saveExamProgress();
+    renderQuestion();
+}
+
+function nextQuestion() {
+    if (currentExamIndex < examQuestions.length - 1) {
+        currentExamIndex++;
+        saveExamProgress();
+        renderQuestion();
+        window.scrollTo(0, 0);
+    }
+}
+
+function prevQuestion() {
+    if (currentExamIndex > 0) {
+        currentExamIndex--;
+        saveExamProgress();
+        renderQuestion();
+        window.scrollTo(0, 0);
+    }
+}
+
+function confirmExitExam() { openModal('modal-exit'); }
+
+function exitExam() {
+    closeModal('modal-exit');
+    document.body.classList.remove('exam-mode');
+    clearInterval(examTimerInterval);
+    isExamActive = false;
+    switchPage('penilaian');
+}
+
+function submitExam() {
+    clearInterval(examTimerInterval);
+    document.body.classList.remove('exam-mode');
+    isExamActive = false;
+
+    let benar = 0, salah = 0;
+    examQuestions.forEach((q, i) => {
+        if (userAnswers[i] !== undefined && q.options[userAnswers[i]]?.correct) benar++;
+        else salah++;
+    });
+
+    const total = examQuestions.length;
+    const score = Math.round((benar / total) * 100);
+    let predikat = 'E';
+    if (score >= 90) predikat = 'A';
+    else if (score >= 80) predikat = 'B';
+    else if (score >= 70) predikat = 'C';
+    else if (score >= 60) predikat = 'D';
+
+    const history = store.get(K.history, []);
+    history.unshift({ date: new Date().toISOString(), score, benar, salah, total });
+    store.set(K.history, history.slice(0, 50));
+    localStorage.removeItem(K.examProgress);
+
+    document.getElementById('result-score').textContent = score;
+    document.getElementById('res-benar').textContent = benar;
+    document.getElementById('res-salah').textContent = salah;
+    document.getElementById('res-predikat').textContent = predikat;
+    openModal('modal-result');
+
+    if (score >= 70 && typeof confetti === 'function') {
+        confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+    }
 }
 
 function showHistory() {
     const list = document.getElementById('history-list');
-    const hist = getHistory();
-
-    if (!hist.length) {
-        list.innerHTML = `<div style="text-align:center; padding:30px 10px; color:var(--text-muted); font-size:13px;">Belum ada riwayat ujian.<br>Yuk mulai ujian pertamamu! 🚀</div>`;
+    const history = store.get(K.history, []);
+    if (history.length === 0) {
+        list.innerHTML = '<div style="text-align:center; padding: 20px; color: var(--text-muted); font-size: 13px;">Belum ada riwayat</div>';
     } else {
-        list.innerHTML = hist.map(h => `
+        list.innerHTML = history.map(h => `
             <div class="history-item">
-                <div>
-                    <div style="font-weight:700; font-size:13px; color:var(--text-main);">${h.correct}/${h.total} Benar</div>
-                    <div class="history-date">${escapeHtml(h.date)}</div>
-                </div>
+                <div class="history-date">${formatDate(h.date)}</div>
                 <div class="history-score">${h.score}</div>
-            </div>`).join('');
+            </div>
+        `).join('');
     }
-
     openModal('modal-history');
+}
+
+/* ============================================================
+   FLASHCARD
+============================================================ */
+function startFlashcards() {
+    closeModal('modal-result');
+    flashcards = examQuestions.slice();
+    flashcardIndex = 0;
+    flashcardFlipped = false;
+    openModal('modal-flashcard');
+    renderFlashcard();
+}
+
+function renderFlashcard() {
+    const container = document.getElementById('flashcard-content');
+    const q = flashcards[flashcardIndex];
+    if (!q) return;
+
+    if (!flashcardFlipped) {
+        container.innerHTML = `
+            <div class="fc-label">Soal ${flashcardIndex + 1} / ${flashcards.length}</div>
+            <div class="fc-text">${formatMathText(q.question)}</div>
+            <div style="margin-top:14px; font-size:11px; opacity:.6;">Tap untuk lihat jawaban</div>
+        `;
+    } else {
+        const correctOpt = q.options.find(o => o.correct);
+        container.innerHTML = `
+            <div class="fc-label">Jawaban</div>
+            <div class="fc-text">${formatMathText(correctOpt?.text || '')}</div>
+            ${q.explanation ? `<div style="margin-top:14px; font-size:12px; line-height:1.5;">📝 ${formatMathText(q.explanation)}</div>` : ''}
+            ${q.trick ? `<div style="margin-top:10px; font-size:12px; line-height:1.5;">💡 ${formatMathText(q.trick)}</div>` : ''}
+        `;
+    }
+}
+
+function flipFlashcard() {
+    flashcardFlipped = !flashcardFlipped;
+    renderFlashcard();
+}
+
+function nextFlashcard() {
+    if (flashcardIndex < flashcards.length - 1) {
+        flashcardIndex++;
+        flashcardFlipped = false;
+        renderFlashcard();
+    } else {
+        showToast('Sudah di kartu terakhir', '📇');
+    }
+}
+
+function prevFlashcard() {
+    if (flashcardIndex > 0) {
+        flashcardIndex--;
+        flashcardFlipped = false;
+        renderFlashcard();
+    }
+}
+
+/* ============================================================
+   CLEAR DATA
+============================================================ */
+function askClearData(type) {
+    pendingClearType = type;
+    document.getElementById('confirm-action-title').textContent =
+        type === 'history' ? 'Hapus Riwayat Ujian?' : 'Hapus Semua Catatan?';
+    document.getElementById('confirm-action-desc').textContent =
+        type === 'history' ? 'Semua riwayat ujian akan dihapus permanen.' : 'Semua catatan akan dihapus permanen.';
+    openModal('modal-confirm-action');
+}
+
+function executeClearData() {
+    if (pendingClearType === 'history') {
+        store.set(K.history, []);
+        showToast('Riwayat ujian dihapus 🗑️');
+    } else if (pendingClearType === 'notes') {
+        store.set(K.notes, []);
+        renderNotes();
+        showToast('Semua catatan dihapus 🗑️');
+    }
+    pendingClearType = null;
+    closeModal('modal-confirm-action');
+}
+
+/* ============================================================
+   PC RAIL
+============================================================ */
+function togglePcRail() {
+    document.body.classList.toggle('pc-rail-collapsed');
+    const collapsed = document.body.classList.contains('pc-rail-collapsed');
+    store.set(K.pcRail, collapsed);
+    document.getElementById('pc-collapse-btn').textContent = collapsed ? '›' : '‹';
+}
+
+/* ============================================================
+   TUTORIAL PENILAIAN
+============================================================ */
+function openPenilaianTutorial() {
+    openModal('modal-tutorial-penilaian');
+}
+
+/* ============================================================
+   SCROLL EFFECTS
+============================================================ */
+function initScrollEffects() {
+    window.addEventListener('scroll', () => {
+        const headers = document.querySelectorAll('.header');
+        const topbar = document.getElementById('pc-topbar');
+        const isScrolled = window.scrollY > 30;
+        headers.forEach(h => h.classList.toggle('scrolled', isScrolled));
+        if (topbar) topbar.classList.toggle('scrolled', isScrolled);
+    });
+}
+
+function initReveal() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+function initDateDisplay() {
+    const el = document.getElementById('date-display');
+    if (el) {
+        const d = new Date();
+        const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+        const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+        el.textContent = `${days[d.getDay()]}, ${String(d.getDate()).padStart(2,'0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
 }
 
 /* ============================================================
    INIT
 ============================================================ */
 function initApp() {
-    updateDate();
-    applyProfileToUI();
-    updateThemeButtons(localStorage.getItem('app_theme') || 'auto');
-
+    updateThemeButtons();
+    if (store.get(K.pcRail, false)) {
+        document.body.classList.add('pc-rail-collapsed');
+        document.getElementById('pc-collapse-btn').textContent = '›';
+    }
+    loadProfileDisplay();
+    initDateDisplay();
     initCardEffects();
     initMagnetic();
-    observeReveals();
-
+    initScrollEffects();
+    initReveal();
     renderNotes();
-    renderResumeCard();
-    resetTimer();
+    renderResumeContainer();
     updateTimerDisplay();
-
-    // Sync rail
-    document.querySelectorAll('.pc-rail-item').forEach(n => {
-        n.classList.toggle('active', n.dataset.page === 'beranda');
-    });
-
-    // Force reveal fallback
-    setTimeout(() => {
-        document.querySelectorAll('.reveal:not(.in)').forEach(el => {
-            const r = el.getBoundingClientRect();
-            if (r.top < window.innerHeight) el.classList.add('in');
-        });
-    }, 900);
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
-
-// Jika script dimuat setelah DOM siap
-if (document.readyState !== 'loading') {
-    initApp();
-}
 </script>
 </body>
 </html>
