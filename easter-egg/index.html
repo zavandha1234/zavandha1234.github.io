@@ -81,7 +81,7 @@
     /* ============================================================
        KONFIGURASI
        ============================================================ */
-    var VIDEO_ID     = 'zebErOjkeEk';   // <-- link LAMA
+    var VIDEO_ID     = 'zebErOjkeEk';   // link LAMA
     var TARGET_SCORE = 1;
 
     // 2:03:24 -> 2:03:38
@@ -109,6 +109,9 @@
     const PIPE_SPEED = 2;
     const PIPE_EVERY = 95;
     const PIPE_WIDTH = 54;
+
+    // Jarak aman agar pipa baru tidak menumpuk pipa lama
+    const SPAWN_CLEARANCE = PIPE_WIDTH + 46;
 
     let bird, pipes, frame, score, best = 0, state = 'ready';
 
@@ -190,8 +193,20 @@
       bird.y += bird.speed;
 
       if (frame % PIPE_EVERY === 1) {
-        const top = 50 + Math.random() * Math.max(1, GROUND - GAP - 100);
-        pipes.push({ x: W, top, passed: false });
+        // FIX: jangan spawn kalau sudah ada pipa dekat W
+        // (mencegah pipa dobel saat W berubah karena resize / fullscreen / landscape)
+        let canSpawn = true;
+        for (let i = 0; i < pipes.length; i++) {
+          if (Math.abs(pipes[i].x - W) < SPAWN_CLEARANCE) {
+            canSpawn = false;
+            break;
+          }
+        }
+
+        if (canSpawn && W > PIPE_WIDTH + 20) {
+          const top = 50 + Math.random() * Math.max(1, GROUND - GAP - 100);
+          pipes.push({ x: W, top, passed: false });
+        }
       }
 
       for (const pipe of pipes) {
