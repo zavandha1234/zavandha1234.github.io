@@ -81,12 +81,16 @@
     /* ============================================================
        KONFIGURASI
        ============================================================ */
-    var VIDEO_ID     = 'ipsQlLXI_xg';
+    var VIDEO_ID     = 'ipsQlLXI_xg';   // link kedua (video panjang)
     var TARGET_SCORE = 1;
 
-    // 2:03:23 -> 2:03:38
-    var SEG_START = 2 * 3600 + 3 * 60 + 23; // 7403 detik
+    // 2:03:24 -> 2:03:38
+    var SEG_START = 2 * 3600 + 3 * 60 + 24; // 7404 detik
     var SEG_END   = 2 * 3600 + 3 * 60 + 38; // 7418 detik
+
+    var SEEK_COOLDOWN      = 1000; // jeda min antar seek paksa (ms)
+    var STALE_GRACE        = 2500; // tunggu buffering sebelum re-seek (ms)
+    var END_TOLERANCE      = 0.15; // detik sebelum SEG_END
 
     var canvas = document.getElementById('game');
     var ctx    = canvas.getContext('2d');
@@ -294,22 +298,27 @@
       sendCommand('unloadModule', ['captions']);
     }
 
-    function seekToSegmentStart(force) {
+    /* Seek paksa ke SEG_START dengan cooldown — anti restart beruntun */
+    function forceSeekStart() {
       const now = performance.now();
-      if (!force && now - lastSeekAt < 800) return;
+      if (now - lastSeekAt < SEEK_COOLDOWN) return;
       lastSeekAt = now;
       sendCommand('seekTo', [SEG_START, true]);
     }
 
-    /* ---- Loop segmen 2:03:23 – 2:03:38 ---- */
+    function ensureSoundAndPlay() {
+      sendCommand('unMute', []);
+      sendCommand('setVolume', [100]);
+      disableCC();
+      sendCommand('playVideo', []);
+    }
+
+    /* ---- Loop otomatis di segmen 7404 – 7418 ---- */
     function startSegmentLoop() {
       if (loopTimer) return;
       loopTimer = setInterval(function () {
         if (!videoShown) return;
-        // Minta currentTime agar YouTube mengirim infoDelivery
         sendCommand('getCurrentTime', []);
-        // Safety: kalau dekat/lewati batas akhir, balik ke awal segmen
-        // (dilakukan juga di handler infoDelivery)
       }, 200);
     }
 
@@ -438,14 +447,13 @@
         (function (d) {
           setTimeout(function () {
             if (videoShown) {
-              seekToSegmentStart(false);
-              sendCommand('unMute', []);
-              sendCommand('setVolume', [100]);
+              // hanya pastikan suara + play, TIDAK seek ulang
+              ensureSoundAndPlay();
             } else {
               sendCommand('mute', []);
+              disableCC();
+              sendCommand('playVideo', []);
             }
-            disableCC();
-            sendCommand('playVideo', []);
           }, d);
         })(delays[i]);
       }
@@ -465,14 +473,20 @@
       if (data.event === 'infoDelivery' && data.info && videoShown) {
         var t = data.info.currentTime;
         if (typeof t === 'number') {
-          if (t >= SEG_END - 0.15) {
-            // Lewat batas akhir → ulang ke 2:03:23
-            seekToSegmentStart(true);
-            sendCommand('playVideo', []);
-          } else if (t < SEG_START - 1 && performance.now() - lastSeekAt > 1200) {
-            // Masih di luar segmen (mis. baru load) → paksa masuk
-            seekToSegmentStart(true);
-            sendCommand('playVideo', []);
+          var since = performance.now() - lastSeekAt;
+
+          if (t >= SEG_END - END_TOLERANCE) {
+            // Mendekati/melewati batas akhir → ulang ke SEG_START
+            if (since > 400) {
+              forceSeekStart();
+              sendCommand('playVideo', []);
+            }
+          } else if (t < SEG_START - 0.5) {
+            // Stale / masih buffering setelah seek → tunggu grace dulu
+            if (since > STALE_GRACE) {
+              forceSeekStart();
+              sendCommand('playVideo', []);
+            }
           }
         }
         return;
@@ -480,40 +494,37 @@
 
       if (data.event === 'onReady' && videoLoaded) {
         if (videoShown) {
-          seekToSegmentStart(true);
-          sendCommand('unMute', []);
-          sendCommand('setVolume', [100]);
+          forceSeekStart();
+          ensureSoundAndPlay();
         } else {
           sendCommand('mute', []);
+          disableCC();
+          sendCommand('playVideo', []);
         }
-        disableCC();
-        sendCommand('playVideo', []);
         return;
       }
 
       if (data.event === 'onStateChange' && videoLoaded) {
         if (data.info === 0) {
-          // Video selesai → ulang dari awal segmen
-          seekToSegmentStart(true);
+          // Video selesai (kena end=7418) → ulang dari SEG_START
+          forceSeekStart();
           if (videoShown) {
-            sendCommand('unMute', []);
-            sendCommand('setVolume', [100]);
+            ensureSoundAndPlay();
           } else {
             sendCommand('mute', []);
-          }
-          disableCC();
-          sendCommand('playVideo', []);
-        } else if (data.info === -1 || data.info === 2 || data.info === 5) {
-          setTimeout(function () {
-            if (videoShown) {
-              seekToSegmentStart(false);
-              sendCommand('unMute', []);
-              sendCommand('setVolume', [100]);
-            } else {
-              sendCommand('mute', []);
-            }
             disableCC();
             sendCommand('playVideo', []);
+          }
+        } else if (data.info === -1 || data.info === 2 || data.info === 5) {
+          // Unstarted / paused / cued → paksa play (TANPA seek)
+          setTimeout(function () {
+            if (videoShown) {
+              ensureSoundAndPlay();
+            } else {
+              sendCommand('mute', []);
+              disableCC();
+              sendCommand('playVideo', []);
+            }
           }, 120);
         }
       }
@@ -527,25 +538,20 @@
       canvas.classList.add('off');
       iframe.classList.add('show');
 
-      // Mulai tepat di 2:03:23 dengan suara
-      seekToSegmentStart(true);
-      sendCommand('unMute', []);
-      sendCommand('setVolume', [100]);
-      disableCC();
-      sendCommand('playVideo', []);
+      // Sekali saja: lompat ke SEG_START (7404) + suara
+      lastSeekAt = performance.now();
+      sendCommand('seekTo', [SEG_START, true]);
+      ensureSoundAndPlay();
 
       startSegmentLoop();
 
+      // Retry hanya untuk sound + play (TIDAK seek → tidak restart)
       var retries = [100, 300, 700, 1500, 3000];
       for (var i = 0; i < retries.length; i++) {
         (function (d) {
           setTimeout(function () {
             if (!videoShown) return;
-            seekToSegmentStart(false);
-            sendCommand('unMute', []);
-            sendCommand('setVolume', [100]);
-            disableCC();
-            sendCommand('playVideo', []);
+            ensureSoundAndPlay();
           }, d);
         })(retries[i]);
       }
@@ -601,13 +607,9 @@
       firstGesture();
 
       if (videoShown) {
+        // Jangan seek ulang saat tap; cukup pastikan suara + play
         lockdown();
-        // Kalau user tap saat video tampil, pastikan tetap di segmen & main
-        seekToSegmentStart(false);
-        sendCommand('unMute', []);
-        sendCommand('setVolume', [100]);
-        disableCC();
-        sendCommand('playVideo', []);
+        ensureSoundAndPlay();
         return;
       }
 
