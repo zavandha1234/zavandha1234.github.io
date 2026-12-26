@@ -18,7 +18,7 @@
       overscroll-behavior: none;
     }
 
-    /* Fallback sembunyikan cursor saat fullscreen */
+    /* Sembunyikan cursor saat fullscreen / playing */
     html:fullscreen,
     html:-webkit-full-screen,
     html:-moz-full-screen,
@@ -56,7 +56,7 @@
       display: block;
       background: #000;
       opacity: 0;
-      transition: opacity .25s ease;
+      transition: opacity .2s ease;
     }
     #video.ready { opacity: 1; }
 
@@ -79,7 +79,7 @@
       -webkit-user-select: none;
       user-select: none;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      transition: opacity .25s ease;
+      transition: opacity .2s ease;
     }
 
     #gate .click-text {
@@ -128,7 +128,8 @@
     var iframe   = document.getElementById('video');
     var gate     = document.getElementById('gate');
 
-    var started = false;
+    var started  = false;
+    var loadTime = 0;
 
     /* ------------------------------------------------------------------
        Kirim perintah ke player YouTube lewat postMessage
@@ -145,7 +146,7 @@
     }
 
     /* ------------------------------------------------------------------
-       Cek status fullscreen
+       Fullscreen seperti F11
        ------------------------------------------------------------------ */
     function isFullscreen() {
       return !!(
@@ -156,9 +157,6 @@
       );
     }
 
-    /* ------------------------------------------------------------------
-       Fullscreen seperti F11
-       ------------------------------------------------------------------ */
     function goFullscreen() {
       var el  = document.documentElement;
       var req = el.requestFullscreen ||
@@ -177,7 +175,7 @@
     }
 
     /* ------------------------------------------------------------------
-       Cek status pointer lock
+       Pointer Lock (kunci cursor -> muncul banner tekan Esc)
        ------------------------------------------------------------------ */
     function isPointerLocked() {
       return !!(
@@ -188,15 +186,9 @@
       );
     }
 
-    /* ------------------------------------------------------------------
-       KUNCI CURSOR (Pointer Lock API)
-       - Memunculkan banner: "Untuk menampilkan kursor, tekan Esc"
-       - Kursor hilang & tidak bisa bergerak sama sekali
-       - Wajib dipanggil synchronous di dalam gesture user (click)
-       ------------------------------------------------------------------ */
     function lockCursor() {
       if (isPointerLocked()) return;
-      var el = document.documentElement;
+      var el  = document.documentElement;
       var req = el.requestPointerLock ||
                 el.webkitRequestPointerLock ||
                 el.mozRequestPointerLock ||
@@ -209,7 +201,7 @@
     }
 
     /* ------------------------------------------------------------------
-       Kunci orientasi ke Landscape (hanya jalan di HP + setelah fullscreen)
+       Kunci Landscape (HP / Android Chrome setelah fullscreen)
        ------------------------------------------------------------------ */
     function lockLandscape() {
       try {
@@ -228,7 +220,7 @@
     }
 
     /* ------------------------------------------------------------------
-       Fallback sembunyikan cursor via CSS/JS
+       Sembunyikan cursor fallback
        ------------------------------------------------------------------ */
     function hideCursor() {
       document.body.classList.add('playing');
@@ -237,10 +229,21 @@
       if (iframe) iframe.style.cursor = 'none';
     }
 
+    function showCursorFallback() {
+      document.body.classList.remove('playing');
+      document.documentElement.style.cursor = '';
+      document.body.style.cursor = '';
+      if (iframe) iframe.style.cursor = '';
+    }
+
     /* ------------------------------------------------------------------
-       Muat video dengan loop native YouTube
+       Muat video (autoplay + suara + loop)
        ------------------------------------------------------------------ */
     function loadVideo() {
+      if (iframe.src && iframe.src.indexOf(VIDEO_ID) !== -1) return;
+
+      loadTime = Date.now();
+
       var params = [
         'autoplay=1',
         'playsinline=1',
@@ -252,7 +255,7 @@
         'disablekb=1',
         'fs=0',
         'loop=1',
-        'playlist=' + VIDEO_ID  // wajib untuk loop single video
+        'playlist=' + VIDEO_ID
       ];
 
       if (location.origin && location.origin !== 'null') {
@@ -263,14 +266,14 @@
     }
 
     /* ------------------------------------------------------------------
-       Pastikan suara ON + video jalan
+       Pastikan suara ON + video langsung main
        ------------------------------------------------------------------ */
     function ensureSoundAndPlay() {
       sendCommand('unMute', []);
       sendCommand('setVolume', [100]);
       sendCommand('playVideo', []);
 
-      var delays = [250, 700, 1500, 2500, 4000];
+      var delays = [50, 200, 500, 1000, 1800, 3000, 4500];
       for (var i = 0; i < delays.length; i++) {
         (function (d) {
           setTimeout(function () {
@@ -282,9 +285,16 @@
       }
     }
 
+    /* Saat iframe selesai dimuat, paksa main langsung */
+    iframe.addEventListener('load', function () {
+      if (started) ensureSoundAndPlay();
+    });
+
     /* ------------------------------------------------------------------
-       Backup loop lewat event onStateChange YouTube
-       state 0 = ENDED -> langsung putar ulang
+       Pantau event dari player YouTube:
+       - onReady            -> paksa unMute + play
+       - onStateChange = 0  -> video habis, putar ulang (loop backup)
+       - onStateChange = -1 / 2 / 5 -> belum main / paused / cued -> paksa play
        ------------------------------------------------------------------ */
     window.addEventListener('message', function (e) {
       if (!e.data) return;
@@ -295,11 +305,27 @@
 
       if (!data || typeof data !== 'object') return;
 
-      if (data.event === 'onStateChange' && data.info === 0) {
-        sendCommand('seekTo', [0, true]);
-        sendCommand('playVideo', []);
-        sendCommand('unMute', []);
-        sendCommand('setVolume', [100]);
+      if (data.event === 'onReady' && started) {
+        ensureSoundAndPlay();
+        return;
+      }
+
+      if (data.event === 'onStateChange' && started) {
+        if (data.info === 0) {
+          // Selesai -> loop dari awal dengan suara tetap ON
+          sendCommand('seekTo', [0, true]);
+          sendCommand('unMute', []);
+          sendCommand('setVolume', [100]);
+          sendCommand('playVideo', []);
+        } else if (data.info === -1 || data.info === 2 || data.info === 5) {
+          // Unstarted / paused / cued -> paksa main
+          // (beri sedikit jeda agar tidak bertabrakan dengan load awal)
+          setTimeout(function () {
+            sendCommand('unMute', []);
+            sendCommand('setVolume', [100]);
+            sendCommand('playVideo', []);
+          }, 120);
+        }
       }
     }, false);
 
@@ -310,47 +336,48 @@
       if (started) return;
       started = true;
 
-      // 1) KUNCI CURSOR DULU (Pointer Lock) — wajib synchronous dalam gesture
-      //    Supaya banner "Untuk menampilkan kursor, tekan Esc" muncul
-      //    dan kursor benar-benar tidak bisa bergerak.
-      lockCursor();
-
-      // 2) Fullscreen seperti F11
-      if (!isFullscreen()) goFullscreen();
-
-      // 3) Fallback cursor none
-      hideCursor();
-
-      // 4) Kunci landscape di HP
-      lockLandscape();
-
-      // 5) Sembunyikan layar hitam + tulisan Click
-      gate.classList.add('hidden');
-
-      // 6) Muat video (autoplay + suara)
+      // 1) MUAT & PLAY VIDEO PALING DULU saat gesture klik masih aktif
       loadVideo();
       iframe.classList.add('ready');
-
-      // 7) Paksa suara ON + play
       ensureSoundAndPlay();
 
-      // 8) Retry aman kalau transisi fullscreen sempat mengganggu pointer lock
+      // 2) Sembunyikan layar hitam + tulisan Click
+      gate.classList.add('hidden');
+
+      // 3) Kunci cursor (Pointer Lock) -> banner "tekan Esc"
+      lockCursor();
+
+      // 4) Fullscreen seperti F11
+      if (!isFullscreen()) goFullscreen();
+
+      // 5) Fallback cursor none
+      hideCursor();
+
+      // 6) Kunci landscape di HP
+      lockLandscape();
+
+      // 7) Retry berlapis kalau transisi belum selesai
       setTimeout(function () {
+        sendCommand('unMute', []);
+        sendCommand('setVolume', [100]);
+        sendCommand('playVideo', []);
+
         if (!isPointerLocked()) lockCursor();
         if (!isFullscreen()) goFullscreen();
         lockLandscape();
         hideCursor();
-      }, 300);
+      }, 350);
 
       setTimeout(function () {
         if (!isPointerLocked()) lockCursor();
         lockLandscape();
         hideCursor();
-      }, 900);
+      }, 1000);
     }
 
     /* ------------------------------------------------------------------
-       Listener interaksi pertama
+       Listener klik / tap / tombol keyboard
+       (touchend TIDAK di-preventDefault supaya autoplay di HP tidak diblokir)
        ------------------------------------------------------------------ */
     gate.addEventListener('click', function () {
       if (!started) {
@@ -360,14 +387,13 @@
       }
     }, true);
 
-    gate.addEventListener('touchend', function (e) {
-      e.preventDefault();
+    gate.addEventListener('touchend', function () {
       if (!started) {
         start();
       } else if (!isPointerLocked()) {
         lockCursor();
       }
-    }, { passive: false });
+    }, { passive: true });
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') return;
@@ -379,7 +405,7 @@
     }, true);
 
     /* ------------------------------------------------------------------
-       Jika fullscreen berubah, pastikan cursor tetap terkunci
+       Sinkronisasi status fullscreen & pointer lock
        ------------------------------------------------------------------ */
     document.addEventListener('fullscreenchange', function () {
       if (isFullscreen() && started) {
@@ -388,12 +414,12 @@
       }
     });
 
-    /* ------------------------------------------------------------------
-       Pointer lock berubah
-       ------------------------------------------------------------------ */
     document.addEventListener('pointerlockchange', function () {
       if (isPointerLocked()) {
         hideCursor();
+      } else if (started) {
+        // Sesuai banner: saat Esc ditekan, kursor kembali terlihat
+        showCursorFallback();
       }
     });
 
